@@ -11,6 +11,10 @@ const ALLOWED_PHRASES = [
   "terapia logopedică",
   "terapia de care are nevoie copilul",
   "terapii experiențiale și artterapie", // Alessia studiază (not a service she offers)
+  // Întrebări frecvente, „Generale” (docs/continut-site.md, verbatim): the line between counselling and psychotherapy,
+  // which only an authorised psychotherapist offers — i.e. not a service of hers.
+  "diferența dintre consiliere și terapie",
+  "doar de un psihoterapeut autorizat",
   // Her degrees, named as the diplomas name them (approved canvas copy): facts, not titles or services she offers.
   "cu licență în Psihologie", // Acasă, „Despre”
   "Am absolvit Psihologia", // Despre noi, the opening

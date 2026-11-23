@@ -1,0 +1,37 @@
+// Contact (Contact5Pasi on the canvas). The CONTACT data (email, phone, Instagram, area) is in ./layout.
+export const CONTACT_PAGE = {
+  title: "Contact",
+  lede: "Îți răspundem în maxim 24 de ore.",
+  labels: { email: "Email", phone: "Telefon / WhatsApp", instagram: "Instagram", where: "Unde" },
+  stepBefore: "Pasul ",
+  stepAfter: " din 3",
+  next: "Mai departe",
+  back: "Înapoi",
+  submit: "Trimite mesajul",
+  steps: ["Ce te interesează?", "Spune-mi mai multe", "Cum îți răspund?"],
+  hint: "Poți alege mai multe.",
+  topicsLegend: "Ce te interesează? (poți alege mai multe)",
+  topics: ["Atelier de grup", "Pentru companii", "Consiliere", "Atelier privat", "Retreat", "Colaborare", "Altceva"],
+  message: "Mesaj",
+  name: "Nume",
+  email: "Email",
+  phone: "Telefon",
+  optional: "(opțional)",
+  consentBefore: "Sunt de acord ca datele mele să fie folosite ca să primesc un răspuns, conform ",
+  consentLink: "Politicii de confidențialitate",
+  consentAfter: ".",
+  // Propuse de Claude, de aprobat: the canvas has no error or sending states (the topics message is the canvas's).
+  sending: "Se trimite…",
+  errors: {
+    topics: "Alege cel puțin o variantă.",
+    name: "Scrie-mi numele tău.",
+    email: "Scrie o adresă de email validă, de exemplu nume@exemplu.ro.",
+    consent: "Bifează acordul, ca să-ți pot răspunde.",
+    network: "Mesajul nu a plecat. Ce ai scris a rămas aici: încearcă din nou peste câteva minute.",
+    unavailable: "Formularul nu e încă activ. Scrie-mi la ava.events.26@gmail.com și îți răspund.",
+  },
+  // Text of the thank-you state: the canvas's („Mulțumesc! Mesajul a ajuns. …”); the heading is proposed by Claude.
+  done: { title: "Mulțumesc!", text: "Mesajul a ajuns. Îți răspundem în maxim 24 de ore." },
+  noScript: "Formularul are nevoie de JavaScript. Ne poți scrie direct la ava.events.26@gmail.com.",
+  emailSubject: "Mesaj nou din pagina Contact",
+};

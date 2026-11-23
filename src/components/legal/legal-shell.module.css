@@ -1,0 +1,33 @@
+/* Source: .tx / .fz / .gh in .aidesigner/canvas/project/LegalInscriere.dc.html and Faq2Lista.dc.html: paper → sand-l, h1, wrap. */
+.page {
+  position: relative;
+  background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-sand-l) 100%);
+  padding: 150px 0 120px; /* clears the fixed header pill */
+}
+.wrap {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+.wrap h1 {
+  margin: 0;
+  font-size: clamp(
+    min(44px, 11.5vw),
+    5vw,
+    72px
+  ); /* below ~380px it shrinks: „confidențialitate” must fit a 320px screen */
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
+}
+@media (max-width: 980px) {
+  .page {
+    padding: 112px 0 72px;
+  }
+  .wrap {
+    padding-inline: 20px;
+  }
+}

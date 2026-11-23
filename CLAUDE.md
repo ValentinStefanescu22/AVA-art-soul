@@ -130,6 +130,7 @@ Planul aprobat: E0 fundația → E1 piese comune → E2 Acasă → E3 Despre / C
 - `npm run e2e`: Playwright + axe pe build (`npm run build` înainte). Lighthouse: `npx @lhci/cli@0.16.1 autorun`.
 - Toate paginile sunt în `src/lib/routes.ts`; titlurile și descrierile pentru Google în `src/content/meta.ts`.
 - Paginile de servicii (E4) sunt făcute din piese comune, în `src/components/servicii/`: `ServiceHero`, `HowItWorks`, `Booking` (locul calendarului Cal.com, până la E8), `ComingSoon` (Retreaturi, apoi Evenimente), `band.module.css` (fundalurile secțiunilor). FAQ-ul e `src/components/ui/Faq.tsx`. Textele sunt în `src/content/ro/servicii/`. Formularele trimit pe email prin `src/lib/forms.ts` (Web3Forms).
+- Restul paginilor (E5): Întrebări frecvente și cele 4 pagini legale au același șablon cu file, în `src/components/legal/` (textele în `src/content/ro/legal/`, din `docs/texte-legale.md`); Mulțumim, Programare făcută și 404 în `src/components/confirmare/` (Mulțumim citește `?atelier=<id>` din `ateliere.ts`; pagina 404 e `src/app/global-not-found.tsx`); Contact trimite tot prin `src/lib/forms.ts`. Header + main + footer stau în `src/components/layout/Document.tsx`, folosit de layout și de 404.
 - Regulile de conținut de mai jos sunt și test (`tests/unit/content-rules.test.ts`).
 - Headerele de securitate și CSP-ul (cu hash-uri per pagină) le scrie `scripts/csp.mjs` după build, în `out/_headers`.
 - Publicarea: `docs/deploy.md`. Subagenți: Haiku pentru muncă mecanică, Sonnet pentru porturi după tipar, Opus pentru piesele grele.

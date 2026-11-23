@@ -87,9 +87,6 @@ describe("Despre noi page", () => {
   });
 });
 
-it("both pages are real routes, no longer placeholders", async () => {
-  const { PENDING } = await import("@/app/[lang]/[...slug]/page");
-  expect(PENDING).not.toContain("despreNoi");
-  expect(PENDING).not.toContain("ceOferim");
+it("both pages are indexed", () => {
   expect(PAGES.despreNoi.indexed && PAGES.ceOferim.indexed).toBe(true);
 });

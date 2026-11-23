@@ -8,13 +8,11 @@ import Consiliere from "@/app/[lang]/ce-oferim/consiliere/page";
 import PentruCompanii from "@/app/[lang]/ce-oferim/pentru-companii/page";
 import Retreaturi from "@/app/[lang]/ce-oferim/retreaturi/page";
 import ScoliCopii from "@/app/[lang]/ce-oferim/scoli-si-copii/page";
-import { PENDING } from "@/app/[lang]/[...slug]/page";
 import { OfferForm } from "@/components/servicii/OfferForm";
 import { Tickets } from "@/components/servicii/Tickets";
 import { ATELIERE } from "@/content/ateliere";
 import { COMP_OFERTA } from "@/content/ro/servicii/pentru-companii";
 import { offerFields, sendForm, validateOfferStep, type OfferInput } from "@/lib/forms";
-import { SERVICE_PAGES } from "@/lib/routes";
 
 const params = Promise.resolve({ lang: "ro" });
 const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][] = [
@@ -27,10 +25,6 @@ const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][]
 ];
 
 describe("the service pages", () => {
-  it("are all built (none left on the temporary page)", () => {
-    for (const p of SERVICE_PAGES) expect(PENDING).not.toContain(p);
-  });
-
   it.each(PAGES)("%s: one h1, and every link to #section has its section", async (title, Page) => {
     const { container } = render(await Page({ params }));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

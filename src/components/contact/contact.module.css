@@ -1,0 +1,10 @@
+/* ContactForm.tsx. Source: .c5x in .aidesigner/canvas/project/Contact5Pasi.dc.html. The card is OfferForm's
+   (servicii/offer.module.css); only what differs lives here. */
+.hint {
+  margin: -12px 0 14px;
+  font-size: 15px;
+  color: rgb(244 237 228 / 0.72);
+}
+.msg {
+  min-height: 180px;
+}

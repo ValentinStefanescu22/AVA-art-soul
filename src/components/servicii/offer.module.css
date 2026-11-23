@@ -46,8 +46,10 @@
 .card:not([data-live]) .st + .st {
   margin-top: 32px;
 }
+/* Steps slide in when you move to them; the first one is there from the start (it must not fade in when the page
+   loads: that is a flash, and contrast checkers catch its text half transparent). */
 @media (prefers-reduced-motion: no-preference) {
-  [data-live] .st {
+  [data-live] .st:not([data-s="1"]) {
     animation: step-in 0.45s var(--ease-out-soft);
   }
 }
@@ -57,7 +59,7 @@
     translate: 24px 0;
   }
 }
-.st h3 {
+.st :is(h2, h3) {
   margin: 18px 0 24px;
   font: 400 32px/1.15 var(--font-display);
   font-variation-settings: "opsz" 20;
@@ -280,7 +282,7 @@
   [data-live] .st {
     min-height: 0;
   }
-  .st h3 {
+  .st :is(h2, h3) {
     font-size: 26px;
   }
   .grid {

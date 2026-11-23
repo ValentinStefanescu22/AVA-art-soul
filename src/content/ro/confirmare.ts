@@ -1,0 +1,82 @@
+// Mulțumim, Programarea e făcută, 404. Text copied from the canvas: Confirmare2Bilet, ConfirmareProgramare, Pagina404.
+// Pieces marked „propus de Claude, de aprobat” are generic stand-ins for details that arrive from Stripe / Cal.com in E8.
+
+export const CONF_COMMON = {
+  home: "Înapoi la pagina principală",
+};
+
+export const MULTUMIM = {
+  title: "Mulțumim! Locul tău e confirmat.",
+  lede: "Ți-am trimis pe email confirmarea plății și toate detaliile atelierului, inclusiv adresa exactă.",
+  steps: [
+    { title: "Verifică emailul", text: "Dacă nu-l găsești, uită-te și în Spam sau Promoții." },
+    {
+      title: "Vino așa cum ești",
+      text: "Cu haine comode, pe care nu te deranjează să le murdărești cu lut. Vino doar cu curiozitate, de restul ne ocupăm noi.",
+    },
+    {
+      title: "Dacă nu mai poți ajunge",
+      text: "Anunță-ne cu cel puțin 24 de ore înainte și îți păstrăm locul la următorul atelier.",
+    },
+  ],
+  stamp: "Confirmat",
+  addToCalendar: "Adaugă în calendar",
+  addressInEmail: "Adresa exactă e în email",
+  paid: (price: string) => `1 loc · ${price} · plătit`,
+  timeTodo: "[ORA]",
+  /** Propus de Claude, de aprobat: the ticket when the link carries no known workshop (no date invented). */
+  generic: {
+    weekday: "data",
+    day: "–",
+    month: "în email",
+    title: "Atelierul tău",
+    detail: "Data, ora și adresa exactă sunt în email",
+    who: "1 loc · plătit",
+  },
+};
+
+export const PROGRAMARE = {
+  title: "Programarea e făcută.",
+  lede: "Ți-am trimis pe email confirmarea și invitația în calendar, cu toate detaliile ședinței.",
+  steps: [
+    { title: "Verifică emailul", text: "Dacă e o ședință online, linkul e în invitație." },
+    {
+      title: "Prima discuție e gratuită",
+      text: "Dacă ai programat discuția de cunoaștere de 15 minute, nu ai nimic de plătit.",
+    },
+    {
+      title: "Dacă nu mai poți ajunge",
+      text: "Anulează sau reprogramează din emailul de confirmare, cu cel puțin 24 de ore înainte.",
+    },
+  ],
+  stamp: "Programat",
+  /** Propus de Claude, de aprobat: Cal.com (E8) will fill in the real service, date and time. */
+  generic: {
+    weekday: "data",
+    day: "–",
+    month: "în email",
+    title: "Programarea ta",
+    detail: "Data, ora și linkul ședinței sunt în emailul de confirmare",
+    who: "Alessia Văideanu",
+  },
+};
+
+export const NOT_FOUND = {
+  title: "Pagina asta s-a crăpat la ardere.",
+  lede: "Adresa nu mai există sau s-a schimbat. Te ajutăm să găsești ce cauți:",
+  links: [
+    { page: "acasa", label: "Acasă" },
+    { page: "ateliereDeGrup", label: "Ateliere de grup" },
+    { page: "ceOferim", label: "Ce oferim" },
+    { page: "contact", label: "Contact" },
+  ],
+  ticket: {
+    weekday: "eroare",
+    day: "404",
+    month: "pagină",
+    title: "Pagina nu există",
+    detail: "Poate s-a mutat sau linkul s-a scris greșit.",
+    who: "AVA Art & Soul",
+  },
+  stamp: "Crăpat",
+} as const;

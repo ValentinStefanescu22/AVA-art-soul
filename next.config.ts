@@ -8,6 +8,8 @@ const config: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
+  // app/global-not-found.tsx: our own 404 page, although the root layout lives under [lang].
+  experimental: { globalNotFound: true },
   // In production `/` → `/ro` is done by Cloudflare (public/_redirects). `next dev` doesn't read that file,
   // so the same redirect is repeated here for local development only (static export ignores redirects anyway).
   ...(process.env.NODE_ENV === "development" && {

@@ -92,3 +92,47 @@ export function offerFields(v: OfferInput): Record<string, string> {
     Telefon: v.phone.trim() || "—",
   };
 }
+
+// ---- Contact: three steps (what, message, how to answer), each checked before going on.
+
+export type ContactInput = {
+  topics: string[];
+  message: string;
+  name: string;
+  email: string;
+  phone: string;
+  consent: boolean;
+};
+export type ContactField = "topics" | "name" | "email" | "consent";
+export type ContactErrors = Partial<Record<ContactField, true>>;
+
+/** The fields each step asks for (step 2, the message, is optional). */
+export const CONTACT_STEPS: readonly (readonly ContactField[])[] = [["topics"], [], ["name", "email", "consent"]];
+
+/** Which of a step's fields are wrong (step is 1-based); empty: go on. */
+export function validateContactStep(step: number, v: ContactInput): ContactErrors {
+  const errors: ContactErrors = {};
+  for (const f of CONTACT_STEPS[step - 1] ?? []) {
+    const bad =
+      f === "topics"
+        ? v.topics.length === 0
+        : f === "email"
+          ? !EMAIL.test(v.email.trim())
+          : f === "consent"
+            ? !v.consent
+            : !v.name.trim();
+    if (bad) errors[f] = true;
+  }
+  return errors;
+}
+
+/** The email Alessia receives: one readable line per answer, in Romanian. */
+export function contactFields(v: ContactInput): Record<string, string> {
+  return {
+    "Ce îl interesează": v.topics.join(", ") || "—",
+    Mesaj: v.message.trim() || "—",
+    Nume: v.name.trim(),
+    email: v.email.trim(),
+    Telefon: v.phone.trim() || "—",
+  };
+}

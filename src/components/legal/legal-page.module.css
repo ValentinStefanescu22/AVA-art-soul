@@ -1,0 +1,140 @@
+/* Source: .tx .upd / .s / .tw and .l4 .art in .aidesigner/canvas/project/LegalInscriere.dc.html (and the other three legal canvases). */
+.upd {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--color-ink2);
+}
+.art {
+  max-width: 760px;
+  margin-top: 48px;
+}
+.s {
+  scroll-margin-top: 100px;
+}
+.s + .s {
+  margin-top: 40px;
+}
+.s h2 {
+  margin: 0 0 14px;
+  font: 400 28px/1.2 var(--font-display);
+  font-variation-settings: "opsz" 20;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.s p {
+  margin: 0 0 14px;
+  max-width: 66ch;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #3f2f25;
+  text-wrap: pretty;
+}
+.s ul {
+  margin: 0 0 14px;
+  padding: 0 0 0 2px;
+  max-width: 66ch;
+  list-style: none;
+}
+.s li {
+  overflow-wrap: anywhere; /* long links (cal.com/…, an email) break instead of widening the page */
+  position: relative;
+  padding: 4px 0 4px 22px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #3f2f25;
+}
+.s li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 15px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--color-terra);
+}
+.s a {
+  color: var(--color-terra-d);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.s a:focus-visible,
+.tw:focus-visible {
+  outline: 2px solid var(--color-terra-d);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.s b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.tw {
+  margin: 6px 0 18px;
+  overflow-x: auto;
+}
+.tw table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tw th {
+  padding: 10px 12px;
+  text-align: left;
+  font: 400 italic 16px/1.3 var(--font-display-italic);
+  font-variation-settings: "opsz" 20;
+  color: var(--color-terra-d);
+  border-bottom: 1px solid rgb(58 42 32 / 0.25);
+}
+.tw td {
+  padding: 12px;
+  vertical-align: top;
+  color: #3f2f25;
+  border-bottom: 1px solid rgb(58 42 32 / 0.12);
+}
+.tw td:first-child {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+@media (max-width: 980px) {
+  .art {
+    margin-top: 28px;
+  }
+  .s + .s {
+    margin-top: 32px;
+  }
+  .s h2 {
+    font-size: 23px;
+  }
+  .s p {
+    font-size: 16px;
+  }
+  .s li {
+    font-size: 16px;
+  }
+  .tw table,
+  .tw tbody,
+  .tw tr,
+  .tw td {
+    display: block;
+  }
+  .tw thead {
+    display: none;
+  }
+  .tw tr {
+    padding: 14px 0;
+    border-bottom: 1px solid rgb(58 42 32 / 0.16);
+  }
+  .tw td {
+    padding: 3px 0;
+    border: 0;
+  }
+  .tw td::before {
+    content: attr(data-l);
+    display: block;
+    font: 400 italic 14px/1.3 var(--font-display-italic);
+    color: var(--color-terra-d);
+  }
+}
