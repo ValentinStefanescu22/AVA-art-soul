@@ -1,0 +1,25 @@
+/* The rhythm of a service page (chain() in .aidesigner/pages_combine.py): after the hero melts into paper, the sections
+   alternate paper → sand and sand → paper, so no seam shows, and the last one ends in sand, the footer's colour.
+   One rhythm of space: 88px above, 104px below (56 / 72 on phones). A page gives each section one of these. */
+.ps,
+.sp {
+  padding: 88px 0 104px;
+}
+.ps {
+  background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-sand-l) 100%);
+}
+.sp {
+  background: linear-gradient(180deg, var(--color-sand-l) 0%, var(--color-paper) 100%);
+}
+/* sand → sand: the FAQ after a section that already ended in sand */
+.ss {
+  padding: 88px 0 104px;
+  background: var(--color-sand-l);
+}
+@media (max-width: 980px) {
+  .ps,
+  .sp,
+  .ss {
+    padding: 56px 0 72px;
+  }
+}

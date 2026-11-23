@@ -58,3 +58,10 @@ export function pageAt(pathname: string): PageKey | null {
 export function sectionOf(page: PageKey): PageKey {
   return (PAGES[page] as { parent?: PageKey }).parent ?? page;
 }
+
+/** Where a button leads: another page of the site, or a section of the same page („#programare”). */
+export type LinkTarget = { page: PageKey } | { anchor: `#${string}` };
+
+export function targetHref(lang: Locale, to: LinkTarget): string {
+  return "page" in to ? href(lang, to.page) : to.anchor;
+}

@@ -3,10 +3,10 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CeOferim } from "@/components/home/CeOferim";
 import { Coperta } from "@/components/home/Coperta";
-import { FaqAcasa } from "@/components/home/FaqAcasa";
+import { Faq } from "@/components/ui/Faq";
 import { COPERTA } from "@/content/ro/home/coperta";
 import { CE_OFERIM } from "@/content/ro/home/ce-oferim";
-import { FAQ } from "@/content/ro/home/faq";
+import { FAQ_ACASA } from "@/content/ro/home/faq";
 import { href } from "@/lib/routes";
 
 describe("<Coperta>", () => {
@@ -58,11 +58,11 @@ describe("<CeOferim>", () => {
   });
 });
 
-describe("<FaqAcasa>", () => {
+describe("<Faq> on Acasă", () => {
   it("renders every question as a <details> sharing one name, first open", () => {
-    const { container } = render(<FaqAcasa lang="ro" />);
+    const { container } = render(<Faq lang="ro" items={FAQ_ACASA} name="faq-acasa" />);
     const ds = Array.from(container.querySelectorAll("details"));
-    expect(ds).toHaveLength(FAQ.items.length);
+    expect(ds).toHaveLength(FAQ_ACASA.length);
     expect(new Set(ds.map((d) => d.getAttribute("name"))).size).toBe(1);
     expect(ds[0]).toHaveAttribute("open");
     expect(ds[1]).not.toHaveAttribute("open");

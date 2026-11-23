@@ -1,0 +1,108 @@
+import type { CSSProperties } from "react";
+import { ArrowDown } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
+import { Todo } from "@/components/ui/Todo";
+import { ATELIERE, type Atelier } from "@/content/ateliere";
+import { GRUP_TICKETS as C } from "@/content/ro/servicii/ateliere-de-grup";
+import { dateParts, upcoming } from "@/lib/dates";
+import type { Locale } from "@/lib/i18n";
+import { href } from "@/lib/routes";
+import s from "./tickets.module.css";
+
+/**
+ * The string of lights on a Christmas ticket (GrupCraciun2Beculete): 17 bulbs hanging along the curve
+ * M0 0 Q50 40 100 0, each tilted with the wire, in the brand's warm colours, twinkling out of step.
+ */
+const BULBS = Array.from({ length: 17 }, (_, i) => {
+  const t = (i + 0.5) / 17;
+  return {
+    left: `${(t * 100).toFixed(2)}%`,
+    top: `${(80 * t * (1 - t) + 1).toFixed(1)}px`,
+    rotate: `${Math.round(36 * (0.5 - t))}deg`,
+    "--c": ["#B4583A", "#E2A65F", "#6F7B5C", "#C07A4E", "#E2A65F"][i % 5],
+    "--dl": `${((i * 2.59) % 4.07).toFixed(2)}s`,
+  } as CSSProperties;
+});
+
+const ticketId = (a: Atelier) => `atelier-${a.id}`;
+
+/**
+ * „Atelierele care urmează”: every upcoming group workshop as a ticket (date stub, details, sign-up). A full one keeps
+ * its „Sold out” stamp and, instead of a button, links to the next workshop that still has seats (DESIGN.md).
+ * Past workshops are gone at the next build. Until payments exist (E8) „Mă înscriu” leads to Contact.
+ */
+export function Tickets({ lang, className }: { lang: Locale; className?: string }) {
+  const list = upcoming(ATELIERE);
+  const nextFree = (from: number) => list.slice(from + 1).find((a) => !a.soldOut);
+  return (
+    <section className={[s.ga, className].filter(Boolean).join(" ")} id="ateliere" aria-labelledby="ga-h">
+      <div className={s.wrap}>
+        <h2 id="ga-h" data-reveal="">
+          {C.title}
+        </h2>
+        {list.length === 0 ? (
+          <p className={s.none} data-reveal="">
+            {C.none}
+          </p>
+        ) : (
+          <ul>
+            {list.map((a, i) => {
+              const d = dateParts(a.date);
+              const next = a.soldOut ? nextFree(i) : undefined;
+              return (
+                <li
+                  key={a.id}
+                  id={ticketId(a)}
+                  className={[a.soldOut && s.sold, a.garland && s.xmas].filter(Boolean).join(" ")}
+                  data-reveal=""
+                >
+                  <article className={s.card} aria-labelledby={`${ticketId(a)}-t`}>
+                    <p className={s.stub}>
+                      <span className={s.wd}>{d.weekday}</span>
+                      <b>{d.day}</b>
+                      <span className={s.mo}>{d.month}</span>
+                      <span className={s.pr}>{C.lei(a.priceLei)}</span>
+                    </p>
+                    <div className={s.bd}>
+                      <div>
+                        <h3 className={s.t} id={`${ticketId(a)}-t`}>
+                          {a.title}
+                        </h3>
+                        <p className={s.w}>
+                          {a.time ? C.time(a.time) : <Todo>{C.timeTodo}</Todo>} · {a.zone ?? <Todo>{C.zoneTodo}</Todo>}
+                        </p>
+                        <p className={s.d}>{a.description}</p>
+                      </div>
+                      {!a.soldOut ? (
+                        <Button variant="accent" href={a.paymentLink ?? href(lang, "contact")}>
+                          {C.signUp}
+                        </Button>
+                      ) : (
+                        next && (
+                          <a className={s.alt} href={`#${ticketId(next)}`}>
+                            {C.nextOne} <ArrowDown className={s.dn} />
+                          </a>
+                        )
+                      )}
+                    </div>
+                    {a.soldOut && <span className={s.stamp}>{C.soldOut}</span>}
+                    {a.garland && (
+                      <span className={s.fx} aria-hidden="true">
+                        <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                          <path d="M0 0Q50 40 100 0" />
+                        </svg>
+                        {BULBS.map((style, k) => (
+                          <i key={k} style={style} />
+                        ))}
+                      </span>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}

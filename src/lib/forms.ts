@@ -1,0 +1,94 @@
+// Sending the site's forms („Cere o ofertă” now, Contact later) by email, through Web3Forms: no server of our own.
+// The access key is public by design (Web3Forms puts it in the page's HTML) and only lets someone send us an email.
+// Until it exists, NEXT_PUBLIC_WEB3FORMS_KEY is empty: `next dev` pretends it worked, a production build answers
+// "unavailable" so nobody believes a request went out.
+import { EMAIL } from "./newsletter";
+
+export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+
+export type SendResult = { ok: true } | { ok: false; reason: "network" | "unavailable" };
+
+/**
+ * Sends `fields` as an email titled `subject`. `botcheck` is the hidden honeypot box: people never see it, so if it
+ * is ticked a bot filled the form, and we answer "sent" without sending anything.
+ */
+export async function sendForm(
+  subject: string,
+  fields: Record<string, string>,
+  botcheck: boolean,
+  { key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY, fetchImpl = fetch, dev = process.env.NODE_ENV !== "production" } = {},
+): Promise<SendResult> {
+  if (botcheck) return { ok: true };
+  if (!key) {
+    if (!dev) return { ok: false, reason: "unavailable" };
+    await new Promise((r) => setTimeout(r, 700));
+    return { ok: true };
+  }
+  try {
+    const res = await fetchImpl(WEB3FORMS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: key, subject, from_name: "Site AVA Art & Soul", ...fields }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { success?: boolean };
+    return res.ok && data.success !== false ? { ok: true } : { ok: false, reason: "network" };
+  } catch {
+    return { ok: false, reason: "network" };
+  }
+}
+
+// ---- „Cere o ofertă” (Pentru companii): three steps, each checked before going on.
+
+export type OfferInput = {
+  goals: string[];
+  other: string;
+  people: string;
+  date: string;
+  place: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  consent: boolean;
+};
+export type OfferField = "people" | "name" | "company" | "email" | "consent";
+export type OfferErrors = Partial<Record<OfferField, true>>;
+
+/** The fields each step asks for (step 1, the goals, is optional: some teams don't know yet). */
+export const OFFER_STEPS: readonly (readonly OfferField[])[] = [
+  [],
+  ["people"],
+  ["name", "company", "email", "consent"],
+];
+
+/** Which of a step's fields are wrong (step is 1-based); empty: go on. */
+export function validateOfferStep(step: number, v: OfferInput): OfferErrors {
+  const errors: OfferErrors = {};
+  for (const f of OFFER_STEPS[step - 1] ?? []) {
+    const bad =
+      f === "people"
+        ? !(Number(v.people) >= 1)
+        : f === "email"
+          ? !EMAIL.test(v.email.trim())
+          : f === "consent"
+            ? !v.consent
+            : !v[f].trim();
+    if (bad) errors[f] = true;
+  }
+  return errors;
+}
+
+/** The email Alessia receives: one readable line per answer, in Romanian. */
+export function offerFields(v: OfferInput): Record<string, string> {
+  const goals = v.goals.map((g) => (g === "altceva" ? `altceva: ${v.other.trim()}` : g));
+  return {
+    "Ce își doresc": goals.join(", ") || "—",
+    "Număr de persoane": v.people,
+    "Dată orientativă": v.date || "—",
+    Locație: v.place.trim() || "—",
+    Nume: v.name.trim(),
+    Firmă: v.company.trim(),
+    email: v.email.trim(),
+    Telefon: v.phone.trim() || "—",
+  };
+}

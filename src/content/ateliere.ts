@@ -22,6 +22,8 @@ export type Atelier = {
   seats: number;
   /** Set by hand for now; from E8 the payment Worker reports the seats left live. */
   soldOut: boolean;
+  /** The warm string of Christmas lights along the top of its ticket on „Ateliere de grup”. */
+  garland: boolean;
   /** Stripe Payment Link (E8). null until payments are set up. */
   paymentLink: string | null;
 };
@@ -39,6 +41,7 @@ export const ATELIERE: Atelier[] = [
     priceLei: 200,
     seats: 8,
     soldOut: true,
+    garland: false,
     paymentLink: null,
   },
   {
@@ -53,6 +56,7 @@ export const ATELIERE: Atelier[] = [
     priceLei: 200,
     seats: 8,
     soldOut: false,
+    garland: true,
     paymentLink: null,
   },
   {
@@ -67,6 +71,7 @@ export const ATELIERE: Atelier[] = [
     priceLei: 200,
     seats: 8,
     soldOut: false,
+    garland: true,
     paymentLink: null,
   },
 ];

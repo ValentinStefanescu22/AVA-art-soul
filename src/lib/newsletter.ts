@@ -7,7 +7,7 @@ export type NewsletterInput = { email: string; consent: boolean };
 export type NewsletterErrors = Partial<Record<keyof NewsletterInput, true>>;
 export type SubscribeResult = { ok: true } | { ok: false; reason: "network" | "unavailable" };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Which fields are wrong (empty object: all good). Messages are chosen by the form, in the page's language. */
 export function validateNewsletter({ email, consent }: NewsletterInput): NewsletterErrors {

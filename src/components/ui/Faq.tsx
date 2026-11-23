@@ -1,22 +1,32 @@
 import { Arrow } from "@/components/icons";
-import { FAQ } from "@/content/ro/home/faq";
+import { FAQ_COMMON, type FaqItem } from "@/content/ro/faq";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import Link from "next/link";
-import s from "./faq-acasa.module.css";
+import s from "./faq.module.css";
 
-/** Three questions as native <details> sharing a `name`: the browser keeps only one open, no JS. */
-export function FaqAcasa({ lang, className }: { lang: Locale; className?: string }) {
+type Props = {
+  lang: Locale;
+  items: readonly FaqItem[];
+  /** Shared by the page's <details>, so the browser keeps only one open (no JS). Unique per page. */
+  name: string;
+  /** Background and vertical padding: set by the page. */
+  className?: string;
+};
+
+/** „Întrebări frecvente” as cards (Faq3Carduri on the canvas): the questions, first one open, and „Ai altă întrebare?”. */
+export function Faq({ lang, items, name, className }: Props) {
+  const { title, other } = FAQ_COMMON;
   return (
     <section className={[s.fq, className].filter(Boolean).join(" ")} id="intrebari" aria-labelledby="fq-h">
       <div className={s.wrap}>
         <div className={s.head} data-reveal="">
-          <h2 id="fq-h">{FAQ.title}</h2>
+          <h2 id="fq-h">{title}</h2>
         </div>
         <div className={s.cards}>
           <div className={s.acc}>
-            {FAQ.items.map((item, i) => (
-              <details key={item.q} name="faq-acasa" open={i === 0} data-reveal="">
+            {items.map((item, i) => (
+              <details key={item.q} name={name} open={i === 0} data-reveal="">
                 <summary>
                   <span className={s.qq}>{item.q}</span>
                   <span className={s.ic} aria-hidden="true">
@@ -42,15 +52,15 @@ export function FaqAcasa({ lang, className }: { lang: Locale; className?: string
               </details>
             ))}
           </div>
-          <aside className={s.other} aria-label={FAQ.other.ask} data-reveal="">
-            <p className={s.ask}>{FAQ.other.ask}</p>
-            <p className={s.reply}>{FAQ.other.reply}</p>
+          <aside className={s.other} aria-label={other.ask} data-reveal="">
+            <p className={s.ask}>{other.ask}</p>
+            <p className={s.reply}>{other.reply}</p>
             <div className={s.links}>
               <Link className={s.more} href={href(lang, "contact")}>
-                {FAQ.other.write} <Arrow className={s.ar} />
+                {other.write} <Arrow className={s.ar} />
               </Link>
               <Link className={s.more} href={href(lang, "intrebariFrecvente")}>
-                {FAQ.other.all} <Arrow className={s.ar} />
+                {other.all} <Arrow className={s.ar} />
               </Link>
             </div>
           </aside>

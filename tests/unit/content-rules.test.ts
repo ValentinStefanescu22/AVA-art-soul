@@ -6,6 +6,10 @@ import path from "node:path";
 /** Sentences where a normally forbidden word is correct (the legal delimitations required by CLAUDE.md). */
 const ALLOWED_PHRASES = [
   "terapia ocupațională", // copii: „nu înlocuiesc logopedia, terapia ocupațională sau kinetoterapia”
+  // Atelier privat 1:1, the required disclaimer and its FAQ question (docs/continut-site.md): the therapy a child
+  // may need elsewhere, which the workshops do not replace.
+  "terapia logopedică",
+  "terapia de care are nevoie copilul",
   "terapii experiențiale și artterapie", // Alessia studiază (not a service she offers)
   // Her degrees, named as the diplomas name them (approved canvas copy): facts, not titles or services she offers.
   "cu licență în Psihologie", // Acasă, „Despre”

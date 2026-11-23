@@ -30,6 +30,15 @@ export function Arrow({ className }: IconProps) {
 }
 
 /** Points right; rotate it with CSS for down/up. */
+/** „Vezi următorul atelier ↓”: a link further down the same page. */
+export function ArrowDown({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 3V13M4 9L8 13L12 9" {...line} strokeWidth={1.5} />
+    </svg>
+  );
+}
+
 export function Chevron({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 16 16" aria-hidden="true">

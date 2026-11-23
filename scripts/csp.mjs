@@ -107,7 +107,11 @@ async function main() {
     indexable: process.env.SITE_INDEXABLE === "true",
     analytics: Boolean(process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN),
     // The newsletter posts to MailerLite from the browser: allow exactly that origin, once it is configured.
-    connectTo: process.env.NEXT_PUBLIC_NEWSLETTER_URL ? [new URL(process.env.NEXT_PUBLIC_NEWSLETTER_URL).origin] : [],
+    // where the forms send: MailerLite (newsletter) and Web3Forms (offer, contact), once their keys exist
+    connectTo: [
+      ...(process.env.NEXT_PUBLIC_NEWSLETTER_URL ? [new URL(process.env.NEXT_PUBLIC_NEWSLETTER_URL).origin] : []),
+      ...(process.env.NEXT_PUBLIC_WEB3FORMS_KEY ? ["https://api.web3forms.com"] : []),
+    ],
   });
   await writeFile(path.join(OUT, "_headers"), text);
   console.log(`csp: out/_headers written for ${pages.length} page(s)`);

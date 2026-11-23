@@ -42,6 +42,8 @@ Apoi **Settings → Secrets and variables → Actions → Variables** (publice, 
 | `SITE_URL` | `https://ava-art-soul.<ceva>.workers.dev` | URL-urile canonice, sitemap-ul și Open Graph |
 | `SITE_INDEXABLE` | `false` | **rămâne `false` până la lansare.** La lansare, pe domeniul real, devine `true` și Google poate indexa. |
 | `CF_ANALYTICS_TOKEN` | (gol deocamdată) | Cloudflare Web Analytics, la lansare |
+| `NEWSLETTER_URL` | (gol deocamdată) | adresa formularului MailerLite, unde trimite abonarea la newsletter |
+| `WEB3FORMS_KEY` | (gol deocamdată) | cheia Web3Forms (web3forms.com, gratuit, cu emailul Alessiei): „Cere o ofertă” și Contact trimit pe email. E publică prin natura ei. Cât e goală, formularele spun vizitatorului să scrie pe email. |
 
 ## 3. Siguranța repo-ului (Settings → Code security)
 

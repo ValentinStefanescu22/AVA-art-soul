@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PUBLISHED_LOCALES, toLocale } from "@/lib/i18n";
-import { PAGES, segments, type PageKey } from "@/lib/routes";
+import { PAGES, SERVICE_PAGES, segments, type PageKey } from "@/lib/routes";
 import { pageMeta, pageMetadata } from "@/lib/seo";
 
 // Temporary pages for everything in routes.ts that isn't built yet, so the menu and footer never lead to a 404.
 // Each stage that builds a real page removes it from PENDING (the real route folder then takes over).
-const BUILT: readonly PageKey[] = ["acasa", "despreNoi", "ceOferim"];
+const BUILT: readonly PageKey[] = ["acasa", "despreNoi", "ceOferim", ...SERVICE_PAGES];
 export const PENDING: readonly PageKey[] = (Object.keys(PAGES) as PageKey[]).filter((k) => !BUILT.includes(k));
 
 export const dynamicParams = false;

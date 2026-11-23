@@ -1,0 +1,215 @@
+// @vitest-environment jsdom
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { ReactElement } from "react";
+import AtelierPrivat from "@/app/[lang]/ce-oferim/atelier-privat/page";
+import AteliereDeGrup from "@/app/[lang]/ce-oferim/ateliere-de-grup/page";
+import Consiliere from "@/app/[lang]/ce-oferim/consiliere/page";
+import PentruCompanii from "@/app/[lang]/ce-oferim/pentru-companii/page";
+import Retreaturi from "@/app/[lang]/ce-oferim/retreaturi/page";
+import ScoliCopii from "@/app/[lang]/ce-oferim/scoli-si-copii/page";
+import { PENDING } from "@/app/[lang]/[...slug]/page";
+import { OfferForm } from "@/components/servicii/OfferForm";
+import { Tickets } from "@/components/servicii/Tickets";
+import { ATELIERE } from "@/content/ateliere";
+import { COMP_OFERTA } from "@/content/ro/servicii/pentru-companii";
+import { offerFields, sendForm, validateOfferStep, type OfferInput } from "@/lib/forms";
+import { SERVICE_PAGES } from "@/lib/routes";
+
+const params = Promise.resolve({ lang: "ro" });
+const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][] = [
+  ["Ateliere de grup", AteliereDeGrup],
+  ["Pentru companii", PentruCompanii],
+  ["Consiliere 1:1", Consiliere],
+  ["Atelier privat 1:1", AtelierPrivat],
+  ["Retreaturi", Retreaturi],
+  ["Pentru școli și copii", ScoliCopii],
+];
+
+describe("the service pages", () => {
+  it("are all built (none left on the temporary page)", () => {
+    for (const p of SERVICE_PAGES) expect(PENDING).not.toContain(p);
+  });
+
+  it.each(PAGES)("%s: one h1, and every link to #section has its section", async (title, Page) => {
+    const { container } = render(await Page({ params }));
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName(title);
+    for (const a of container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+      expect(container.querySelector(a.getAttribute("href")!), a.getAttribute("href")!).not.toBeNull();
+  });
+
+  it.each(PAGES.filter(([t]) => t !== "Retreaturi"))("%s ends with its FAQ, first answer open", async (_, Page) => {
+    const { container } = render(await Page({ params }));
+    const faq = container.querySelector("#intrebari")!;
+    expect(within(faq as HTMLElement).getByRole("heading", { name: "Întrebări frecvente" })).toBeInTheDocument();
+    expect(faq.querySelector("details")).toHaveAttribute("open");
+  });
+
+  it("Consiliere keeps the line between counselling and psychotherapy (CLAUDE.md)", async () => {
+    render(await Consiliere({ params }));
+    expect(screen.getByText(/nu înlocuiește psihoterapia sau tratamentul medical/)).toBeInTheDocument();
+  });
+
+  it("Atelier privat says the workshops don't replace the child's therapy (CLAUDE.md)", async () => {
+    render(await AtelierPrivat({ params }));
+    expect(
+      screen.getAllByText(/nu înlocuiesc terapia logopedică, ocupațională sau kinetoterapia/).length,
+    ).toBeGreaterThan(0);
+  });
+});
+
+describe("<Tickets>", () => {
+  afterEach(() => vi.useRealTimers());
+  const at = (ymd: string) => vi.useFakeTimers({ now: new Date(`${ymd}T10:00:00Z`), toFake: ["Date"] });
+
+  it("lists only workshops from today on, nearest first", () => {
+    at("2026-11-20");
+    render(<Tickets lang="ro" />);
+    const items = screen.getAllByRole("article");
+    expect(items).toHaveLength(ATELIERE.filter((a) => a.date >= "2026-11-20").length);
+    expect(items[0]).toHaveAccessibleName("Atelier cu tematică de Crăciun");
+  });
+
+  it("a full workshop keeps its stamp and points to the next one with seats, not to a button", () => {
+    at("2026-11-01");
+    const { container } = render(<Tickets lang="ro" />);
+    const full = container.querySelector("#atelier-2026-11-15-socializare")!;
+    expect(within(full as HTMLElement).getByText("Sold out")).toBeInTheDocument();
+    expect(within(full as HTMLElement).queryByRole("link", { name: "Mă înscriu" })).toBeNull();
+    expect(within(full as HTMLElement).getByRole("link", { name: /Vezi următorul atelier/ })).toHaveAttribute(
+      "href",
+      "#atelier-2026-12-06-craciun",
+    );
+  });
+
+  it("Christmas tickets get the string of lights; missing details show as [placeholders]", () => {
+    at("2026-11-20");
+    const { container } = render(<Tickets lang="ro" />);
+    const xmas = container.querySelector("#atelier-2026-12-06-craciun")!;
+    expect(xmas.querySelectorAll("i")).toHaveLength(17);
+    expect(within(xmas as HTMLElement).getByText("[ORA]")).toBeInTheDocument();
+    expect(within(xmas as HTMLElement).getByText("[LOCAȚIA]")).toBeInTheDocument();
+  });
+
+  it("says so when no date is set", () => {
+    at("2030-01-01");
+    render(<Tickets lang="ro" />);
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    expect(screen.getByText(/o anunț în curând/)).toBeInTheDocument();
+  });
+});
+
+describe("the offer form's rules", () => {
+  const ok: OfferInput = {
+    goals: ["O pauză reală", "altceva"],
+    other: "  un atelier de Crăciun ",
+    people: "12",
+    date: "",
+    place: "",
+    name: "Ana Pop",
+    company: "Firma SRL",
+    email: "ana@firma.ro",
+    phone: "",
+    consent: true,
+  };
+
+  it("checks each step's own fields; the goals are optional", () => {
+    expect(validateOfferStep(1, { ...ok, goals: [] })).toEqual({});
+    expect(validateOfferStep(2, { ...ok, people: "" })).toEqual({ people: true });
+    expect(validateOfferStep(2, { ...ok, people: "0" })).toEqual({ people: true });
+    expect(validateOfferStep(3, { ...ok, name: " ", email: "ana@", consent: false })).toEqual({
+      name: true,
+      email: true,
+      consent: true,
+    });
+    expect(validateOfferStep(3, ok)).toEqual({});
+  });
+
+  it("writes the email in readable lines", () => {
+    const f = offerFields(ok);
+    expect(f["Ce își doresc"]).toBe("O pauză reală, altceva: un atelier de Crăciun");
+    expect(f["Dată orientativă"]).toBe("—");
+    expect(f.email).toBe("ana@firma.ro");
+  });
+});
+
+describe("sendForm", () => {
+  const json = (body: unknown, status = 200) =>
+    vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
+
+  it("never sends what a bot filled in, but tells it all went well", async () => {
+    const fetchImpl = json({ success: true });
+    expect(await sendForm("s", {}, true, { key: "k", fetchImpl })).toEqual({ ok: true });
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("without a key: unavailable in production (nobody believes it was sent)", async () => {
+    expect(await sendForm("s", {}, false, { key: "", dev: false })).toEqual({ ok: false, reason: "unavailable" });
+  });
+
+  it("posts the key, the subject and the fields to Web3Forms", async () => {
+    const fetchImpl = json({ success: true });
+    expect(await sendForm("Cerere", { Nume: "Ana" }, false, { key: "k", fetchImpl })).toEqual({ ok: true });
+    const [url, init] = fetchImpl.mock.calls[0]!;
+    expect(url).toBe("https://api.web3forms.com/submit");
+    expect(JSON.parse(init.body)).toMatchObject({ access_key: "k", subject: "Cerere", Nume: "Ana" });
+  });
+
+  it("reports a refused or failed request as a network problem", async () => {
+    expect(await sendForm("s", {}, false, { key: "k", fetchImpl: json({ success: false }) })).toEqual({
+      ok: false,
+      reason: "network",
+    });
+    expect(await sendForm("s", {}, false, { key: "k", fetchImpl: json({}, 500) })).toEqual({
+      ok: false,
+      reason: "network",
+    });
+    const offline = vi.fn().mockRejectedValue(new TypeError("offline"));
+    expect(await sendForm("s", {}, false, { key: "k", fetchImpl: offline })).toEqual({ ok: false, reason: "network" });
+  });
+});
+
+describe("<OfferForm>", () => {
+  const C = COMP_OFERTA;
+  const next = () => screen.getByRole("button", { name: C.next });
+
+  it("goes one step at a time and stops on a missing answer, with the message on the field", async () => {
+    const u = userEvent.setup();
+    render(<OfferForm privacyHref="/ro/politica-de-confidentialitate" />);
+    expect(screen.getByText(C.steps[0]!)).toBeVisible();
+    expect(screen.getByText(C.steps[1]!)).not.toBeVisible();
+    await u.click(screen.getByRole("checkbox", { name: "Altceva" }));
+    await u.click(next());
+    expect(screen.getByText(C.steps[1]!)).toBeVisible();
+    await u.click(next());
+    const people = screen.getByRole("spinbutton", { name: C.people });
+    expect(people).toHaveAttribute("aria-invalid", "true");
+    expect(people).toHaveAccessibleDescription(C.errors.people);
+    expect(people).toHaveFocus();
+    await u.type(people, "10");
+    await u.click(next());
+    expect(screen.getByText(C.steps[2]!)).toBeVisible();
+    await u.click(screen.getByRole("button", { name: C.back }));
+    expect(screen.getByText(C.steps[1]!)).toBeVisible();
+    expect(people).toHaveValue(10); // nothing lost going back
+  });
+
+  it("sends the request and says thank you", async () => {
+    const u = userEvent.setup();
+    render(<OfferForm privacyHref="/ro/politica-de-confidentialitate" />);
+    await u.click(next());
+    await u.type(screen.getByRole("spinbutton", { name: C.people }), "8");
+    await u.click(next());
+    await u.click(screen.getByRole("button", { name: C.submit }));
+    expect(screen.getByRole("textbox", { name: C.name })).toHaveFocus();
+    await u.type(screen.getByRole("textbox", { name: C.name }), "Ana Pop");
+    await u.type(screen.getByRole("textbox", { name: C.company }), "Firma SRL");
+    await u.type(screen.getByRole("textbox", { name: C.email }), "ana@firma.ro");
+    await u.click(screen.getByRole("checkbox", { name: /Sunt de acord/ }));
+    await u.click(screen.getByRole("button", { name: C.submit }));
+    expect(screen.getByRole("button", { name: C.sending })).toBeDisabled();
+    // no Web3Forms key in tests: the dev stand-in answers after a moment
+    expect(await screen.findByRole("heading", { name: C.done.title }, { timeout: 2000 })).toHaveFocus();
+  });
+});
