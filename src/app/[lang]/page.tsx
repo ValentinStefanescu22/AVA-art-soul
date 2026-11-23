@@ -8,7 +8,9 @@ import { Hero } from "@/components/home/Hero";
 import { PopupNewsletter } from "@/components/home/PopupNewsletter";
 import { Testimoniale } from "@/components/home/Testimoniale";
 import { UrmatorulAtelier } from "@/components/home/UrmatorulAtelier";
+import { JsonLd } from "@/components/JsonLd";
 import { toLocale } from "@/lib/i18n";
+import { organization, person } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 import s from "./page.module.css";
 
@@ -23,6 +25,7 @@ export default async function Home({ params }: Props) {
   const lang = toLocale((await params).lang);
   return (
     <>
+      <JsonLd data={[organization(lang), person(lang)]} />
       <Hero lang={lang} />
       <Coperta lang={lang} className={s.despre} />
       <CeOferim lang={lang} copy={CE_OFERIM} className={s.ceOferim} />

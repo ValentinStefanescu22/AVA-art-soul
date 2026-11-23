@@ -28,7 +28,7 @@ export default async function Consiliere({ params }: Props) {
   const lang = toLocale((await params).lang);
   return (
     <>
-      <ServiceHero lang={lang} copy={CONS_HERO} />
+      <ServiceHero lang={lang} page="consiliere" copy={CONS_HERO} />
 
       <section className={`${band.ps} ${s.q}`} aria-labelledby="cq-h">
         <div className={`${s.wrap} ${s.stage}`}>

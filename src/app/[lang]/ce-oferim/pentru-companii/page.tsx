@@ -33,7 +33,7 @@ export default async function PentruCompanii({ params }: Props) {
   const lang = toLocale((await params).lang);
   return (
     <>
-      <ServiceHero lang={lang} copy={COMP_HERO} />
+      <ServiceHero lang={lang} page="pentruCompanii" copy={COMP_HERO} />
 
       <section className={`${s.formate} ${band.ps}`} aria-labelledby="cf-h">
         <div className={s.wrap}>

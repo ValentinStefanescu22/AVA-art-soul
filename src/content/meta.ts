@@ -1,3 +1,4 @@
+import type { ImageKey } from "@/generated/images";
 import type { Locale } from "@/lib/i18n";
 import type { PageKey } from "@/lib/routes";
 
@@ -105,4 +106,30 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
       description: "Programarea ta la AVA Art & Soul e înregistrată. Confirmarea și detaliile îți vin pe email.",
     },
   },
+};
+
+/**
+ * The picture shown when a page's link is shared (WhatsApp, Instagram, Facebook): one of the site's photos, as a
+ * 1200×630 card made by scripts/images.mjs. Mostly the page's own first photo.
+ */
+export const OG_IMAGE: Record<PageKey, ImageKey> = {
+  acasa: "atelier-hero",
+  despreNoi: "alessia",
+  ceOferim: "servicii-grup",
+  ateliereDeGrup: "atelier-hero",
+  pentruCompanii: "placeholder-companii",
+  consiliere: "placeholder-consiliere",
+  atelierPrivat: "placeholder-privat",
+  retreaturi: "placeholder-retreat",
+  scoliCopii: "placeholder-copii",
+  evenimente: "hero-lut",
+  galerie: "placeholder-piese",
+  contact: "servicii-privat",
+  intrebariFrecvente: "hero-lut",
+  inscriere: "hero-lut",
+  termeni: "hero-lut",
+  confidentialitate: "hero-lut",
+  cookies: "hero-lut",
+  multumim: "atelier-hero",
+  programareFacuta: "placeholder-consiliere",
 };

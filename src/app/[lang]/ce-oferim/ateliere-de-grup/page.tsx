@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { Picture } from "@/components/ui/Picture";
 import { GRUP_FAQ, GRUP_HERO, GRUP_HOW, GRUP_SOLICITA as SOL } from "@/content/ro/servicii/ateliere-de-grup";
+import { JsonLd } from "@/components/JsonLd";
+import { ATELIERE } from "@/content/ateliere";
+import { upcoming } from "@/lib/dates";
 import { toLocale } from "@/lib/i18n";
+import { workshopEvent } from "@/lib/jsonld";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import band from "@/components/servicii/band.module.css";
@@ -26,7 +30,9 @@ export default async function AteliereDeGrup({ params }: Props) {
   const lang = toLocale((await params).lang);
   return (
     <>
-      <ServiceHero lang={lang} copy={GRUP_HERO} />
+      {/* every upcoming workshop as a schema.org Event (the nightly rebuild drops the past ones) */}
+      <JsonLd data={upcoming(ATELIERE).map((a) => workshopEvent(lang, a))} />
+      <ServiceHero lang={lang} page="ateliereDeGrup" copy={GRUP_HERO} />
       <Tickets lang={lang} className={s.tickets} />
 
       <section className={s.sol} id="solicita" aria-labelledby="gs-h">

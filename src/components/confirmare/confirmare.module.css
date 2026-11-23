@@ -261,6 +261,12 @@
     translate: 0 16px;
   }
 }
+/* the steps only rise: their text can be the page's LCP (Programarea e făcută), and a faded-in LCP counts late */
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
+}
 @keyframes ticket-in {
   from {
     rotate: -6deg;
@@ -281,10 +287,12 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .nx,
   .go,
   .act {
     animation: up 0.8s var(--ease-out-soft) 0.5s backwards;
+  }
+  .nx {
+    animation: rise 0.8s var(--ease-out-soft) 0.5s backwards;
   }
   .act {
     animation-delay: 0.8s;

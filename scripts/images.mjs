@@ -15,6 +15,14 @@ const SRC = path.join(ROOT, "assets/images");
 const OUT = path.join(ROOT, "public/_img");
 const MANIFEST = path.join(ROOT, "src/generated/images.ts");
 
+export const OG = { width: 1200, height: 630 };
+// assets/brand/ava-vas.svg in cream, on a warm dark disc, 40px from the corner.
+const OG_MARK = `<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="0 0 152 152">
+  <circle cx="76" cy="76" r="36" fill="#3A2A20" fill-opacity=".78"/>
+  <g transform="translate(60 56) scale(.5)" fill="none" stroke="#F4EDE4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 6H42" stroke-width="4"/><path d="M26 7C26 13 27 15 25 18C17 24 12 31 12 43C12 55 19 64 24 72H40C45 64 52 55 52 43C52 31 47 24 39 18C37 15 38 13 38 7" stroke-width="2.8"/><path d="M14.5 35Q32 40 49.5 35M12.6 48Q32 53 51.4 48" stroke-width="2.4"/>
+  </g>
+</svg>`;
 export const WIDTHS = [480, 768, 1080, 1440, 1920, 2880];
 const QUALITY = { avif: 55, webp: 74 };
 // When the same image exists in several formats, the first one here is the master copy we encode from.
@@ -80,13 +88,31 @@ async function processImage({ key, rel }) {
       variants[format].push({ w, src: `/_img/${name}` });
     }
   }
+  // The link preview for WhatsApp, Instagram, Facebook (Open Graph): 1200×630, the photo cropped around its most
+  // interesting part, the AVA vase small in a corner. No text on it: the apps print the page's title under the image.
+  const og = `og-${key}-${hash}.jpg`;
+  if (!(await isFresh(path.join(OUT, og), mtimeMs))) {
+    await sharp(input)
+      .autoOrient()
+      .flatten({ background: "#E6D5BD" })
+      // a cut-out portrait stands whole on sand, like on the site; a photo is cropped around its most interesting part
+      .resize(
+        meta.hasAlpha
+          ? { width: OG.width, height: OG.height, fit: "contain", background: "#E6D5BD" }
+          : { width: OG.width, height: OG.height, fit: "cover", position: sharp.strategy.attention },
+      )
+      .composite([{ input: Buffer.from(OG_MARK), gravity: "southeast" }])
+      .jpeg({ quality: 80, mozjpeg: true })
+      .toFile(path.join(OUT, og));
+  }
+
   // A cut-out (transparent) photo gets no blurred preview: it would keep showing through the transparent parts.
   let blur = null;
   if (!meta.hasAlpha) {
     const tiny = await sharp(input).autoOrient().resize({ width: 16 }).blur(1).webp({ quality: 40 }).toBuffer();
     blur = `data:image/webp;base64,${tiny.toString("base64")}`;
   }
-  return { key, width, height, blur, ...variants };
+  return { key, width, height, blur, og: `/_img/${og}`, ...variants };
 }
 
 async function main() {

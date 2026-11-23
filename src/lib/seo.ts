@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { META } from "@/content/meta";
+import { META, OG_IMAGE } from "@/content/meta";
+import { IMAGES } from "@/generated/images";
 import { LANG_TAG, PUBLISHED_LOCALES, type Locale } from "./i18n";
 import { href, PAGES, type PageKey } from "./routes";
 import { SITE } from "./site";
@@ -24,6 +25,7 @@ export function pageMetadata(lang: Locale, page: PageKey): Metadata {
   for (const l of PUBLISHED_LOCALES) languages[LANG_TAG[l].html] = absoluteUrl(l, page);
   languages["x-default"] = absoluteUrl("ro", page);
   const index = SITE.indexable && PAGES[page].indexed;
+  const image = { url: IMAGES[OG_IMAGE[page]].og, width: 1200, height: 630, alt: title };
 
   return {
     // The home page title already contains the brand; the others get it from the layout's title template.
@@ -37,8 +39,9 @@ export function pageMetadata(lang: Locale, page: PageKey): Metadata {
       url: absoluteUrl(lang, page),
       title,
       description,
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: index ? { index: true, follow: true } : { index: false, follow: false },
   };
 }

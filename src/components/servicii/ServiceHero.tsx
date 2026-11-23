@@ -5,7 +5,7 @@ import { Letters } from "@/components/ui/Letters";
 import { Picture } from "@/components/ui/Picture";
 import type { ImageKey } from "@/generated/images";
 import type { Locale } from "@/lib/i18n";
-import { targetHref, type LinkTarget } from "@/lib/routes";
+import { targetHref, type LinkTarget, type PageKey } from "@/lib/routes";
 
 import s from "./service-hero.module.css";
 
@@ -27,7 +27,7 @@ export type ServiceHeroCopy = {
  * dark veil, the title centred, letter by letter, and the photo melting into the paper of the next section.
  * The main action is the green button, to a section of the page („#ateliere”) or to another page.
  */
-export function ServiceHero({ lang, copy }: { lang: Locale; copy: ServiceHeroCopy }) {
+export function ServiceHero({ lang, page, copy }: { lang: Locale; page: PageKey; copy: ServiceHeroCopy }) {
   const { label, title, lede, pills, cta, image, alt, focus } = copy;
   return (
     <section className={s.hero} aria-labelledby="sh-h" data-hx-dark="">
@@ -36,7 +36,7 @@ export function ServiceHero({ lang, copy }: { lang: Locale; copy: ServiceHeroCop
       </div>
       <div className={s.in}>
         <div className={s.up} style={{ "--d": ".1s" } as CSSProperties}>
-          <Breadcrumb lang={lang} label={label} />
+          <Breadcrumb lang={lang} page={page} label={label} />
         </div>
         <h1 className={s.title} id="sh-h" aria-label={title}>
           <Letters text={title} />

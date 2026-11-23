@@ -18,7 +18,7 @@ export default async function ScoliCopii({ params }: Props) {
   const lang = toLocale((await params).lang);
   return (
     <>
-      <ServiceHero lang={lang} copy={SCOLI_HERO} />
+      <ServiceHero lang={lang} page="scoliCopii" copy={SCOLI_HERO} />
       <HowItWorks lang={lang} copy={SCOLI_HOW} className={band.ps} />
       <Faq lang={lang} items={SCOLI_FAQ} name="faq-scoli" className={band.ss} />
     </>

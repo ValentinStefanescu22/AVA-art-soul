@@ -22,7 +22,7 @@ export default async function AtelierPrivat({ params }: Props) {
   const lang = toLocale((await params).lang);
   return (
     <>
-      <ServiceHero lang={lang} copy={PRIV_HERO} />
+      <ServiceHero lang={lang} page="atelierPrivat" copy={PRIV_HERO} />
 
       <section className={`${band.ps} ${s.pa}`} id="ateliere" aria-labelledby="pa-h">
         <div className={s.wrap}>

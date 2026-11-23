@@ -76,6 +76,7 @@ Nicăieri adresa exactă. Pe site apare „București”, plus zona sau locația
 - Un singur moment orchestrat la încărcare (hero), apoi mișcare discretă. La scroll (cerut de Vali, 11 nov 2026): blocurile de conținut apar o singură dată, opacitate + ridicare de 16px, 800ms ease-out, decalaj de 80ms între frați; nimic ascuns fără JS sau cu `prefers-reduced-motion` (vezi `REVEAL` în `.aidesigner/acasa_combine.py`).
 - Animații întreruptibile (lerp / spring din poziția curentă), fără să blocheze input-ul. Easing ease-out, sub ~300ms pentru interacțiuni.
 - Tot ce se mișcă respectă `prefers-reduced-motion`.
+- Textul sau imaginea care poate fi LCP (cel mai mare lucru de pe primul ecran, pe telefon) nu apare cu fade (opacitate de la 0): Chrome îl numără abia când devine vizibil. Doar se ridică (`translate`). Pe CI, Evenimente și Programare făcută au avut LCP 3,1–3,4 s din cauza asta (E5).
 
 ## Detalii UX de aplicat (din lista celor 20)
 
@@ -131,6 +132,7 @@ Planul aprobat: E0 fundația → E1 piese comune → E2 Acasă → E3 Despre / C
 - Toate paginile sunt în `src/lib/routes.ts`; titlurile și descrierile pentru Google în `src/content/meta.ts`.
 - Paginile de servicii (E4) sunt făcute din piese comune, în `src/components/servicii/`: `ServiceHero`, `HowItWorks`, `Booking` (locul calendarului Cal.com, până la E8), `ComingSoon` (Retreaturi, apoi Evenimente), `band.module.css` (fundalurile secțiunilor). FAQ-ul e `src/components/ui/Faq.tsx`. Textele sunt în `src/content/ro/servicii/`. Formularele trimit pe email prin `src/lib/forms.ts` (Web3Forms).
 - Restul paginilor (E5): Întrebări frecvente și cele 4 pagini legale au același șablon cu file, în `src/components/legal/` (textele în `src/content/ro/legal/`, din `docs/texte-legale.md`); Mulțumim, Programare făcută și 404 în `src/components/confirmare/` (Mulțumim citește `?atelier=<id>` din `ateliere.ts`; pagina 404 e `src/app/global-not-found.tsx`); Contact trimite tot prin `src/lib/forms.ts`. Header + main + footer stau în `src/components/layout/Document.tsx`, folosit de layout și de 404.
+- SEO (E6): imaginea de previzualizare (Open Graph, 1200×630) o face `scripts/images.mjs` din fiecare poză; ce poză are fiecare pagină e în `OG_IMAGE` (`src/content/meta.ts`). `sitemap.xml` vine din `src/app/sitemap.ts` (doar paginile `indexed`). Datele structurate (JSON-LD) sunt în `src/lib/jsonld.ts`: afacerea + Alessia pe Acasă, atelierele ca Event pe Ateliere de grup, BreadcrumbList în `Breadcrumb`.
 - Regulile de conținut de mai jos sunt și test (`tests/unit/content-rules.test.ts`).
 - Headerele de securitate și CSP-ul (cu hash-uri per pagină) le scrie `scripts/csp.mjs` după build, în `out/_headers`.
 - Publicarea: `docs/deploy.md`. Subagenți: Haiku pentru muncă mecanică, Sonnet pentru porturi după tipar, Opus pentru piesele grele.

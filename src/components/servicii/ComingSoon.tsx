@@ -6,7 +6,7 @@ import { Picture } from "@/components/ui/Picture";
 import type { LAYOUT_COPY } from "@/content/ro/layout";
 import type { ImageKey } from "@/generated/images";
 import type { Locale } from "@/lib/i18n";
-import { href } from "@/lib/routes";
+import { href, type PageKey } from "@/lib/routes";
 
 import s from "./coming-soon.module.css";
 
@@ -30,7 +30,17 @@ export type ComingSoonCopy = {
  * „În curând” page (Retreat1Ecran / Evenimente1Ecran on the canvas): a photo over the whole screen, a pill, the title,
  * two lines and an email sign-up in it. `id` must be unique on the page (it names the form's fields).
  */
-export function ComingSoon({ lang, copy, id }: { lang: Locale; copy: ComingSoonCopy; id: string }) {
+export function ComingSoon({
+  lang,
+  page,
+  copy,
+  id,
+}: {
+  lang: Locale;
+  page: PageKey;
+  copy: ComingSoonCopy;
+  id: string;
+}) {
   const { crumb, pill, title, lede, note, image, alt, focus, form } = copy;
   const delay = (d: string) => ({ "--d": d }) as CSSProperties;
   return (
@@ -41,7 +51,7 @@ export function ComingSoon({ lang, copy, id }: { lang: Locale; copy: ComingSoonC
       <div className={s.in}>
         {crumb && (
           <div className={s.up} style={delay(".1s")}>
-            <Breadcrumb lang={lang} label={crumb} />
+            <Breadcrumb lang={lang} page={page} label={crumb} />
           </div>
         )}
         <span className={`${s.soon} ${s.up}`} style={delay(".2s")}>
@@ -54,7 +64,7 @@ export function ComingSoon({ lang, copy, id }: { lang: Locale; copy: ComingSoonC
             into a tall screen, counts for less), and Chrome only counts it once it shows (Lighthouse, E4). */}
         <p className={s.lede}>{lede}</p>
         <p className={s.note}>{note}</p>
-        <div className={s.up} style={delay(".85s")}>
+        <div className={s.rise} style={delay(".85s")}>
           <NewsletterForm
             id={`${id}-nl`}
             copy={form as (typeof LAYOUT_COPY)["newsletter"]}

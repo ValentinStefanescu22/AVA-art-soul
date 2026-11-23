@@ -13,5 +13,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Retreaturi: „În curând” with an email sign-up (Retreat1Ecran on the canvas). The footer comes from the layout. */
 export default async function Retreaturi({ params }: Props) {
   const lang = toLocale((await params).lang);
-  return <ComingSoon lang={lang} copy={RETREATURI} id="rt" />;
+  return <ComingSoon lang={lang} page="retreaturi" copy={RETREATURI} id="rt" />;
 }

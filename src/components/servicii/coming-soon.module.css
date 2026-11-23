@@ -119,6 +119,17 @@
     animation: up 0.8s var(--ease-out-soft) backwards;
     animation-delay: var(--d, 0.5s);
   }
+  /* The form only rises, it doesn't fade in: its consent text can be the screen's largest text (Evenimente, whose lede
+     is short), and Chrome counts the LCP only once it shows, which put LCP at 3.4 s on the CI runner (E5). */
+  .rise {
+    animation: rise 0.8s var(--ease-out-soft) backwards;
+    animation-delay: var(--d, 0.5s);
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
 }
 @keyframes up {
   from {

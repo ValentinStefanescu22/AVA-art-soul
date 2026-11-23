@@ -13,5 +13,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Evenimente: „În curând” with an email sign-up (Evenimente1Ecran on the canvas), like Retreaturi. */
 export default async function Evenimente({ params }: Props) {
   const lang = toLocale((await params).lang);
-  return <ComingSoon lang={lang} copy={EVENIMENTE} id="ev" />;
+  return <ComingSoon lang={lang} page="evenimente" copy={EVENIMENTE} id="ev" />;
 }
