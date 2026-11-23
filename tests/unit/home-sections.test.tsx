@@ -43,7 +43,7 @@ describe("<Coperta>", () => {
 
 describe("<CeOferim>", () => {
   it("opens the hovered / focused panel and links each to its service page", async () => {
-    const { container } = render(<CeOferim lang="ro" />);
+    const { container } = render(<CeOferim lang="ro" copy={CE_OFERIM} />);
     const panels = container.querySelector("[data-a]")!;
     const links = Array.from(panels.querySelectorAll("a"));
     expect(links).toHaveLength(CE_OFERIM.panels.length);

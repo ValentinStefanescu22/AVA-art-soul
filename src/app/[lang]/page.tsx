@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CeOferim } from "@/components/home/CeOferim";
 import { Coperta } from "@/components/home/Coperta";
+import { CE_OFERIM } from "@/content/ro/home/ce-oferim";
 import { Faq } from "@/components/ui/Faq";
 import { FAQ_ACASA } from "@/content/ro/home/faq";
 import { Hero } from "@/components/home/Hero";
@@ -24,7 +25,7 @@ export default async function Home({ params }: Props) {
     <>
       <Hero lang={lang} />
       <Coperta lang={lang} className={s.despre} />
-      <CeOferim lang={lang} className={s.ceOferim} />
+      <CeOferim lang={lang} copy={CE_OFERIM} className={s.ceOferim} />
       <UrmatorulAtelier lang={lang} className={s.urmator} />
       <Testimoniale lang={lang} className={s.oameni} />
       <Faq lang={lang} items={FAQ_ACASA} name="faq-acasa" className={s.faq} />

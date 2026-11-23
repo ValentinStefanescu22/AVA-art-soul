@@ -58,8 +58,23 @@ export function HeroStamp({ sealText }: { sealText: string }) {
     let pressed = false;
     let raf = 0;
     let visible = true;
-    const t0 = performance.now();
+    let t0 = performance.now();
     let last = t0;
+
+    // Where the stamp sits in the hero, measured once and again only when the hero changes size: reading
+    // getBoundingClientRect() every frame, right after the previous frame's writes, forced a full layout each time
+    // (long tasks on slow phones, Lighthouse total blocking time, 23 nov 2026).
+    const geo = { cx: 0, cy: 0, r: 1, w: 1 };
+    const measure = () => {
+      const h = hero.getBoundingClientRect();
+      const sr = st.getBoundingClientRect();
+      geo.cx = sr.left - h.left + sr.width / 2;
+      geo.cy = sr.top - h.top + sr.height / 2;
+      geo.r = sr.width / 2;
+      geo.w = h.width;
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(hero);
 
     const move = (el: SVGGElement | null, k: number, ux: number, uy: number) =>
       el?.setAttribute("transform", `translate(${(ux * k).toFixed(2)} ${(uy * k).toFixed(2)})`);
@@ -68,9 +83,7 @@ export function HeroStamp({ sealText }: { sealText: string }) {
       raf = 0;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const h = hero.getBoundingClientRect();
-      const sr = st.getBoundingClientRect();
-      const c = { x: sr.left - h.left + sr.width / 2, y: sr.top - h.top + sr.height / 2, r: sr.width / 2 };
+      const c = { x: geo.cx, y: geo.cy, r: geo.r };
       if (!target.on) {
         const a = -2.35 + ((now - t0) / 1000) * 0.12;
         target.x = c.x + Math.cos(a) * c.r * 1.25;
@@ -88,7 +101,7 @@ export function HeroStamp({ sealText }: { sealText: string }) {
       const g = glow.current?.style;
       g?.setProperty("--lx", `${px.x.toFixed(1)}px`);
       g?.setProperty("--ly", `${py.x.toFixed(1)}px`);
-      g?.setProperty("--lr", `${Math.max(200, Math.min(380, h.width * 0.24)).toFixed(0)}px`);
+      g?.setProperty("--lr", `${Math.max(200, Math.min(380, geo.w * 0.24)).toFixed(0)}px`);
 
       let press = reduce ? 1 : Math.min(1, Math.max(0, (now - t0 - 150) / 1300));
       press = 1 - Math.pow(1 - press, 3); // ease-out
@@ -122,12 +135,23 @@ export function HeroStamp({ sealText }: { sealText: string }) {
         raf = requestAnimationFrame(tick);
       }
     });
-    io.observe(hero);
     hero.addEventListener("pointermove", onMove);
     hero.addEventListener("pointerleave", onLeave);
-    raf = requestAnimationFrame(tick);
+    // The light and the press start once the page has finished starting up (React waking it up), not in the middle
+    // of it: on a slow phone they would otherwise compete for the same first second. A fast device is idle at once.
+    const begin = () => {
+      measure();
+      t0 = last = performance.now();
+      io.observe(hero);
+      raf = requestAnimationFrame(tick);
+    };
+    const idle =
+      "requestIdleCallback" in window ? requestIdleCallback(begin, { timeout: 1200 }) : setTimeout(begin, 200);
     return () => {
+      if ("cancelIdleCallback" in window) cancelIdleCallback(idle as number);
+      else clearTimeout(idle);
       cancelAnimationFrame(raf);
+      ro.disconnect();
       io.disconnect();
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);

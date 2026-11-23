@@ -6,13 +6,15 @@ import { ATELIERE } from "@/content/ateliere";
 import { HERO } from "@/content/ro/home/hero";
 
 beforeEach(() => {
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe() {}
-      disconnect() {}
-    },
-  );
+  // jsdom has neither observer; the stamp only needs them to exist
+  for (const name of ["IntersectionObserver", "ResizeObserver"])
+    vi.stubGlobal(
+      name,
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
 });
 afterEach(() => vi.useRealTimers());
