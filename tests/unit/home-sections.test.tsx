@@ -14,7 +14,7 @@ describe("<Coperta>", () => {
   const btn = (w: string) => screen.getByRole("button", { name: new RegExp(w) });
 
   it("starts on the first role and switches on click", async () => {
-    const { container } = render(<Coperta lang="ro" />);
+    const { container } = render(<Coperta lang="ro" copy={COPERTA} />);
     expect(btn(a.word)).toHaveAttribute("aria-pressed", "true");
     expect(btn(b.word)).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(btn(b.word));
@@ -24,7 +24,7 @@ describe("<Coperta>", () => {
   });
 
   it("switches with the keyboard (Tab focuses, Enter presses)", async () => {
-    render(<Coperta lang="ro" />);
+    render(<Coperta lang="ro" copy={COPERTA} />);
     await userEvent.tab();
     await userEvent.tab(); // first: role a, second: the "Povestea mea" link is after role b
     expect(btn(b.word)).toHaveAttribute("aria-pressed", "true");
@@ -33,7 +33,7 @@ describe("<Coperta>", () => {
   });
 
   it("links to Despre noi", () => {
-    render(<Coperta lang="ro" />);
+    render(<Coperta lang="ro" copy={COPERTA} />);
     expect(screen.getByRole("link", { name: new RegExp(COPERTA.link) })).toHaveAttribute(
       "href",
       href("ro", "despreNoi"),

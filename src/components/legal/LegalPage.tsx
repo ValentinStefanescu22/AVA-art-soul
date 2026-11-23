@@ -1,4 +1,5 @@
 import { withTodos } from "@/components/ui/Todo";
+import { content } from "@/content";
 import type { LegalDoc } from "@/content/ro/legal/types";
 import type { Locale } from "@/lib/i18n";
 import { LegalShell } from "./LegalShell";
@@ -7,9 +8,13 @@ import s from "./legal-page.module.css";
 
 /** A legal text (canvas „Legal… 4”: tabs, title, last update, sections; no „Pe scurt”). */
 export function LegalPage({ lang, doc }: { lang: Locale; doc: LegalDoc }) {
+  const L = content(lang).legalTabs.LEGAL_LABELS;
   return (
     <LegalShell lang={lang} current={doc.page} title={doc.h1}>
-      <p className={s.upd}>Ultima actualizare: {withTodos(doc.updated)}</p>
+      <p className={s.upd}>
+        {L.updated} {withTodos(doc.updated)}
+      </p>
+      {L.note && <p className={s.note}>{L.note}</p>}
       <article className={s.art}>
         {doc.sections.map((sec) => (
           <section key={sec.id} className={s.s} id={sec.id} aria-labelledby={`${sec.id}-h`} data-reveal="">
@@ -31,9 +36,8 @@ export function LegalPage({ lang, doc }: { lang: Locale; doc: LegalDoc }) {
                     ))}
                   </ul>
                 );
-              // „Tabel:” propus de Claude, de aprobat (screen readers; the section itself already has the h2's name)
               return (
-                <div key={i} className={s.tw} tabIndex={0} role="region" aria-label={`Tabel: ${sec.h2}`}>
+                <div key={i} className={s.tw} tabIndex={0} role="region" aria-label={`${L.table} ${sec.h2}`}>
                   <table>
                     <thead>
                       <tr>

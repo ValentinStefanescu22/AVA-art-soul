@@ -14,6 +14,9 @@ const urls = readdirSync(OUT, { recursive: true, withFileTypes: true })
       .join("/")
       .replace(/\.html$/, ""),
   )
+  // English pages are the same templates with other words: measuring /en (the home page) is enough, and keeps
+  // the CI run from doubling (E7). Every Romanian page is measured.
+  .filter((p) => !p.startsWith("en/"))
   .map((p) => `http://localhost:${PORT}/${p}`);
 
 // Two kinds of machine, two strictnesses for the speed budgets (Vali, 23 nov 2026: „what makes most sense”).

@@ -24,6 +24,7 @@
 .hx[data-tone="dark"],
 :global(body:has([data-hx-dark])) .hx:not([data-tone]) {
   color: var(--color-paper);
+  --seg-on: var(--color-ink); /* LangSwitch: the current language's letters on the cream fill */
 }
 
 .bar {
@@ -358,8 +359,13 @@
   outline-color: var(--color-glow);
 }
 
+/* RO / EN: in the pill on desktop; on phones it lives in the menu sheet (MobileMenu) */
+.lang {
+  display: flex;
+}
 @media (max-width: 1020px) {
-  .nav {
+  .nav,
+  .lang {
     display: none;
   }
   .burger,

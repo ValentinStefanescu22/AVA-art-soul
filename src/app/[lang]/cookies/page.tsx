@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { COOKIES } from "@/content/ro/legal/cookies";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,5 +11,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Cookies({ params }: Props) {
-  return <LegalPage lang={toLocale((await params).lang)} doc={COOKIES} />;
+  const lang = toLocale((await params).lang);
+  return <LegalPage lang={lang} doc={content(lang).legalCookies.COOKIES} />;
 }

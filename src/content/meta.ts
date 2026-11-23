@@ -106,6 +106,103 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
       description: "Programarea ta la AVA Art & Soul e înregistrată. Confirmarea și detaliile îți vin pe email.",
     },
   },
+  en: {
+    acasa: {
+      title: "AVA Art & Soul · Ceramics workshops and counselling in Bucharest",
+      description:
+        "Creative clay workshops, personal development counselling and retreats in Bucharest, with Alessia Văideanu. Self-discovery through creation.",
+    },
+    despreNoi: {
+      title: "About us",
+      description:
+        "I’m Alessia Văideanu, a ceramic artist and accredited personal development counsellor. The story of AVA Art & Soul and the community around it.",
+    },
+    ceOferim: {
+      title: "What we offer",
+      description:
+        "Group workshops, workshops for companies, 1:1 counselling, private workshops, retreats and workshops for schools and children, in Bucharest.",
+    },
+    ateliereDeGrup: {
+      title: "Group ceramics workshops",
+      description:
+        "Every month we gather around clay, with a new theme. 3 hours, snack and drink included, no experience needed. See the dates and sign up.",
+    },
+    pentruCompanii: {
+      title: "Ceramics workshops for companies",
+      description:
+        "Team building and wellbeing with clay for teams: a real break from stress, where colleagues get to know each other as people. Ask for a tailored offer.",
+    },
+    consiliere: {
+      title: "1:1 personal development counselling",
+      description:
+        "One-to-one personal development counselling sessions with Alessia Văideanu, online or face to face, in Bucharest. Book a session.",
+    },
+    atelierPrivat: {
+      title: "Private 1:1 ceramics workshop",
+      description:
+        "A ceramics workshop just for you: private hand-building or self-discovery through art, at your own pace, with Alessia Văideanu. Book your place.",
+    },
+    retreaturi: {
+      title: "Retreats",
+      description:
+        "Retreats of creation and self-discovery through art with AVA Art & Soul. We’re preparing them now: leave your email and be the first to know.",
+    },
+    scoliCopii: {
+      title: "Ceramics workshops for schools and children",
+      description:
+        "Clay hand-building workshops for children aged 6 and over and for schools (Școala altfel, Green Week): 60 minutes, materials included.",
+    },
+    evenimente: {
+      title: "Events",
+      description:
+        "The events AVA Art & Soul is preparing in Bucharest. Subscribe to the newsletter and be the first to know when we announce something new.",
+    },
+    galerie: {
+      title: "Gallery",
+      description:
+        "Photos from AVA Art & Soul workshops: people, clay and the pieces shaped together, from group workshops to events for companies.",
+    },
+    contact: {
+      title: "Contact",
+      description:
+        "Write to us about workshops, counselling or collaborations. We reply within 24 hours, by email, phone or Instagram @ava.art.soul.",
+    },
+    intrebariFrecvente: {
+      title: "Frequently asked questions",
+      description:
+        "Answers about workshops, registration and payment, cancellation, counselling, workshops for companies and for children at AVA Art & Soul.",
+    },
+    inscriere: {
+      title: "Registration, payment and cancellation",
+      description:
+        "How to sign up for AVA Art & Soul workshops, how to pay (online or by bank transfer) and what happens if you can no longer come.",
+    },
+    termeni: {
+      title: "Terms and conditions",
+      description:
+        "The terms and conditions for using the AVA Art & Soul site and for taking part in workshops, counselling sessions and events.",
+    },
+    confidentialitate: {
+      title: "Privacy policy",
+      description:
+        "What personal data AVA Art & Soul collects, why, how long we keep it and what rights you have under the GDPR. Short and clear.",
+    },
+    cookies: {
+      title: "Cookies",
+      description:
+        "The AVA Art & Soul site uses no marketing or tracking cookies. Find out what we measure, without cookies, and how we protect your data.",
+    },
+    multumim: {
+      title: "Thank you!",
+      description:
+        "Your payment was received and your place is confirmed. The details, including the exact address, are on their way by email.",
+    },
+    programareFacuta: {
+      title: "Booking made",
+      description:
+        "Your booking with AVA Art & Soul is registered. The confirmation and details are on their way by email.",
+    },
+  },
 };
 
 /**

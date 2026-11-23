@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HowItWorks } from "@/components/servicii/HowItWorks";
 import { ServiceHero } from "@/components/servicii/ServiceHero";
 import { Faq } from "@/components/ui/Faq";
-import { SCOLI_FAQ, SCOLI_HERO, SCOLI_HOW } from "@/content/ro/servicii/scoli-si-copii";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import band from "@/components/servicii/band.module.css";
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Pentru școli și copii: the photo hero, „Cum funcționează”, the FAQ (canvas: ScoliHero, ScoliDetalii, ScoliFaq). */
 export default async function ScoliCopii({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const { SCOLI_FAQ, SCOLI_HERO, SCOLI_HOW } = content(lang).serviciiScoliSiCopii;
   return (
     <>
       <ServiceHero lang={lang} page="scoliCopii" copy={SCOLI_HERO} />

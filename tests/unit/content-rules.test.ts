@@ -11,6 +11,13 @@ const ALLOWED_PHRASES = [
   "terapia logopedică",
   "terapia de care are nevoie copilul",
   "terapii experiențiale și artterapie", // Alessia studiază (not a service she offers)
+  // The same delimitations in English (E7, src/content/en/**).
+  "speech therapy, occupational therapy or physiotherapy",
+  "the therapy my child needs",
+  "difference between counselling and therapy",
+  "by a licensed psychotherapist",
+  "experiential therapies and art therapy", // Despre noi: what she studies, not a service
+  "Unifying Experiential Psychotherapy", // Despre noi, „Formări”: the master's programme's name
   // Întrebări frecvente, „Generale” (docs/continut-site.md, verbatim): the line between counselling and psychotherapy,
   // which only an authorised psychotherapist offers — i.e. not a service of hers.
   "diferența dintre consiliere și terapie",
@@ -28,6 +35,13 @@ const RULES: { name: string; pattern: RegExp }[] = [
   { name: "Alessia is not a psychotherapist", pattern: /psihoterapeut/i },
   { name: "„terapie” / „art-terapie” is not a service offered", pattern: /\b(art-?)?terapi(e|a|i|ei)\b/i },
   { name: "the workshop address is never published", pattern: /Elefterie/i },
+  // The same rules for the English pages (E7).
+  { name: "Alessia is not a psychologist (EN)", pattern: /psychologist/i },
+  { name: "Alessia is not a psychotherapist (EN)", pattern: /psychotherapist/i },
+  {
+    name: "„therapy” / „art therapy” is not a service offered (EN)",
+    pattern: /\b(art[- ]?)?therap(y|ies|ist|ists)\b/i,
+  },
   {
     name: "collaborators are „colaboratoare”, not team or co-founders",
     pattern: /co-?fondatoare|co-?organizatoare|echipa AVA|echipa noastră/i,
@@ -54,6 +68,9 @@ describe("content rules (CLAUDE.md)", () => {
     expect(contentViolations("Atelier de ceramică şi pictură")).toHaveLength(1);
     expect(contentViolations("Strada Elefterie 31")).toHaveLength(1);
     expect(contentViolations("colegele din echipa AVA")).toHaveLength(1);
+    expect(contentViolations("I'm a psychologist")).toHaveLength(1);
+    expect(contentViolations("Art therapy sessions")).toHaveLength(1);
+    expect(contentViolations("therapy sessions with Alessia")).toHaveLength(1);
   });
 
   it("allow the required legal delimitations", () => {

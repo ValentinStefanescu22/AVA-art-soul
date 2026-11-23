@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { COMP_OFERTA as C } from "@/content/ro/servicii/pentru-companii";
+import type { COMP_OFERTA } from "@/content/ro/servicii/pentru-companii";
 import {
   OFFER_STEPS,
   offerFields,
@@ -40,8 +40,9 @@ function read(form: HTMLFormElement): OfferInput {
  * „Cere o ofertă” one question at a time, like Typeform (CompOferta4Pasi): a progress bar, three steps, „Înapoi” and
  * „Mai departe”. Each step is checked before going on; a wrong field gets its message and the focus. Sent by email
  * through Web3Forms (src/lib/forms.ts). Before JavaScript runs, all three steps show one under the other.
+ * The texts (`copy`) come from the server page, in its language.
  */
-export function OfferForm({ privacyHref }: { privacyHref: string }) {
+export function OfferForm({ copy: C, privacyHref }: { copy: typeof COMP_OFERTA; privacyHref: string }) {
   const live = useSyncExternalStore(
     noSubscribe,
     () => true,

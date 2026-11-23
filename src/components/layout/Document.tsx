@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/ui/RevealObserver";
-import { CONTACT, LAYOUT_COPY, NAV, SERVICES } from "@/content/ro/layout";
+import { content } from "@/content";
 import { bodoni, bodoniItalic, literata, pinyon } from "@/lib/fonts";
 import { LANG_TAG, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
@@ -12,6 +12,7 @@ import { SITE } from "@/lib/site";
  * app/global-not-found.tsx (the 404 page, which Next renders without any layout).
  */
 export function Document({ lang, children }: { lang: Locale; children: ReactNode }) {
+  const { CONTACT, LAYOUT_COPY, NAV, SERVICES } = content(lang).layout;
   return (
     <html
       lang={LANG_TAG[lang].html}

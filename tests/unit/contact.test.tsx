@@ -47,7 +47,7 @@ describe("<ContactForm>", () => {
 
   it("blocks step 1 without a topic, then goes step to step, nothing lost going back", async () => {
     const u = userEvent.setup();
-    render(<ContactForm privacyHref="/ro/politica-de-confidentialitate" />);
+    render(<ContactForm copy={C} privacyHref="/ro/politica-de-confidentialitate" />);
     await u.click(next());
     const first = screen.getByRole("checkbox", { name: C.topics[0]! });
     expect(first).toHaveAttribute("aria-invalid", "true");
@@ -65,7 +65,7 @@ describe("<ContactForm>", () => {
 
   it("sends the message and says thank you", async () => {
     const u = userEvent.setup();
-    render(<ContactForm privacyHref="/ro/politica-de-confidentialitate" />);
+    render(<ContactForm copy={C} privacyHref="/ro/politica-de-confidentialitate" />);
     await u.click(screen.getByRole("checkbox", { name: "Retreat" }));
     await u.click(next());
     await u.click(next());

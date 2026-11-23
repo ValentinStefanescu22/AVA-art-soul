@@ -1,4 +1,5 @@
 import { todayInBucharest, upcoming } from "@/lib/dates";
+import type { Locale } from "@/lib/i18n";
 
 // The group workshops (Ateliere de grup), the file Vali updates when Alessia sets a new date.
 // The site shows the nearest upcoming one on Acasă (announcement strip + „Următorul atelier”) and all upcoming ones on
@@ -6,6 +7,9 @@ import { todayInBucharest, upcoming } from "@/lib/dates";
 //
 // To add a workshop: copy a block, change the fields, keep the dates in YYYY-MM-DD. Unknown details stay null and
 // show as a visible [PLACEHOLDER] until filled in.
+//
+// English (the /en pages) is optional: `en: { title, description, zone }`. Any part left out, or the whole `en`,
+// shows the Romanian text instead, so a new workshop can go up in Romanian only.
 
 export type Atelier = {
   /** Unique, e.g. "2026-12-06-craciun". Used in links and tests. */
@@ -29,6 +33,8 @@ export type Atelier = {
   garland: boolean;
   /** Stripe Payment Link (E8). null until payments are set up. */
   paymentLink: string | null;
+  /** Optional English texts for /en; whatever is missing falls back to the Romanian above. */
+  en?: { title?: string; description?: string; zone?: string };
 };
 
 export const ATELIERE: Atelier[] = [
@@ -46,6 +52,13 @@ export const ATELIERE: Atelier[] = [
     soldOut: true,
     garland: false,
     paymentLink: null,
+    // en: Claude, to be checked by Alessia
+    en: {
+      title: "Ceramics & socialising workshop",
+      description:
+        "A quiet evening with clay, colour and new people. We shape our pieces together, then you paint yours with underglaze, special colours for ceramics, and in between we chat and enjoy a homemade drink and snack.",
+      zone: "Cotroceni, Sector 5",
+    },
   },
   {
     id: "2026-12-06-craciun",
@@ -62,6 +75,13 @@ export const ATELIERE: Atelier[] = [
     soldOut: false,
     garland: true,
     paymentLink: null,
+    // en: Claude, to be checked by Alessia
+    en: {
+      title: "Christmas-themed workshop",
+      description:
+        "In the spirit of the holidays: ceramics and painting on ceramics in the same workshop, with breaks to socialise and snacks.",
+      zone: "Cotroceni, Sector 6",
+    },
   },
   {
     id: "2026-12-13-vision-board",
@@ -79,8 +99,21 @@ export const ATELIERE: Atelier[] = [
     soldOut: false,
     garland: true,
     paymentLink: null,
+    // en: Claude, to be checked by Alessia
+    en: {
+      title: "Vision Board workshop “New Year Better Me”",
+      description:
+        "We enjoy good drinks in the company of lovely people. We pause the end-of-year rush, look back gently at what has been and, with scissors, glue and colours in hand, imagine the year ahead. You go home with your own vision board and a clear intention for the new year.",
+      zone: "KINK coffee, Sector 3",
+    },
   },
 ];
+
+/** A workshop's texts in a language: the English ones where they exist, otherwise the Romanian ones. */
+export function atelierText(a: Atelier, lang: Locale): { title: string; description: string; zone: string | null } {
+  const t = lang === "en" ? a.en : undefined;
+  return { title: t?.title ?? a.title, description: t?.description ?? a.description, zone: t?.zone ?? a.zone };
+}
 
 /**
  * The lowest price among the workshops still to come („de la 120 lei” on Acasă, Ce oferim, Ateliere de grup), so the

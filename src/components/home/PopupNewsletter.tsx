@@ -4,8 +4,8 @@ import { useEffect, useRef, type PointerEvent } from "react";
 import { Close, Vase } from "@/components/icons";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { shouldCloseAfterDrag } from "@/components/layout/MobileMenu";
-import { LAYOUT_COPY } from "@/content/ro/layout";
-import { POPUP_COPY } from "@/content/ro/home/popup";
+import type { LAYOUT_COPY } from "@/content/ro/layout";
+import type { POPUP_COPY } from "@/content/ro/home/popup";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import s from "./popup-newsletter.module.css";
@@ -14,12 +14,18 @@ const KEY = "ava.popup.newsletter";
 const DELAY_MS = 8000;
 const SCROLL_SHARE = 0.4;
 
+/** The pop-up's texts (from the server page, in its language): its own, the seal's ring and the newsletter form's. */
+export type PopupCopy = typeof POPUP_COPY & {
+  sealText: string;
+  form: (typeof LAYOUT_COPY)["newsletter"];
+};
+
 /**
  * The newsletter pop-up of Acasă: shown once per visitor, after ~8 s or when 40% of the page has been scrolled,
  * never over another open dialog (the mobile menu) and never after subscribing in the footer. A native <dialog>;
  * on phones a bottom sheet you drag down to close.
  */
-export function PopupNewsletter({ lang }: { lang: Locale }) {
+export function PopupNewsletter({ lang, copy }: { lang: Locale; copy: PopupCopy }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -100,7 +106,7 @@ export function PopupNewsletter({ lang }: { lang: Locale }) {
       onClose={() => opener.current?.focus({ preventScroll: true })}
     >
       <div className={s.grab} aria-hidden="true" onPointerDown={onGrab} />
-      <button className={s.x} type="button" aria-label={POPUP_COPY.close} onClick={close}>
+      <button className={s.x} type="button" aria-label={copy.close} onClick={close}>
         <Close />
       </button>
       <div className={s.tx}>
@@ -112,7 +118,7 @@ export function PopupNewsletter({ lang }: { lang: Locale }) {
           <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth={1.1} />
           <text style={{ font: "600 7.4px var(--font-text)" }} fill="currentColor">
             <textPath href="#pp-nl-seal-ring" textLength={272} lengthAdjust="spacing">
-              {LAYOUT_COPY.footer.sealText}
+              {copy.sealText}
             </textPath>
           </text>
           <svg x="38" y="34" width="44" height="52" viewBox="0 0 64 80">
@@ -120,23 +126,18 @@ export function PopupNewsletter({ lang }: { lang: Locale }) {
           </svg>
         </svg>
         <h2 className={s.title} id="pp-nl-title">
-          {POPUP_COPY.title}
+          {copy.title}
         </h2>
-        <p className={s.sub}>{POPUP_COPY.lead}</p>
+        <p className={s.sub}>{copy.lead}</p>
         <p className={s.big}>
           <b>
             5<small>%</small>
           </b>
-          <span>{POPUP_COPY.discount}</span>
+          <span>{copy.discount}</span>
         </p>
-        <NewsletterForm
-          id="pp-nl"
-          copy={LAYOUT_COPY.newsletter}
-          privacyHref={href(lang, "confidentialitate")}
-          styles={s}
-        />
+        <NewsletterForm id="pp-nl" copy={copy.form} privacyHref={href(lang, "confidentialitate")} styles={s} />
         <button className={s.later} type="button" onClick={close}>
-          {POPUP_COPY.later}
+          {copy.later}
         </button>
       </div>
     </dialog>

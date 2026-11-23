@@ -37,6 +37,7 @@ Facturarea (e-Factura) rămâne la contabilă / SmartBill / Oblio, nu în site. 
 - Rute: `/ro/...` și `/en/...` (`app/[lang]/...` cu `generateStaticParams`); rădăcina `/` redirecționează spre `/ro` (regulă `_redirects` în Cloudflare).
 - Slug-urile rămân în română în ambele limbi (ex. `/en/ce-oferim/ateliere-de-grup`).
 - Fără librărie de i18n: câte un dicționar / fișier de conținut per limbă. Engleza o traduce Claude, o verifică Alessia. Paginile legale au și versiune EN, cu mențiunea că varianta în română e cea obligatorie.
+- Cum e făcut (E7, 23 nov 2026): textele stau în `src/content/ro/**` și, cu aceleași fișiere și exporturi, în `src/content/en/**`. Paginile le iau cu `content(lang)` din `src/content/index.ts`, care verifică la `tsc` că engleza are exact forma românei. Componentele client primesc textele ca props (testul `tests/unit/i18n-content.test.ts`). În fișierele de date (`ateliere.ts`, `galerie.ts`, `testimoniale.ts`) partea `en` e opțională: dacă lipsește, pe /en apare textul în română (decizia lui Vali). Butonul RO / EN: `src/components/layout/LangSwitch.tsx` (în header, în meniul de pe telefon, în footer). Emailurile trimise din formulare rămân în română (le citește Alessia).
 
 ## Pagini
 

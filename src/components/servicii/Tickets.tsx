@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 import { ArrowDown } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Todo } from "@/components/ui/Todo";
-import { ATELIERE, type Atelier } from "@/content/ateliere";
-import { GRUP_TICKETS as C } from "@/content/ro/servicii/ateliere-de-grup";
+import { content } from "@/content";
+import { ATELIERE, atelierText, type Atelier } from "@/content/ateliere";
 import { dateParts, upcoming } from "@/lib/dates";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
@@ -32,6 +32,7 @@ const ticketId = (a: Atelier) => `atelier-${a.id}`;
  * Past workshops are gone at the next build. Until payments exist (E8) „Mă înscriu” leads to Contact.
  */
 export function Tickets({ lang, className }: { lang: Locale; className?: string }) {
+  const C = content(lang).serviciiAteliereDeGrup.GRUP_TICKETS;
   const list = upcoming(ATELIERE);
   const nextFree = (from: number) => list.slice(from + 1).find((a) => !a.soldOut);
   return (
@@ -47,7 +48,8 @@ export function Tickets({ lang, className }: { lang: Locale; className?: string 
         ) : (
           <ul>
             {list.map((a, i) => {
-              const d = dateParts(a.date);
+              const d = dateParts(a.date, lang);
+              const t = atelierText(a, lang);
               const next = a.soldOut ? nextFree(i) : undefined;
               return (
                 <li
@@ -66,12 +68,12 @@ export function Tickets({ lang, className }: { lang: Locale; className?: string 
                     <div className={s.bd}>
                       <div>
                         <h3 className={s.t} id={`${ticketId(a)}-t`}>
-                          {a.title}
+                          {t.title}
                         </h3>
                         <p className={s.w}>
-                          {a.time ? C.time(a.time) : <Todo>{C.timeTodo}</Todo>} · {a.zone ?? <Todo>{C.zoneTodo}</Todo>}
+                          {a.time ? C.time(a.time) : <Todo>{C.timeTodo}</Todo>} · {t.zone ?? <Todo>{C.zoneTodo}</Todo>}
                         </p>
-                        <p className={s.d}>{a.description}</p>
+                        <p className={s.d}>{t.description}</p>
                       </div>
                       {!a.soldOut ? (
                         <Button variant="accent" href={a.paymentLink ?? href(lang, "contact")}>

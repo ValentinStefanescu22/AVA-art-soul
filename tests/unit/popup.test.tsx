@@ -2,6 +2,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { PopupNewsletter } from "@/components/home/PopupNewsletter";
 import { POPUP_COPY } from "@/content/ro/home/popup";
+import { LAYOUT_COPY } from "@/content/ro/layout";
+
+const copy = { ...POPUP_COPY, sealText: LAYOUT_COPY.footer.sealText, form: LAYOUT_COPY.newsletter };
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/ro" }));
 
@@ -33,7 +36,7 @@ const scrollTo = (y: number) => {
 
 describe("<PopupNewsletter>", () => {
   it("opens after 8 seconds", () => {
-    render(<PopupNewsletter lang="ro" />);
+    render(<PopupNewsletter lang="ro" copy={copy} />);
     wait(7999);
     expect(dialog()).not.toHaveAttribute("open");
     wait(1);
@@ -41,7 +44,7 @@ describe("<PopupNewsletter>", () => {
   });
 
   it("opens at 40% scroll, not before", () => {
-    render(<PopupNewsletter lang="ro" />);
+    render(<PopupNewsletter lang="ro" copy={copy} />);
     scrollTo(300); // 300 of 1000 scrollable = 30%
     expect(dialog()).not.toHaveAttribute("open");
     scrollTo(400);
@@ -49,11 +52,11 @@ describe("<PopupNewsletter>", () => {
   });
 
   it("opens only once per visitor", () => {
-    const first = render(<PopupNewsletter lang="ro" />);
+    const first = render(<PopupNewsletter lang="ro" copy={copy} />);
     wait(8000);
     expect(localStorage.getItem("ava.popup.newsletter")).toBeTruthy();
     first.unmount();
-    render(<PopupNewsletter lang="ro" />);
+    render(<PopupNewsletter lang="ro" copy={copy} />);
     wait(8000);
     expect(dialog()).not.toHaveAttribute("open");
   });
@@ -65,20 +68,20 @@ describe("<PopupNewsletter>", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    render(<PopupNewsletter lang="ro" />);
+    render(<PopupNewsletter lang="ro" copy={copy} />);
     wait(8000);
     expect(dialog()).toHaveAttribute("open");
   });
 
   it("stays closed after the footer form subscribed", () => {
-    render(<PopupNewsletter lang="ro" />);
+    render(<PopupNewsletter lang="ro" copy={copy} />);
     act(() => void window.dispatchEvent(new CustomEvent("ava:subscribed")));
     wait(8000);
     expect(dialog()).not.toHaveAttribute("open");
   });
 
   it("closes with ✕", () => {
-    render(<PopupNewsletter lang="ro" />);
+    render(<PopupNewsletter lang="ro" copy={copy} />);
     wait(8000);
     fireEvent.click(screen.getByRole("button", { name: POPUP_COPY.close }));
     expect(dialog()).not.toHaveAttribute("open");

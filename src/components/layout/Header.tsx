@@ -1,5 +1,6 @@
 "use client";
 
+import { LangSwitch } from "./LangSwitch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
@@ -153,6 +154,9 @@ export function Header({ lang, nav, services, copy, instagram }: HeaderProps) {
             </nav>
 
             <div className={s.end}>
+              <div className={s.lang}>
+                <LangSwitch lang={lang} label={copy.language} variant="pill" />
+              </div>
               {isService && (
                 // On phones the way back to the list of services stays in the pill, wherever you scroll.
                 <Link className={s.back} href={href(lang, "ceOferim")}>

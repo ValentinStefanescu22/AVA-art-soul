@@ -48,6 +48,8 @@ export const LEGAL = {
 export const LAYOUT_COPY = {
   brand: "AVA Art & Soul",
   tagline: "autocunoaștere prin creație",
+  /** Alessia, for search engines (JSON-LD Person.jobTitle). */
+  founderTitle: "Artist ceramist și consilier acreditat în dezvoltare personală",
   mainNav: "Meniu principal",
   allServices: "Toate serviciile",
   openMenu: "Deschide meniul",
@@ -60,6 +62,7 @@ export const LAYOUT_COPY = {
   skip: "Sari la conținut", // propus de Claude, de aprobat: visible only when tabbing, first thing on the page
   footer: {
     label: "Subsol",
+    office: "Sediu:",
     newsletterTitle: "Rămâi aproape…",
     newsletterLead: "Vești despre atelierele noi, înaintea tuturor, și 5% discount la următorul eveniment.",
     signature: "– Alessia Văideanu",

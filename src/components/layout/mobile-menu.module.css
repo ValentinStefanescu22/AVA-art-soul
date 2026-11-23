@@ -187,7 +187,7 @@
 .foot {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 16px;
   margin-top: 22px;
   padding-top: 18px;

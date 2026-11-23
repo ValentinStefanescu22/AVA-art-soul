@@ -1,5 +1,6 @@
 "use client";
 
+import { LangSwitch } from "./LangSwitch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useImperativeHandle, useRef, type PointerEvent, type Ref } from "react";
@@ -130,6 +131,7 @@ export function MobileMenu({ lang, nav, services, copy, instagram, section, ref 
           )}
         </ul>
         <div className={s.foot}>
+          <LangSwitch lang={lang} label={copy.language} variant="pill" />
           <a href={instagram.href} rel="noopener">
             {instagram.handle}
           </a>

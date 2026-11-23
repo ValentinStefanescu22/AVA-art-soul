@@ -171,7 +171,7 @@ describe("<OfferForm>", () => {
 
   it("goes one step at a time and stops on a missing answer, with the message on the field", async () => {
     const u = userEvent.setup();
-    render(<OfferForm privacyHref="/ro/politica-de-confidentialitate" />);
+    render(<OfferForm copy={COMP_OFERTA} privacyHref="/ro/politica-de-confidentialitate" />);
     expect(screen.getByText(C.steps[0]!)).toBeVisible();
     expect(screen.getByText(C.steps[1]!)).not.toBeVisible();
     await u.click(screen.getByRole("checkbox", { name: "Altceva" }));
@@ -192,7 +192,7 @@ describe("<OfferForm>", () => {
 
   it("sends the request and says thank you", async () => {
     const u = userEvent.setup();
-    render(<OfferForm privacyHref="/ro/politica-de-confidentialitate" />);
+    render(<OfferForm copy={COMP_OFERTA} privacyHref="/ro/politica-de-confidentialitate" />);
     await u.click(next());
     await u.type(screen.getByRole("spinbutton", { name: C.people }), "8");
     await u.click(next());

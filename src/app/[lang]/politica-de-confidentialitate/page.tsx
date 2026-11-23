@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { CONFIDENTIALITATE } from "@/content/ro/legal/confidentialitate";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,5 +11,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Confidentialitate({ params }: Props) {
-  return <LegalPage lang={toLocale((await params).lang)} doc={CONFIDENTIALITATE} />;
+  const lang = toLocale((await params).lang);
+  return <LegalPage lang={lang} doc={content(lang).legalConfidentialitate.CONFIDENTIALITATE} />;
 }

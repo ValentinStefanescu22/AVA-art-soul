@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/servicii/ComingSoon";
-import { RETREATURI } from "@/content/ro/servicii/retreaturi";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,5 +13,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Retreaturi: „În curând” with an email sign-up (Retreat1Ecran on the canvas). The footer comes from the layout. */
 export default async function Retreaturi({ params }: Props) {
   const lang = toLocale((await params).lang);
-  return <ComingSoon lang={lang} page="retreaturi" copy={RETREATURI} id="rt" />;
+  return <ComingSoon lang={lang} page="retreaturi" copy={content(lang).serviciiRetreaturi.RETREATURI} id="rt" />;
 }

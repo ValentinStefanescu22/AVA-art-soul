@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Act, Confirmare, HomeLink, Steps, Ticket } from "@/components/confirmare/Confirmare";
-import { CONF_COMMON, PROGRAMARE as C } from "@/content/ro/confirmare";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** After a Cal.com booking. Until Cal.com is wired (E8) the ticket is generic: no date or service is invented. */
 export default async function ProgramareFacuta({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const { CONF_COMMON, PROGRAMARE: C } = content(lang).confirmare;
   return (
     <Confirmare title={C.title} lede={C.lede} left={<Steps steps={C.steps} />}>
       <Ticket {...C.generic} stamp={C.stamp} />

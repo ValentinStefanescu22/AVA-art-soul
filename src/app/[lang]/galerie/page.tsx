@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Gallery } from "@/components/galerie/Gallery";
 import { Arrow } from "@/components/icons";
 import { Picture } from "@/components/ui/Picture";
-import { ALBUMS, PHOTOS } from "@/content/galerie";
-import { GALERIE as C } from "@/content/ro/galerie";
+import { content } from "@/content";
+import { albumText, ALBUMS, photoAlt, PHOTOS } from "@/content/galerie";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import s from "./page.module.css";
@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * chosen album's grid, a full-screen viewer. Albums and photos come from src/content/galerie.ts.
  */
 export default async function Galerie({ params }: Props) {
-  await params;
+  const lang = toLocale((await params).lang);
+  const C = content(lang).galerie.GALERIE;
   const photo = (id: number) => PHOTOS[id]!;
   // `key`: the covers travel to the client component as an array, and React wants keys on arrays of elements.
   const pic = (id: number, sizes: string, alt: string, priority = false) => (
@@ -35,23 +36,27 @@ export default async function Galerie({ params }: Props) {
   );
   const albums = ALBUMS.map((a, i) => {
     const n = a.id === "toate" ? PHOTOS.length : PHOTOS.filter((p) => p.album === a.id).length;
+    const { title, note } = albumText(a, lang);
     return {
       id: a.id,
-      title: a.title,
-      note: `${a.note} · ${C.count(n)}`,
+      title,
+      note: `${note} · ${C.count(n)}`,
       // The first album's top photo (the last of the stack) is the page's LCP on phones: load it first, not lazily.
       covers: a.covers.map((id, k) =>
         pic(id, "(max-width: 980px) 45vw, 220px", "", i === 0 && k === a.covers.length - 1),
       ),
     };
   });
-  const photos = PHOTOS.map((p) => ({
-    id: p.id,
-    album: p.album,
-    alt: p.alt,
-    thumb: pic(p.id, "(max-width: 980px) 50vw, 300px", p.alt),
-    full: pic(p.id, "(max-width: 980px) 100vw, 90vw", p.alt),
-  }));
+  const photos = PHOTOS.map((p) => {
+    const alt = photoAlt(p, lang);
+    return {
+      id: p.id,
+      album: p.album,
+      alt,
+      thumb: pic(p.id, "(max-width: 980px) 50vw, 300px", alt),
+      full: pic(p.id, "(max-width: 980px) 100vw, 90vw", alt),
+    };
+  });
 
   return (
     <section className={s.gl} aria-labelledby="gal-h">

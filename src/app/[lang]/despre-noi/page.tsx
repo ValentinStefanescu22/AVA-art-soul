@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fragment, type CSSProperties } from "react";
 import { Letters } from "@/components/ui/Letters";
 import { Picture } from "@/components/ui/Picture";
-import { DESPRE } from "@/content/ro/despre-noi";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import s from "./page.module.css";
@@ -18,8 +18,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * as an interview, „Formări”, „Comunitatea AVA”. All static (no JavaScript of its own); the scroll reveal is the
  * site-wide one (data-reveal). The footer comes from the layout.
  */
-export default async function DespreNoi() {
-  const { hero, povestea, formari, comunitate } = DESPRE;
+export default async function DespreNoi({ params }: Props) {
+  const lang = toLocale((await params).lang);
+  const { hero, povestea, formari, comunitate } = content(lang).despreNoi.DESPRE;
   return (
     <>
       <section className={s.hero} aria-labelledby="dn-h">

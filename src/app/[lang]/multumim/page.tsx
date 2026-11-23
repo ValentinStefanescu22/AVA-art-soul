@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Confirmare, HomeLink, Steps } from "@/components/confirmare/Confirmare";
 import { MultumimAside } from "@/components/confirmare/MultumimAside";
-import { ATELIERE } from "@/content/ateliere";
-import { CONF_COMMON, MULTUMIM as C } from "@/content/ro/confirmare";
-import { GRUP_TICKETS } from "@/content/ro/servicii/ateliere-de-grup";
+import { content } from "@/content";
+import { ATELIERE, atelierText } from "@/content/ateliere";
 import { dateParts, upcoming } from "@/lib/dates";
 import { toLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
@@ -21,24 +20,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function Multumim({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const { CONF_COMMON, MULTUMIM: C } = content(lang).confirmare;
+  const { GRUP_TICKETS } = content(lang).serviciiAteliereDeGrup;
+  const city = content(lang).layout.CONTACT.area;
   const workshops = upcoming(ATELIERE).map((a) => {
-    const d = dateParts(a.date);
+    const d = dateParts(a.date, lang);
+    const t = atelierText(a, lang);
     return {
       id: a.id,
       weekday: d.weekday,
       day: d.day,
       month: d.month,
-      title: a.title,
-      price: GRUP_TICKETS.lei(a.priceLei),
+      title: t.title,
+      detail: `${a.time ? GRUP_TICKETS.time(a.time) : C.timeTodo} · ${C.addressInEmail}`,
+      who: C.paid(GRUP_TICKETS.lei(a.priceLei)),
       time: a.time,
       date: a.date,
       durationHours: Array.isArray(a.durationHours) ? a.durationHours[1] : (a.durationHours as number),
-      zone: a.zone,
+      location: t.zone ?? city,
     };
   });
   return (
     <Confirmare title={C.title} lede={C.lede} left={<Steps steps={C.steps} />}>
-      <MultumimAside workshops={workshops}>
+      <MultumimAside
+        workshops={workshops}
+        copy={{ generic: C.generic, stamp: C.stamp, addToCalendar: C.addToCalendar }}
+      >
         <HomeLink href={href(lang, "acasa")} label={CONF_COMMON.home} />
       </MultumimAside>
     </Confirmare>

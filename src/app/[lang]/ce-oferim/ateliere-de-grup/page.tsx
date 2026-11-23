@@ -5,7 +5,7 @@ import { Tickets } from "@/components/servicii/Tickets";
 import { Button } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { Picture } from "@/components/ui/Picture";
-import { GRUP_FAQ, GRUP_HERO, GRUP_HOW, GRUP_SOLICITA as SOL } from "@/content/ro/servicii/ateliere-de-grup";
+import { content } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
 import { ATELIERE } from "@/content/ateliere";
 import { upcoming } from "@/lib/dates";
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function AteliereDeGrup({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const { GRUP_FAQ, GRUP_HERO, GRUP_HOW, GRUP_SOLICITA: SOL } = content(lang).serviciiAteliereDeGrup;
   return (
     <>
       {/* every upcoming workshop as a schema.org Event (the nightly rebuild drops the past ones) */}

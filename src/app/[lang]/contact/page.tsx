@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { CONTACT_PAGE as C } from "@/content/ro/contact";
-import { CONTACT } from "@/content/ro/layout";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -13,8 +12,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(toLocale((await params).lang), "contact");
 }
 
-const whatsapp = `https://wa.me/${CONTACT.phone.href.replace(/\D/g, "")}`;
-
 const Icon = ({ children }: { children: React.ReactNode }) => (
   <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
     {children}
@@ -24,6 +21,9 @@ const Icon = ({ children }: { children: React.ReactNode }) => (
 /** Contact, as on the canvas (Contact5Pasi): title and channels on the left, the step-by-step form on the right. */
 export default async function Contact({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const C = content(lang).contact.CONTACT_PAGE;
+  const { CONTACT } = content(lang).layout;
+  const whatsapp = `https://wa.me/${CONTACT.phone.href.replace(/\D/g, "")}`;
   return (
     <section className={s.sec} aria-labelledby="ct-h">
       <div className={`${s.wrap} ${s.stage}`}>
@@ -77,7 +77,7 @@ export default async function Contact({ params }: Props) {
           </ul>
         </div>
         <div data-reveal="">
-          <ContactForm privacyHref={href(lang, "confidentialitate")} />
+          <ContactForm copy={C} privacyHref={href(lang, "confidentialitate")} />
         </div>
       </div>
     </section>

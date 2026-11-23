@@ -5,14 +5,7 @@ import { OfferForm } from "@/components/servicii/OfferForm";
 import { ServiceHero } from "@/components/servicii/ServiceHero";
 import { Faq } from "@/components/ui/Faq";
 import { Todo } from "@/components/ui/Todo";
-import {
-  COMP_FAQ,
-  COMP_FORMATE as F,
-  COMP_HERO,
-  COMP_HOW,
-  COMP_OFERTA as O,
-  COMP_PROOF,
-} from "@/content/ro/servicii/pentru-companii";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -31,6 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function PentruCompanii({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const {
+    COMP_FAQ,
+    COMP_FORMATE: F,
+    COMP_HERO,
+    COMP_HOW,
+    COMP_OFERTA: O,
+    COMP_PROOF,
+  } = content(lang).serviciiPentruCompanii;
   return (
     <>
       <ServiceHero lang={lang} page="pentruCompanii" copy={COMP_HERO} />
@@ -90,7 +91,7 @@ export default async function PentruCompanii({ params }: Props) {
             <p className={s.note}>{O.note}</p>
           </div>
           <div data-reveal="">
-            <OfferForm privacyHref={href(lang, "confidentialitate")} />
+            <OfferForm copy={O} privacyHref={href(lang, "confidentialitate")} />
           </div>
         </div>
       </section>

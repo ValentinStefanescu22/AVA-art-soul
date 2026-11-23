@@ -1,5 +1,6 @@
 import { Arrow } from "@/components/icons";
-import { FAQ_COMMON, type FaqItem } from "@/content/ro/faq";
+import { content } from "@/content";
+import type { FaqItem } from "@/content/ro/faq";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import Link from "next/link";
@@ -16,7 +17,7 @@ type Props = {
 
 /** „Întrebări frecvente” as cards (Faq3Carduri on the canvas): the questions, first one open, and „Ai altă întrebare?”. */
 export function Faq({ lang, items, name, className }: Props) {
-  const { title, other } = FAQ_COMMON;
+  const { title, other } = content(lang).faq.FAQ_COMMON;
   return (
     <section className={[s.fq, className].filter(Boolean).join(" ")} id="intrebari" aria-labelledby="fq-h">
       <div className={s.wrap}>

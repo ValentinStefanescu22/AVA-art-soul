@@ -5,7 +5,7 @@ import { ServiceHero } from "@/components/servicii/ServiceHero";
 import { Button } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { Picture } from "@/components/ui/Picture";
-import { PRIV_BOOKING, PRIV_FAQ, PRIV_HERO, PRIV_HOW, PRIV_WORKSHOPS as W } from "@/content/ro/servicii/atelier-privat";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import band from "@/components/servicii/band.module.css";
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Atelier privat 1:1, as on the approved canvas page. The footer comes from the layout. */
 export default async function AtelierPrivat({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const { PRIV_BOOKING, PRIV_FAQ, PRIV_HERO, PRIV_HOW, PRIV_WORKSHOPS: W } = content(lang).serviciiAtelierPrivat;
   return (
     <>
       <ServiceHero lang={lang} page="atelierPrivat" copy={PRIV_HERO} />

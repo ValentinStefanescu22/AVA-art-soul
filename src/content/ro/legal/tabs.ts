@@ -9,4 +9,11 @@ export const LEGAL_TABS: readonly { page: PageKey; label: string }[] = [
   { page: "cookies", label: "Cookies" },
 ];
 // propus de Claude, de aprobat (aria-label of the tabs; not „Informații”: the footer column already has that name)
+/** Words around the legal texts. `note`: shown under the title (empty in Romanian, the binding version). */
+export const LEGAL_LABELS = {
+  updated: "Ultima actualizare:",
+  table: "Tabel:", // propus de Claude, de aprobat (screen readers)
+  note: "",
+};
+
 export const TABS_LABEL = "Întrebări și reguli";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceTabs } from "@/components/ce-oferim/ServiceTabs";
 import { Letters } from "@/components/ui/Letters";
-import { CE_OFERIM } from "@/content/ro/ce-oferim";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import s from "./page.module.css";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function CeOferim({ params }: Props) {
   const lang = toLocale((await params).lang);
-  const { title, lede, tabsLabel, tabs, deCe } = CE_OFERIM;
+  const { title, lede, tabsLabel, tabs, deCe } = content(lang).ceOferim.CE_OFERIM;
   return (
     <>
       <section className={s.hero} aria-labelledby="cp-h" data-hx-dark="">

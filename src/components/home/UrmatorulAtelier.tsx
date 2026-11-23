@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Arrow } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
-import { ATELIERE, type Atelier } from "@/content/ateliere";
-import { CONTACT } from "@/content/ro/layout";
-import { URMATORUL as c } from "@/content/ro/home/urmatorul-atelier";
-import { dateParts, upcoming } from "@/lib/dates";
+import { content } from "@/content";
+import { ATELIERE, atelierText, type Atelier } from "@/content/ateliere";
+import { dateFormat, dateParts, upcoming } from "@/lib/dates";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { Story, type StoryFrame } from "./Story";
@@ -32,8 +31,9 @@ export function storyLines(text: string): string[] {
 }
 
 /** „6 și 13 decembrie”, „13 decembrie și 10 ianuarie”: the month is written once per run of days in it. */
-export function dayList(list: readonly Atelier[]): string {
-  const ps = list.map((x) => dateParts(x.date));
+export function dayList(list: readonly Atelier[], lang: Locale): string {
+  const c = content(lang).homeUrmatorulAtelier.URMATORUL;
+  const ps = list.map((x) => dateParts(x.date, lang));
   const parts = ps.map((p, i) => (ps[i + 1]?.month === p.month ? p.day : `${p.day} ${p.month}`));
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} ${c.and} ${parts.at(-1)}` : (parts[0] ?? "");
 }
@@ -57,12 +57,15 @@ function LinkIcon() {
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
 
 /** „15 nov”, as a story shows its date. */
-const SHORT_MONTH = new Intl.DateTimeFormat("ro-RO", { month: "short", timeZone: "Europe/Bucharest" });
-const shortDate = (ymd: string) =>
-  `${dateParts(ymd).day} ${SHORT_MONTH.format(new Date(`${ymd}T12:00:00Z`)).replace(".", "")}`;
+const shortDate = (ymd: string, lang: Locale) =>
+  `${dateParts(ymd, lang).day} ${dateFormat(lang, { month: "short" })
+    .format(new Date(`${ymd}T12:00:00Z`))
+    .replace(".", "")}`;
 
 /** „Următorul atelier” on Acasă: the nearest upcoming group workshop (from src/content/ateliere.ts) and its story. */
 export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?: string }) {
+  const c = content(lang).homeUrmatorulAtelier.URMATORUL;
+  const { CONTACT } = content(lang).layout;
   const next = upcoming(ATELIERE);
   const a = next[0];
   const groupPage = href(lang, "ateliereDeGrup");
@@ -84,12 +87,13 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
       </section>
     );
 
-  const d = dateParts(a.date);
+  const text = atelierText(a, lang);
+  const d = dateParts(a.date, lang);
   const time = a.time ?? <Todo text={c.todoTime} />;
-  const zone = a.zone ?? <Todo text={c.todoZone} />;
+  const zone = text.zone ?? <Todo text={c.todoZone} />;
   const signUp = a.paymentLink ?? groupPage;
   const later = next.slice(1);
-  const lines = storyLines(a.description);
+  const lines = storyLines(text.description);
   const photos = c.story.photos;
 
   const frames: StoryFrame[] = [
@@ -98,7 +102,7 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
       <p className={s.k}>
         {d.weekday} · {d.day} {d.month} · {c.at} {time}
       </p>
-      <p className={s.t}>{a.title}</p>
+      <p className={s.t}>{text.title}</p>
       <p className={s.w}>{zone}</p>
     </>,
     ...lines.map((l) => (
@@ -121,7 +125,7 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
   const who = (
     <div className={s.who} aria-hidden="true">
       <Picture image={c.story.avatarImage} alt="" sizes="34px" />
-      {CONTACT.instagram.handle.replace(/^@/, "")} <span>· {shortDate(a.date)}</span>
+      {CONTACT.instagram.handle.replace(/^@/, "")} <span>· {shortDate(a.date, lang)}</span>
     </div>
   );
 
@@ -133,7 +137,7 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
             {c.title}
           </h2>
           <div className={s.tr} data-reveal="">
-            <p className={s.ttl}>{a.title}</p>
+            <p className={s.ttl}>{text.title}</p>
             {a.soldOut && <span className={s.badge}>{c.soldOut}</span>}
           </div>
           <p className={s.date} data-reveal="">
@@ -173,7 +177,7 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
                 <span className={s.seats}>{c.seatsCall(a.seats)}</span>
               </>
             )}
-            {later.length > 0 && <p className={s.wn}>{c.nextList(dayList(later))}</p>}
+            {later.length > 0 && <p className={s.wn}>{c.nextList(dayList(later, lang))}</p>}
           </div>
         </div>
         <Story frames={frames} who={who} labels={{ prev: c.story.prev, next: c.story.next }} />

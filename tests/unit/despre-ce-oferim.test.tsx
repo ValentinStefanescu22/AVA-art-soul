@@ -70,7 +70,7 @@ describe("Ce oferim page", () => {
 
 describe("Despre noi page", () => {
   it("has one h1 (the name, read whole despite the letter animation) and every section", async () => {
-    render(await DespreNoiPage());
+    render(await DespreNoiPage({ params: Promise.resolve({ lang: "ro" }) }));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: DESPRE.hero.name })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(DESPRE.povestea.qa.length);
@@ -81,7 +81,7 @@ describe("Despre noi page", () => {
   });
 
   it("marks where the header turns light: on „Povestea”, whose top is still dark", async () => {
-    const { container } = render(await DespreNoiPage());
+    const { container } = render(await DespreNoiPage({ params: Promise.resolve({ lang: "ro" }) }));
     expect(container.querySelectorAll("[data-hx-dark]")).toHaveLength(1);
     expect(container.querySelector("[data-hx-dark]")).toHaveAttribute("id", "povestea");
   });

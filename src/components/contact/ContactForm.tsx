@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import o from "@/components/servicii/offer.module.css";
-import { CONTACT_PAGE as C } from "@/content/ro/contact";
+import type { CONTACT_PAGE } from "@/content/ro/contact";
 import {
   CONTACT_STEPS,
   contactFields,
@@ -35,9 +35,9 @@ function read(form: HTMLFormElement): ContactInput {
 /**
  * The Contact form, three steps like „Cere o ofertă” (same card, same rules: OfferForm): each step is checked before
  * going on, a wrong field gets its message and the focus, sent by email through Web3Forms. Without JavaScript all
- * three steps show one under the other.
+ * three steps show one under the other. The texts (`copy`) come from the server page, in its language.
  */
-export function ContactForm({ privacyHref }: { privacyHref: string }) {
+export function ContactForm({ copy: C, privacyHref }: { copy: typeof CONTACT_PAGE; privacyHref: string }) {
   const live = useSyncExternalStore(
     noSubscribe,
     () => true,

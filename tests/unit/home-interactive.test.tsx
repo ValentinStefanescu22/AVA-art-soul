@@ -103,8 +103,8 @@ describe("<UrmatorulAtelier>", () => {
       "iar între timp povestim și ne bucurăm de o băutură și o gustare făcute în casă.",
     ]);
     expect(storyLines(ATELIERE[1]!.description)).toHaveLength(3);
-    expect(dayList(ATELIERE.slice(1))).toBe("6 și 13 decembrie");
-    expect(dayList(ATELIERE)).toBe("15 noiembrie, 6 și 13 decembrie");
+    expect(dayList(ATELIERE.slice(1), "ro")).toBe("6 și 13 decembrie");
+    expect(dayList(ATELIERE, "ro")).toBe("15 noiembrie, 6 și 13 decembrie");
   });
 
   it("steps the story with the arrows and moves on by itself when a bar fills", () => {

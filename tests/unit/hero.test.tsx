@@ -43,8 +43,8 @@ describe("the woodsprite light", () => {
 describe("<Hero>", () => {
   it("writes the strip's date the Romanian way, with a visible placeholder for an unset time", () => {
     const w = { ...ATELIERE[1]!, date: "2026-12-06", time: null };
-    expect(stripDate(w)).toBe("duminică, 6 decembrie, ora [ORA]");
-    expect(stripDate({ ...w, time: "17:00" })).toBe("duminică, 6 decembrie, ora 17:00");
+    expect(stripDate(w, "ro")).toBe("duminică, 6 decembrie, ora [ORA]");
+    expect(stripDate({ ...w, time: "17:00" }, "ro")).toBe("duminică, 6 decembrie, ora 17:00");
   });
 
   it("announces the next workshop and links the strip to Ateliere de grup", () => {

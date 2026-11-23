@@ -39,7 +39,7 @@ describe("confirmation pages", () => {
       render(await Multumim({ params }));
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
       expect(await screen.findByRole("heading", { level: 2, name: next.title })).toBeInTheDocument();
-      expect(screen.getByText(dateParts(next.date).month)).toBeInTheDocument();
+      expect(screen.getByText(dateParts(next.date, "ro").month)).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Adaugă în calendar" })).toBeInTheDocument();
     });
 

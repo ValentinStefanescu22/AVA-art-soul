@@ -4,6 +4,7 @@ import { OG_IMAGE } from "@/content/meta";
 import { IMAGES } from "@/generated/images";
 import { bucharestInstant, bucharestIso } from "@/lib/dates";
 import { breadcrumbs, organization, person, workshopEvent } from "@/lib/jsonld";
+import { PUBLISHED_LOCALES } from "@/lib/i18n";
 import { PAGES, type PageKey } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,12 +22,15 @@ describe("sitemap.xml (launch checklist 7)", () => {
     expect(urls).toContain("/ro/ce-oferim/consiliere");
     expect(urls).not.toContain("/ro/multumim");
     expect(urls).not.toContain("/ro/programare-facuta");
-    expect(map).toHaveLength(keys.filter((k) => PAGES[k].indexed).length);
+    expect(urls).toContain("/en/ce-oferim/consiliere"); // English since E7, slugs still Romanian
+    expect(urls).not.toContain("/en/multumim");
+    expect(map).toHaveLength(keys.filter((k) => PAGES[k].indexed).length * PUBLISHED_LOCALES.length);
   });
 
   it("gives every page its language alternates, Romanian as the default", () => {
     for (const e of map) {
       expect(e.alternates?.languages).toHaveProperty("ro", e.url.replace(/\/en(\/|$)/, "/ro$1"));
+      expect(e.alternates?.languages).toHaveProperty("en", e.url.replace(/\/ro(\/|$)/, "/en$1"));
       expect(e.alternates?.languages?.["x-default" as "ro"]).toMatch(/\/ro(\/|$)/);
     }
   });

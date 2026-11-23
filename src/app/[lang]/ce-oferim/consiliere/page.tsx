@@ -4,14 +4,7 @@ import { HowItWorks } from "@/components/servicii/HowItWorks";
 import { ServiceHero } from "@/components/servicii/ServiceHero";
 import { Button } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
-import {
-  CONS_BOOKING,
-  CONS_DELIMIT,
-  CONS_FAQ,
-  CONS_HERO,
-  CONS_HOW,
-  CONS_QUESTIONS as Q,
-} from "@/content/ro/servicii/consiliere";
+import { content } from "@/content";
 import { toLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import band from "@/components/servicii/band.module.css";
@@ -26,6 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Consiliere 1:1, as on the approved canvas page. The footer comes from the layout. */
 export default async function Consiliere({ params }: Props) {
   const lang = toLocale((await params).lang);
+  const {
+    CONS_BOOKING,
+    CONS_DELIMIT,
+    CONS_FAQ,
+    CONS_HERO,
+    CONS_HOW,
+    CONS_QUESTIONS: Q,
+  } = content(lang).serviciiConsiliere;
   return (
     <>
       <ServiceHero lang={lang} page="consiliere" copy={CONS_HERO} />

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { LegalShell } from "./LegalShell";
 import { Pieces } from "./Pieces";
-import { FAQ_CATEGORIES, FAQ_PAGE } from "@/content/ro/intrebari-frecvente";
+import { content } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import s from "./faq-list.module.css";
 
 /** „Întrebări frecvente” (canvas Faq2Lista): categories with counts on the left, every question as an accordion on the right. */
 export function FaqList({ lang }: { lang: Locale }) {
+  const { FAQ_CATEGORIES, FAQ_PAGE } = content(lang).intrebariFrecvente;
   return (
     <LegalShell lang={lang} current="intrebariFrecvente" title={FAQ_PAGE.title}>
       <p className={s.lede}>{FAQ_PAGE.lede}</p>

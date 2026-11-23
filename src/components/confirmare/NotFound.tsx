@@ -1,4 +1,4 @@
-import { NOT_FOUND as C } from "@/content/ro/confirmare";
+import { content } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import s from "./confirmare.module.css";
 
 /** The 404 page („Pagina asta s-a crăpat la ardere.”): the pill links on the left, the cracked-pot ticket on the right. */
 export function NotFound({ lang }: { lang: Locale }) {
+  const C = content(lang).confirmare.NOT_FOUND;
   return (
     <Confirmare
       title={C.title}

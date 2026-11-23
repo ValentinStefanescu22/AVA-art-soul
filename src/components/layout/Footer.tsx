@@ -1,13 +1,14 @@
 import Link from "next/link";
+import { LangSwitch } from "./LangSwitch";
 import { Vase } from "@/components/icons";
-import { CONTACT, INFO, LAYOUT_COPY, LEGAL, NAV, SERVICES } from "@/content/ro/layout";
+import { content } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { NewsletterForm } from "./NewsletterForm";
 import s from "./footer.module.css";
 
 /** The ceramic stamp beside the newsletter: the brand line written around a circle, the vase in the middle. */
-function Seal() {
+function Seal({ text }: { text: string }) {
   return (
     <svg className={s.seal} viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
       <defs>
@@ -17,7 +18,7 @@ function Seal() {
       <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth={1.1} />
       <text style={{ font: "600 7.4px var(--font-text)" }} fill="currentColor">
         <textPath href="#ft-seal-ring" textLength={272} lengthAdjust="spacing">
-          {LAYOUT_COPY.footer.sealText}
+          {text}
         </textPath>
       </text>
       <svg x="38" y="34" width="44" height="52" viewBox="0 0 64 80">
@@ -28,6 +29,7 @@ function Seal() {
 }
 
 export function Footer({ lang }: { lang: Locale }) {
+  const { CONTACT, INFO, LAYOUT_COPY, LEGAL, NAV, SERVICES } = content(lang).layout;
   const copy = LAYOUT_COPY.footer;
   const columns = [
     { title: copy.columns.nav, links: NAV },
@@ -44,7 +46,7 @@ export function Footer({ lang }: { lang: Locale }) {
             <p className={s.sig}>{copy.signature}</p>
           </div>
           <div className={s.right}>
-            <Seal />
+            <Seal text={copy.sealText} />
             <NewsletterForm id="ft-nl" copy={LAYOUT_COPY.newsletter} privacyHref={href(lang, "confidentialitate")} />
           </div>
         </div>
@@ -95,11 +97,14 @@ export function Footer({ lang }: { lang: Locale }) {
           <div className={s.legal}>
             <p>
               © {new Date().getFullYear()} AVA Art &amp; Soul · {LEGAL.company} · CUI {LEGAL.cui} · Reg. Com.{" "}
-              {LEGAL.regCom} · Sediu: {LEGAL.office} · {CONTACT.email}
+              {LEGAL.regCom} · {copy.office} {LEGAL.office} · {CONTACT.email}
             </p>
-            <a className={s.anpc} href={LEGAL.anpc.href} rel="noopener">
-              {LEGAL.anpc.label}
-            </a>
+            <div className={s.end}>
+              <a className={s.anpc} href={LEGAL.anpc.href} rel="noopener">
+                {LEGAL.anpc.label}
+              </a>
+              <LangSwitch lang={lang} label={LAYOUT_COPY.language} variant="ring" />
+            </div>
           </div>
         </div>
       </div>

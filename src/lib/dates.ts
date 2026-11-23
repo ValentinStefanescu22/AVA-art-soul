@@ -1,23 +1,35 @@
 import type { Atelier } from "@/content/ateliere";
+import { LANG_TAG, type Locale } from "./i18n";
 
-// Dates on the site are Bucharest dates written the Romanian way: „duminică, 6 decembrie”.
+// Dates on the site are Bucharest dates, written in the page's language: „duminică, 6 decembrie” / "Sunday, 6 December".
 const TZ = "Europe/Bucharest";
 
 /** Noon on that day, so the weekday never shifts with the time zone. */
 const at = (ymd: string) => new Date(`${ymd}T12:00:00Z`);
 
-const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("ro-RO", { timeZone: TZ, ...opts });
-const WEEKDAY = fmt({ weekday: "long" });
-const DAY = fmt({ day: "numeric" });
-const MONTH = fmt({ month: "long" });
-const YEAR = fmt({ year: "numeric" });
+/** "ro-RO" / "en-GB": the og:locale tag, which names the country too (British English). */
+const tag = (lang: Locale) => LANG_TAG[lang].og.replace("_", "-");
+const formatters = new Map<string, Intl.DateTimeFormat>();
+/** One formatter per language and options, made the first time it is needed. */
+export function dateFormat(lang: Locale, opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = `${lang}${JSON.stringify(opts)}`;
+  let f = formatters.get(key);
+  if (!f) formatters.set(key, (f = new Intl.DateTimeFormat(tag(lang), { timeZone: TZ, ...opts })));
+  return f;
+}
 
 export type DateParts = { weekday: string; day: string; month: string; year: string };
 
-/** { weekday: "duminică", day: "6", month: "decembrie", year: "2026" } */
-export function dateParts(ymd: string): DateParts {
+/** { weekday: "duminică", day: "6", month: "decembrie", year: "2026" } (or "Sunday", "6", "December", "2026") */
+export function dateParts(ymd: string, lang: Locale): DateParts {
   const d = at(ymd);
-  return { weekday: WEEKDAY.format(d), day: DAY.format(d), month: MONTH.format(d), year: YEAR.format(d) };
+  const f = (opts: Intl.DateTimeFormatOptions) => dateFormat(lang, opts).format(d);
+  return {
+    weekday: f({ weekday: "long" }),
+    day: f({ day: "numeric" }),
+    month: f({ month: "long" }),
+    year: f({ year: "numeric" }),
+  };
 }
 
 /** Today's date in Bucharest, YYYY-MM-DD. */

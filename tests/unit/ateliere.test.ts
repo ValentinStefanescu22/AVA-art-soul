@@ -1,11 +1,15 @@
-import { ATELIERE, fromLei, type Atelier } from "@/content/ateliere";
+import { ATELIERE, atelierText, fromLei, type Atelier } from "@/content/ateliere";
 import { dateParts, todayInBucharest, upcoming } from "@/lib/dates";
 
 const a = (id: string, date: string): Atelier => ({ ...ATELIERE[0]!, id, date });
 
 describe("dates", () => {
   it("writes them the Romanian way", () => {
-    expect(dateParts("2026-12-06")).toEqual({ weekday: "duminică", day: "6", month: "decembrie", year: "2026" });
+    expect(dateParts("2026-12-06", "ro")).toEqual({ weekday: "duminică", day: "6", month: "decembrie", year: "2026" });
+  });
+
+  it("writes them the British way on /en", () => {
+    expect(dateParts("2026-12-06", "en")).toEqual({ weekday: "Sunday", day: "6", month: "December", year: "2026" });
   });
 
   it("uses Bucharest's day, not the server's", () => {
@@ -21,6 +25,13 @@ describe("dates", () => {
 });
 
 describe("content/ateliere.ts (the file Vali edits)", () => {
+  it("shows English where it is given and Romanian for whatever is missing", () => {
+    const w = { ...ATELIERE[0]!, en: { title: "Clay evening" } };
+    expect(atelierText(w, "en")).toEqual({ title: "Clay evening", description: w.description, zone: w.zone });
+    expect(atelierText(w, "ro")).toEqual({ title: w.title, description: w.description, zone: w.zone });
+    expect(atelierText({ ...w, en: undefined }, "en").title).toBe(w.title);
+  });
+
   it.each(ATELIERE)("$id is well formed", (w) => {
     expect(w.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(Number.isNaN(Date.parse(w.date))).toBe(false);

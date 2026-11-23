@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Arrow } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
-import { ATELIERE, type Atelier } from "@/content/ateliere";
-import { HERO, PLACEHOLDER } from "@/content/ro/home/hero";
+import { content } from "@/content";
+import { ATELIERE, atelierText, type Atelier } from "@/content/ateliere";
 import { dateParts, upcoming } from "@/lib/dates";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
@@ -11,24 +11,26 @@ import { HeroStamp } from "./HeroStamp";
 import s from "./hero.module.css";
 
 /** „duminică, 6 decembrie, ora 17:00” (or „ora [ORA]” while the time isn't set). */
-export function stripDate(w: Atelier): string {
-  const d = dateParts(w.date);
+export function stripDate(w: Atelier, lang: Locale): string {
+  const { HERO, PLACEHOLDER } = content(lang).homeHero;
+  const d = dateParts(w.date, lang);
   return `${d.weekday}, ${d.day} ${d.month}, ${HERO.strip.at} ${w.time ?? PLACEHOLDER.time}`;
 }
 
 /** The next workshop, on top of the hero. Hidden when nothing is scheduled. */
 function Strip({ lang, next }: { lang: Locale; next: Atelier }) {
+  const { HERO, PLACEHOLDER } = content(lang).homeHero;
   return (
     // data-hx-strip: the header pill starts below this strip (header.module.css)
     <p className={s.strip} data-hx-strip="">
       <span className={s.live} aria-hidden="true" />
       <b>{HERO.strip.label}</b>
       <i aria-hidden="true">·</i>
-      <span className={s.num}>{stripDate(next)}</span>
+      <span className={s.num}>{stripDate(next, lang)}</span>
       <i className={`${s.hide} ${s.hideNarrow}`} aria-hidden="true">
         ·
       </i>
-      <span className={`${s.hide} ${s.hideNarrow}`}>{next.zone ?? PLACEHOLDER.zone}</span>
+      <span className={`${s.hide} ${s.hideNarrow}`}>{atelierText(next, lang).zone ?? PLACEHOLDER.zone}</span>
       <Link href={href(lang, "ateliereDeGrup")}>
         {next.soldOut ? HERO.strip.soldOut : HERO.strip.signUp}
         <Arrow />
@@ -38,6 +40,7 @@ function Strip({ lang, next }: { lang: Locale; next: Atelier }) {
 }
 
 export function Hero({ lang }: { lang: Locale }) {
+  const { HERO } = content(lang).homeHero;
   const next = upcoming(ATELIERE)[0];
   return (
     <div className={s.root}>
