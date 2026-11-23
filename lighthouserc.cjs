@@ -30,7 +30,8 @@ const speed = CI ? { score: 0.9, tbt: 300 } : { score: 0.95, tbt: 150 };
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: `npx wrangler dev --port ${PORT} --log-level warn`,
+      // the Worker's local database (bookings) must exist before it answers /api/locuri
+      startServerCommand: `npm run db:local && npx wrangler dev --port ${PORT} --log-level warn`,
       startServerReadyPattern: "Ready on",
       url: urls,
       numberOfRuns: CI ? 3 : 2,

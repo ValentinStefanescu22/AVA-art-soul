@@ -1,0 +1,250 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowDown } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
+import { withTodos } from "@/components/ui/Todo";
+import type { GRUP_TRANSFER } from "@/content/ro/servicii/ateliere-de-grup";
+import { sendForm } from "@/lib/forms";
+import { EMAIL } from "@/lib/newsletter";
+import t from "./tickets.module.css";
+import s from "./transfer.module.css";
+
+// One request for all the tickets on the page: the seats left, from the payment Worker (worker/index.ts).
+// Without it (next dev, or the Worker down) the tickets simply stay as the build drew them.
+let seats: Promise<Record<string, number> | null> | null = null;
+function liveSeats() {
+  seats ??= fetch("/api/locuri", { cache: "no-store" })
+    .then((r) => (r.ok ? (r.json() as Promise<{ seats: Record<string, number> }>) : null))
+    .then((d) => d?.seats ?? null)
+    .catch(() => null);
+  return seats;
+}
+
+type Copy = { signUp: string; soldOut: string; nextOne: string; transfer: typeof GRUP_TRANSFER };
+type Props = {
+  workshopId: string;
+  title: string;
+  /** The Stripe Payment Link, or Contact while there is none. */
+  signUpHref: string;
+  soldOut: boolean;
+  /** „Vezi următorul atelier” target when full (the next ticket with seats), if any. */
+  nextHref?: string;
+  copy: Copy;
+  termsHref: string;
+  bank: { beneficiary: string; name: string; iban: string };
+  /** BCP 47 tag for the deadline's date and time („ro-RO”, „en-GB”). */
+  dateTag: string;
+};
+type Field = "name" | "email" | "phone" | "terms";
+type Done = { reference: string; amountLei: number; expiresAt: number };
+
+/** A ticket's actions: sign up by card, or hold the seat for a bank transfer; „Sold out” as the seats run out. */
+export function TicketActions(p: Props) {
+  const T = p.copy.transfer;
+  const [left, setLeft] = useState<number | null>(null);
+  const [errors, setErrors] = useState<Partial<Record<Field | "form", string>>>({});
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState<Done | null>(null);
+  const dlg = useRef<HTMLDialogElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    let on = true;
+    liveSeats().then((all) => on && all && setLeft(all[p.workshopId] ?? 0));
+    return () => {
+      on = false;
+    };
+  }, [p.workshopId]);
+
+  const full = p.soldOut || left === 0;
+  if (full) {
+    return (
+      <>
+        {p.nextHref && (
+          <a className={t.alt} href={p.nextHref}>
+            {p.copy.nextOne} <ArrowDown className={t.dn} />
+          </a>
+        )}
+        <span className={t.stamp}>{p.copy.soldOut}</span>
+      </>
+    );
+  }
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    const v = {
+      name: String(d.get("name") ?? "").trim(),
+      email: String(d.get("email") ?? "").trim(),
+      phone: String(d.get("phone") ?? "").trim(),
+      terms: d.get("terms") === "on",
+      photoConsent: d.get("photo") === "on",
+      botcheck: d.get("botcheck") === "on",
+    };
+    const found: Partial<Record<Field, string>> = {};
+    if (!v.name) found.name = T.errors.name;
+    if (!EMAIL.test(v.email)) found.email = T.errors.email;
+    if (!v.phone) found.phone = T.errors.phone;
+    if (!v.terms) found.terms = T.errors.terms;
+    setErrors(found);
+    const first = (["name", "email", "phone", "terms"] as Field[]).find((f) => found[f]);
+    if (first) return form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+
+    setSending(true);
+    try {
+      const res = await fetch("/api/rezervare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workshopId: p.workshopId, ...v }),
+      });
+      const data = (await res.json().catch(() => ({}))) as Partial<Done> & { ok?: boolean; reason?: string };
+      if (!data.ok || !data.reference) {
+        setErrors({
+          form: data.reason === "full" ? T.errors.full : data.reason === "busy" ? T.errors.busy : T.errors.network,
+        });
+        if (data.reason === "full") setLeft(0);
+        return;
+      }
+      setDone({ reference: data.reference, amountLei: data.amountLei ?? 0, expiresAt: data.expiresAt ?? 0 });
+      if (left !== null) setLeft(left - 1);
+      // Alessia hears about it by email (Web3Forms), the same way as the other forms. A failure here is not the
+      // visitor's problem: the seat is held and the reservation is on her page.
+      void sendForm(
+        T.emailSubject + p.title,
+        {
+          Atelier: p.title,
+          Referință: data.reference,
+          Nume: v.name,
+          email: v.email,
+          Telefon: v.phone,
+          "Acord foto": v.photoConsent ? "da" : "nu",
+          "Suma (lei)": String(data.amountLei ?? ""),
+        },
+        v.botcheck,
+      );
+    } catch {
+      setErrors({ form: T.errors.network });
+    } finally {
+      setSending(false);
+    }
+  }
+
+  const err = (f: Field) =>
+    errors[f] ? (
+      <p className={s.err} id={`${p.workshopId}-${f}-e`}>
+        {errors[f]}
+      </p>
+    ) : null;
+  const described = (f: Field) =>
+    errors[f] ? { "aria-describedby": `${p.workshopId}-${f}-e`, "aria-invalid": true } : {};
+  const until = done
+    ? new Intl.DateTimeFormat(p.dateTag, {
+        timeZone: "Europe/Bucharest",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(new Date(done.expiresAt))
+    : "";
+
+  return (
+    <div className={s.acts}>
+      <Button variant="accent" href={p.signUpHref}>
+        {p.copy.signUp}
+      </Button>
+      {left !== null && (
+        <>
+          {left <= 3 && <p className={s.left}>{left === 1 ? T.leftOne : T.leftMany.replace("{n}", String(left))}</p>}
+          <button type="button" className={s.open} onClick={() => dlg.current?.showModal()}>
+            {T.open}
+          </button>
+          <dialog ref={dlg} className={s.dlg} aria-labelledby={`${p.workshopId}-tr-h`}>
+            <button type="button" className={s.x} aria-label={T.close} onClick={() => dlg.current?.close()}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+            {done ? (
+              <div className={s.done} role="status">
+                <h2 id={`${p.workshopId}-tr-h`}>{T.done.title}</h2>
+                <p>{T.done.text}</p>
+                <dl>
+                  <dt>{T.done.amount}</dt>
+                  <dd>{done.amountLei} lei</dd>
+                  <dt>{T.done.to}</dt>
+                  <dd>{p.bank.beneficiary}</dd>
+                  <dt>{T.done.iban}</dt>
+                  <dd className={s.mono}>{withTodos(p.bank.iban)}</dd>
+                  <dt>{T.done.bank}</dt>
+                  <dd>{p.bank.name}</dd>
+                  <dt>{T.done.reference}</dt>
+                  <dd className={s.mono}>
+                    <b>{done.reference}</b>
+                  </dd>
+                  <dt>{T.done.until}</dt>
+                  <dd>{until}</dd>
+                </dl>
+                <p className={s.note}>{T.done.note}</p>
+              </div>
+            ) : (
+              <form ref={form} onSubmit={submit} noValidate>
+                <h2 id={`${p.workshopId}-tr-h`}>{T.title}</h2>
+                <p className={s.lead}>
+                  {p.title} · {T.lead}
+                </p>
+                <label htmlFor={`${p.workshopId}-name`}>{T.name}</label>
+                <input id={`${p.workshopId}-name`} name="name" autoComplete="name" {...described("name")} />
+                {err("name")}
+                <label htmlFor={`${p.workshopId}-email`}>{T.email}</label>
+                <input
+                  id={`${p.workshopId}-email`}
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  {...described("email")}
+                />
+                {err("email")}
+                <label htmlFor={`${p.workshopId}-phone`}>{T.phone}</label>
+                <input
+                  id={`${p.workshopId}-phone`}
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  {...described("phone")}
+                />
+                {err("phone")}
+                <div className={s.check}>
+                  <input id={`${p.workshopId}-terms`} name="terms" type="checkbox" {...described("terms")} />
+                  <label htmlFor={`${p.workshopId}-terms`}>
+                    {T.terms[0]}
+                    <a href={p.termsHref} target="_blank" rel="noopener">
+                      {T.terms[1]}
+                    </a>
+                    {T.terms[2]}
+                  </label>
+                </div>
+                {err("terms")}
+                <div className={s.check}>
+                  <input id={`${p.workshopId}-photo`} name="photo" type="checkbox" />
+                  <label htmlFor={`${p.workshopId}-photo`}>{T.photo}</label>
+                </div>
+                {/* honeypot: hidden from people, ticked only by bots */}
+                <input className={s.hp} name="botcheck" type="checkbox" tabIndex={-1} aria-hidden="true" />
+                {errors.form && (
+                  <p className={s.err} role="alert">
+                    {errors.form}
+                  </p>
+                )}
+                <Button variant="accent" type="submit" disabled={sending} className={s.submit}>
+                  {sending ? T.sending : T.submit}
+                </Button>
+              </form>
+            )}
+          </dialog>
+        </>
+      )}
+    </div>
+  );
+}

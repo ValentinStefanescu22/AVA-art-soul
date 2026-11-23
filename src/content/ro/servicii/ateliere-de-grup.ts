@@ -30,6 +30,46 @@ export const GRUP_TICKETS = {
   none: "Data următorului atelier o anunț în curând.",
 };
 
+/** E8: live seats and paying by bank transfer (propus de Claude, de aprobat). */
+export const GRUP_TRANSFER = {
+  // plain strings, not functions: these texts travel to a client component ({n} = seats left)
+  leftOne: "Ultimul loc",
+  leftMany: "Doar {n} locuri",
+  open: "Plătesc prin transfer",
+  title: "Rezervă un loc, plătești prin transfer",
+  lead: "Îți țin locul 48 de ore. După ce primesc plata, îți trimit confirmarea și adresa exactă pe email.",
+  name: "Nume și prenume",
+  email: "Email",
+  phone: "Telefon",
+  terms: ["Am citit ", "regulile de înscriere, plată și anulare", " și sunt de acord cu ele."],
+  photo: "Sunt de acord să apar în fotografiile de la atelier (opțional).",
+  submit: "Rezervă locul",
+  sending: "Se rezervă…",
+  close: "Închide",
+  errors: {
+    name: "Scrie-mi numele tău.",
+    email: "Scrie o adresă de email validă, de exemplu nume@exemplu.ro.",
+    phone: "Lasă-mi un număr de telefon, în caz că trebuie să te anunț ceva.",
+    terms: "Bifează acordul, ca să-ți pot ține locul.",
+    full: "Între timp s-au ocupat toate locurile. Te aștept la următorul atelier!",
+    busy: "Prea multe încercări într-un minut. Mai încearcă puțin mai târziu.",
+    network: "Rezervarea nu a mers. Ce ai scris a rămas aici: încearcă din nou peste câteva minute.",
+  },
+  done: {
+    title: "Locul tău e rezervat",
+    text: "Fă transferul în următoarele 48 de ore, cu datele de mai jos. Dacă plata nu ajunge până atunci, locul se eliberează.",
+    amount: "Suma",
+    to: "Beneficiar",
+    iban: "IBAN",
+    bank: "Banca",
+    reference: "Detalii plată",
+    until: "Până la",
+    note: "Scrie neapărat codul la detaliile plății, ca să știu că e transferul tău.",
+  },
+  // The email Alessia receives (Web3Forms): always in Romanian, she reads it.
+  emailSubject: "Rezervare prin transfer: ",
+};
+
 export const GRUP_SOLICITA = {
   title: "Ai deja un grup?",
   text: "Dacă vreți să veniți împreună, cu prietenii, cu familia sau pentru o zi specială, pregătesc un atelier doar pentru voi, la o dată care vă convine și cu o temă aleasă împreună. Scrie-mi câți sunteți și ce v-ar plăcea, iar eu revin cu o propunere.",

@@ -43,6 +43,8 @@ export const LEGAL = {
   // The PFA's registered office (Vali, 23 nov 2026). Legally required in the footer; not where the workshops happen.
   office: "Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța",
   anpc: { label: "ANPC · SAL", href: "https://anpc.ro/ce-este-sal/" },
+  // Where bank transfers go (E8): the PFA's ING Business account. [IBAN] until Alessia gives it.
+  bank: { name: "ING Bank", iban: "[IBAN]" },
 } as const;
 
 export const LAYOUT_COPY = {

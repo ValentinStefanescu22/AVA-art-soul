@@ -29,6 +29,44 @@ export const GRUP_TICKETS = {
   none: "I’ll announce the date of the next workshop soon.",
 };
 
+/** E8: live seats and paying by bank transfer. */
+export const GRUP_TRANSFER = {
+  leftOne: "Last seat",
+  leftMany: "Only {n} seats left",
+  open: "Pay by bank transfer",
+  title: "Book a seat, pay by bank transfer",
+  lead: "I’ll hold your seat for 48 hours. Once the payment arrives, I’ll email you the confirmation and the exact address.",
+  name: "Full name",
+  email: "Email",
+  phone: "Phone",
+  terms: ["I’ve read the ", "booking, payment and cancellation rules", " and I agree to them."],
+  photo: "I’m happy to appear in photos from the workshop (optional).",
+  submit: "Book my seat",
+  sending: "Booking…",
+  close: "Close",
+  errors: {
+    name: "Please tell me your name.",
+    email: "Please enter a valid email address, e.g. name@example.com.",
+    phone: "Please leave a phone number, in case I need to let you know something.",
+    terms: "Please tick the box so I can hold your seat.",
+    full: "All the seats have just gone. I hope to see you at the next workshop!",
+    busy: "Too many tries in a minute. Please try again a little later.",
+    network: "The booking didn’t go through. What you wrote is still here: please try again in a few minutes.",
+  },
+  done: {
+    title: "Your seat is booked",
+    text: "Please make the transfer within 48 hours, using the details below. If the payment hasn’t arrived by then, the seat is released.",
+    amount: "Amount",
+    to: "Beneficiary",
+    iban: "IBAN",
+    bank: "Bank",
+    reference: "Payment reference",
+    until: "By",
+    note: "Please include the code in the payment reference, so I know the transfer is yours.",
+  },
+  emailSubject: "Rezervare prin transfer: ",
+};
+
 export const GRUP_SOLICITA = {
   title: "Already have a group?",
   text: "If you’d like to come together, with friends, with family or for a special day, I’ll prepare a workshop just for you, on a date that suits you and with a theme we choose together. Tell me how many of you there are and what you’d enjoy, and I’ll come back with a proposal.",

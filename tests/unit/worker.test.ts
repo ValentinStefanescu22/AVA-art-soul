@@ -1,0 +1,252 @@
+import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { ATELIERE } from "@/content/ateliere";
+import {
+  expireHolds,
+  holdSeat,
+  HOLD_MS,
+  recordCardPayment,
+  seatsLeft,
+  settleTransfer,
+  transfersHolding,
+  type Db,
+  type Stmt,
+} from "../../worker/bookings";
+import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "../../worker/stripe";
+
+// E8: the payment Worker's logic, on Node's built-in SQLite with the real migration (D1 is SQLite too).
+
+const MIGRATION = readFileSync(path.resolve(import.meta.dirname, "../../migrations/0001_bookings.sql"), "utf8");
+
+function testDb(): Db {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(MIGRATION);
+  const stmt = (sql: string, values: unknown[] = []): Stmt => {
+    const s = sqlite.prepare(sql);
+    const v = values as never[];
+    return {
+      bind: (...more) => stmt(sql, more),
+      first: async <T>() => ((s.get(...v) as T | undefined) ?? null) as T | null,
+      all: async <T>() => ({ results: s.all(...v) as T[] }),
+      run: async () => ({ meta: { changes: Number(s.run(...v).changes) } }),
+    };
+  };
+  return { prepare: (sql) => stmt(sql) };
+}
+
+const craciun = ATELIERE.find((a) => a.id === "2026-12-06-craciun")!;
+const NOW = Date.parse("2026-11-24T10:00:00Z");
+const person = {
+  workshopId: craciun.id,
+  name: "Ana Pop",
+  email: "ana@example.ro",
+  phone: "0700000000",
+  photoConsent: true,
+};
+let n = 0;
+const id = () => `b${++n}`;
+
+describe("seats (Worker + D1)", () => {
+  it("start full and go down with every hold or payment; past workshops aren't listed", async () => {
+    const db = testDb();
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats);
+    expect(await seatsLeft(db, NOW)).not.toHaveProperty("2026-11-15-socializare");
+    await holdSeat(db, person, NOW, id());
+    await recordCardPayment(
+      db,
+      {
+        sessionId: "cs_1",
+        workshopId: craciun.id,
+        name: "B",
+        email: "b@x.ro",
+        phone: "",
+        photoConsent: false,
+        amountLei: 200,
+      },
+      NOW,
+      id(),
+    );
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats - 2);
+  });
+
+  it("a transfer hold lasts 48 hours, then the seat is free again", async () => {
+    const db = testDb();
+    const b = (await holdSeat(db, person, NOW, id()))!;
+    expect(b).toMatchObject({ method: "transfer", status: "pending", amount_lei: craciun.priceLei, photo_consent: 1 });
+    expect(b.expires_at).toBe(NOW + HOLD_MS);
+    expect(await transfersHolding(db, craciun.id, NOW)).toBe(1);
+    const later = NOW + HOLD_MS + 1;
+    expect((await seatsLeft(db, later))[craciun.id]).toBe(craciun.seats); // free even before the cron runs
+    expect(await expireHolds(db, later)).toEqual([craciun.id]);
+    expect(await transfersHolding(db, craciun.id, later)).toBe(0);
+  });
+
+  it("never sells more seats than the workshop has", async () => {
+    const db = testDb();
+    const results = await Promise.all(Array.from({ length: craciun.seats + 3 }, () => holdSeat(db, person, NOW, id())));
+    expect(results.filter(Boolean)).toHaveLength(craciun.seats);
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(0);
+  });
+
+  it("refuses unknown and past workshops", async () => {
+    const db = testDb();
+    expect(await holdSeat(db, { ...person, workshopId: "nu-exista" }, NOW, id())).toBeNull();
+    expect(await holdSeat(db, { ...person, workshopId: "2026-11-15-socializare" }, NOW, id())).toBeNull();
+  });
+
+  it("Alessia marks a transfer paid (it stays) or cancelled (the seat frees); only pending holds", async () => {
+    const db = testDb();
+    const a = (await holdSeat(db, person, NOW, id()))!;
+    const b = (await holdSeat(db, person, NOW, id()))!;
+    expect(await settleTransfer(db, a.id, "paid")).toMatchObject({ status: "paid", expires_at: null });
+    expect(await settleTransfer(db, b.id, "cancelled")).toMatchObject({ status: "cancelled" });
+    expect(await settleTransfer(db, a.id, "cancelled")).toBeNull(); // already settled
+    const later = NOW + HOLD_MS + 1;
+    expect((await seatsLeft(db, later))[craciun.id]).toBe(craciun.seats - 1); // the paid one stays taken
+  });
+
+  it("the same Stripe event twice records one payment", async () => {
+    const db = testDb();
+    const p = {
+      sessionId: "cs_9",
+      workshopId: craciun.id,
+      name: "C",
+      email: "c@x.ro",
+      phone: "",
+      photoConsent: false,
+      amountLei: 200,
+    };
+    expect(await recordCardPayment(db, p, NOW, id())).toBe(true);
+    expect(await recordCardPayment(db, p, NOW, id())).toBe(false);
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats - 1);
+  });
+});
+
+describe("Stripe webhook signature", () => {
+  const secret = "whsec_test_secret";
+  const body = JSON.stringify({ id: "evt_1", type: "checkout.session.completed" });
+  const t = 1_800_000_000;
+  const sign = (payload: string, key = secret) => createHmac("sha256", key).update(payload).digest("hex");
+
+  it("accepts Stripe's signature and refuses everything else", async () => {
+    const good = `t=${t},v1=${sign(`${t}.${body}`)}`;
+    expect(await verifyStripeSignature(body, good, secret, t + 10)).toBe(true);
+    expect(await verifyStripeSignature(body + " ", good, secret, t + 10)).toBe(false); // body changed
+    expect(await verifyStripeSignature(body, `t=${t},v1=${sign(`${t}.${body}`, "whsec_other")}`, secret, t)).toBe(
+      false,
+    );
+    expect(await verifyStripeSignature(body, good, secret, t + 301)).toBe(false); // too old: a replay
+    expect(await verifyStripeSignature(body, null, secret, t)).toBe(false);
+    expect(await verifyStripeSignature(body, "garbage", secret, t)).toBe(false);
+    expect(await verifyStripeSignature(body, good, "", t)).toBe(false); // not configured: refuse
+  });
+});
+
+describe("reading a paid Checkout Session", () => {
+  const withLink = { ...craciun, stripe: { url: "https://buy.stripe.com/test_x", linkId: "plink_test_craciun" } };
+  beforeAll(() => {
+    ATELIERE.splice(ATELIERE.indexOf(craciun), 1, withLink);
+  });
+  afterAll(() => {
+    ATELIERE.splice(ATELIERE.indexOf(withLink), 1, craciun);
+  });
+  const session = {
+    id: "cs_test_1",
+    payment_link: "plink_test_craciun",
+    payment_status: "paid",
+    amount_total: 20000,
+    customer_details: { name: "Ana Pop", email: "ana@example.ro", phone: "+40700000000" },
+    custom_fields: [{ key: "acordfoto", dropdown: { value: "da" } }],
+  };
+
+  it("maps the link to its workshop, with the client's details and the photo consent", () => {
+    expect(cardPaymentFrom({ type: "checkout.session.completed", data: { object: session } })).toEqual({
+      sessionId: "cs_test_1",
+      workshopId: craciun.id,
+      name: "Ana Pop",
+      email: "ana@example.ro",
+      phone: "+40700000000",
+      photoConsent: true,
+      amountLei: 200,
+    });
+  });
+
+  it("ignores unpaid sessions, other events and links that aren't ours", () => {
+    const ev = (type: string, o: object) => cardPaymentFrom({ type, data: { object: { ...session, ...o } } });
+    expect(ev("checkout.session.completed", { payment_status: "unpaid" })).toBeNull();
+    expect(ev("checkout.session.expired", {})).toBeNull();
+    expect(ev("checkout.session.completed", { payment_link: "plink_someone_else" })).toBeNull();
+    expect(ev("checkout.session.async_payment_succeeded", {})).not.toBeNull();
+  });
+});
+
+describe("the Payment Link's limit follows the transfer holds", () => {
+  const calls: { url: string; body: string }[] = [];
+  const fakeFetch = (async (url: string, init: RequestInit) => {
+    calls.push({ url, body: String(init.body) });
+    return new Response("{}", { status: 200 });
+  }) as unknown as typeof fetch;
+
+  it("lowers the limit by the holds, and switches the link off when the card seats are gone", async () => {
+    const base = { linkId: "plink_1", seats: 8, secretKey: "rk_test" };
+    expect(await syncLinkLimit({ ...base, holds: 2, cardPaid: 3 }, fakeFetch)).toEqual({ active: true, limit: 6 });
+    expect(calls.at(-1)!.url).toBe("https://api.stripe.com/v1/payment_links/plink_1");
+    expect(decodeURIComponent(calls.at(-1)!.body)).toContain("restrictions[completed_sessions][limit]=6");
+    expect(await syncLinkLimit({ ...base, holds: 3, cardPaid: 5 }, fakeFetch)).toEqual({ active: false });
+    expect(calls.at(-1)!.body).toBe("active=false");
+  });
+});
+
+describe("Alessia's page: the Cloudflare Access token", () => {
+  const team = "ava-test";
+  const aud = "aud-tag-123";
+  const b64 = (o: object | Uint8Array) =>
+    Buffer.from(o instanceof Uint8Array ? o : JSON.stringify(o)).toString("base64url");
+  let keys: CryptoKeyPair;
+  let certsFetch: typeof fetch;
+  beforeAll(async () => {
+    keys = (await crypto.subtle.generateKey(
+      { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+      true,
+      ["sign", "verify"],
+    )) as CryptoKeyPair;
+    const jwk = { ...(await crypto.subtle.exportKey("jwk", keys.publicKey)), kid: "k1" };
+    certsFetch = (async () => new Response(JSON.stringify({ keys: [jwk] }))) as unknown as typeof fetch;
+  });
+  const token = async (claims: object, kid = "k1") => {
+    const h = b64({ alg: "RS256", kid });
+    const p = b64(claims);
+    const sig = new Uint8Array(
+      await crypto.subtle.sign("RSASSA-PKCS1-v1_5", keys.privateKey, new TextEncoder().encode(`${h}.${p}`)),
+    );
+    return `${h}.${p}.${b64(sig)}`;
+  };
+  const good = {
+    aud: [aud],
+    iss: `https://${team}.cloudflareaccess.com`,
+    exp: 2_000_000_000,
+    email: "alessia@example.ro",
+  };
+
+  it("lets in only a valid, fresh token for this application", async () => {
+    const { accessEmail } = await import("../../worker/access");
+    const now = 1_900_000_000;
+    expect(await accessEmail(await token(good), team, aud, now, certsFetch)).toBe("alessia@example.ro");
+    expect(await accessEmail(await token({ ...good, aud: ["other-app"] }), team, aud, now, certsFetch)).toBeNull();
+    expect(
+      await accessEmail(await token({ ...good, iss: "https://evil.cloudflareaccess.com" }), team, aud, now, certsFetch),
+    ).toBeNull();
+    expect(await accessEmail(await token({ ...good, exp: now - 1 }), team, aud, now, certsFetch)).toBeNull();
+    expect(await accessEmail(await token(good, "unknown-kid"), team, aud, now, certsFetch)).toBeNull();
+    const t = await token(good);
+    const tampered = t
+      .split(".")
+      .map((part, i) => (i === 1 ? b64({ ...good, email: "intruder@x.ro" }) : part))
+      .join(".");
+    expect(await accessEmail(tampered, team, aud, now, certsFetch)).toBeNull();
+    expect(await accessEmail(null, team, aud, now, certsFetch)).toBeNull();
+    expect(await accessEmail(await token(good), undefined, aud, now, certsFetch)).toBeNull(); // not configured: closed
+  });
+});

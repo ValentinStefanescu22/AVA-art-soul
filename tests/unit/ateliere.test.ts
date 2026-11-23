@@ -38,7 +38,10 @@ describe("content/ateliere.ts (the file Vali edits)", () => {
     if (w.time !== null) expect(w.time).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/);
     expect(w.priceLei).toBeGreaterThan(0);
     expect(w.seats).toBeGreaterThan(0);
-    if (w.paymentLink !== null) expect(w.paymentLink).toMatch(/^https:\/\/(buy|checkout)\.stripe\.com\//);
+    if (w.stripe !== null) {
+      expect(w.stripe.url).toMatch(/^https:\/\/(buy|checkout)\.stripe\.com\//);
+      expect(w.stripe.linkId).toMatch(/^plink_/);
+    }
   });
 
   it("has unique ids", () => {

@@ -75,3 +75,43 @@ Verificări după deploy:
 4. În formular → **Embed → HTML code**: caută `action="https://assets.mailerlite.com/jsonp/…/subscribe"` și copiază adresa dintre ghilimele.
 5. GitHub → Variables: `NEWSLETTER_URL` = adresa copiată. Apoi **Run workflow**.
 6. Emailul de bun venit (cu codul de 5%) se face în MailerLite → **Automations**, după ce există codul Stripe (E8).
+
+## 7. Plățile pentru atelierele de grup (E8)
+
+Cum funcționează: fiecare atelier are un link de plată Stripe (card). Lângă el, „Plătesc prin transfer” ține locul 48 de ore. Worker-ul (`worker/index.ts`) ține evidența locurilor în baza de date D1, scade limita linkului Stripe cât timp un loc e ținut pentru transfer și îl eliberează singur după 48 de ore. Alessia marchează transferurile primite pe pagina ei, `/admin`.
+
+### 7.1 Baza de date (Vali, o dată, înainte de primul push cu E8)
+
+1. dash.cloudflare.com → **Storage & databases → D1 SQL database → Create database**. Nume: `ava-bookings`, locație: Europa de Est (sau automat).
+2. Copiază **Database ID** în `wrangler.jsonc` (`database_id`). Făcut pe 23 nov 2026.
+3. **Tokenul** `github-ava-art-soul-deploy` (My Profile → API Tokens → Edit): adaugă permisiunea **Account → D1 → Edit**. Fără ea, deploy-ul pică la pasul cu baza de date.
+
+La fiecare deploy, CI-ul aplică singur schema (`migrations/`), apoi publică.
+
+### 7.2 Pagina Alessiei: Cloudflare Access (gratuit)
+
+1. dash.cloudflare.com → **Zero Trust** (prima dată alegi un nume de echipă, de ex. `ava-art-soul`, și planul **Free**).
+2. **Access → Applications → Add an application → Self-hosted**. Domeniu: `ava-art-soul.ava-art-soul.workers.dev`, path: `admin`.
+3. **Policy**: Allow, Include → Emails → emailul Alessiei (și al tău, dacă vrei). Login method: **One-time PIN** (codul vine pe email).
+4. Copiază **Application Audience (AUD) Tag** și numele echipei și dă-i-le lui Claude (`ACCESS_AUD`, `ACCESS_TEAM` în `wrangler.jsonc`; nu sunt secrete). Worker-ul verifică și el semnătura Access, deci pagina rămâne închisă chiar dacă aplicația Access ar fi oprită din greșeală.
+
+### 7.3 Stripe (Alessia, când are contul)
+
+1. Alessia își face contul (stripe.com, cu verificarea identității) și leagă contul ING Business al PFA-ului.
+2. **Pentru fiecare atelier, un Payment Link** (Product catalog → produs cu prețul în RON, apoi Payment Links → New):
+   - **Limit the number of payments** = numărul de locuri;
+   - **Collect customers' phone numbers** pornit; **Require customers to accept your terms of service** pornit (link spre pagina „Înscriere, plată și anulare”);
+   - **Add custom field** → Dropdown, cheia `acordfoto`, etichetă „Accept să apar în fotografiile de la atelier”, opțiuni `da` / `nu`;
+   - **Allow promotion codes** pornit (codul de 5% din emailul de bun venit);
+   - **After payment** → Don't show confirmation page → Redirect → `https://<site>/ro/multumim?atelier=<id-ul atelierului>`.
+   Apoi dă-i lui Claude (sau scrie în `src/content/ateliere.ts`, la `stripe`) adresa linkului (`https://buy.stripe.com/…`) și ID-ul lui (`plink_…`).
+3. **Webhook** (Developers → Webhooks → Add endpoint): URL `https://<site>/api/stripe/webhook`, evenimente `checkout.session.completed` și `checkout.session.async_payment_succeeded`. Copiază **Signing secret** (`whsec_…`).
+4. **Cheie restricționată** (Developers → API keys → Create restricted key): doar **Payment Links: Write**. Copiaz-o (`rk_live_…`).
+5. Cele două chei merg **doar** în Cloudflare, nu în GitHub și nu în cod: Workers & Pages → `ava-art-soul` → Settings → Variables and Secrets → Add → tip **Secret**: `STRIPE_WEBHOOK_SECRET` și `STRIPE_SECRET_KEY`. Claude nu le vede.
+
+Testează întâi în modul Test al Stripe (aceiași pași, cu cheile `…_test_…` și cardul 4242 4242 4242 4242), apoi refă pașii 2–5 în modul Live.
+
+### 7.4 Ce mai trebuie completat
+
+- **IBAN-ul** contului ING al PFA-ului: `LEGAL.bank.iban` în `src/content/ro/layout.ts` (acum `[IBAN]`, vizibil pe ecranul de după rezervarea prin transfer).
+- Regula de 48 de ore e propusă: trebuie aprobată și trecută în „Înscriere, plată și anulare”.

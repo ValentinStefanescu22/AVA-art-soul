@@ -146,4 +146,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.165.0"
-          command: deploy
+          # first the bookings database's schema (E8; does nothing when it is up to date), then the site + Worker
+          command: |
+            d1 migrations apply ava-bookings --remote
+            deploy

@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-11-05T12:34:24.311Z",
         "reason": "Tracking is only on short uppercase brand labels (AVA wordmark, stamp ring text), matching the brand identity PDF"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.3, 1.32, 0.5, 1)",
+        "createdAt": "2026-11-23T18:00:41.933Z",
+        "reason": "Claude: the 'Sold out'/'Confirmat' stamp pressing onto the ticket, a literal stamp impact; easing copied from the approved canvas boards GrupAteliere3Bilete/GrupCraciun2Beculete/Confirmare2Bilet (E4, commit 4d1c554)"
       }
     ]
   }

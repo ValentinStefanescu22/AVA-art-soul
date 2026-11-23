@@ -91,7 +91,7 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
   const d = dateParts(a.date, lang);
   const time = a.time ?? <Todo text={c.todoTime} />;
   const zone = text.zone ?? <Todo text={c.todoZone} />;
-  const signUp = a.paymentLink ?? groupPage;
+  const signUp = a.stripe?.url ?? groupPage;
   const later = next.slice(1);
   const lines = storyLines(text.description);
   const photos = c.story.photos;

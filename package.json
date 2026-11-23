@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "check": "npm run images && npm run lint && npm run typecheck && npm test",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "db:local": "wrangler d1 migrations apply ava-bookings --local"
   },
   "dependencies": {
     "next": "16.4.6",

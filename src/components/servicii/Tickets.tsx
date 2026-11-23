@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react";
-import { ArrowDown } from "@/components/icons";
-import { Button } from "@/components/ui/Button";
 import { Todo } from "@/components/ui/Todo";
 import { content } from "@/content";
 import { ATELIERE, atelierText, type Atelier } from "@/content/ateliere";
 import { dateParts, upcoming } from "@/lib/dates";
-import type { Locale } from "@/lib/i18n";
+import { LANG_TAG, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
+import { TicketActions } from "./TicketActions";
 import s from "./tickets.module.css";
 
 /**
@@ -29,10 +28,12 @@ const ticketId = (a: Atelier) => `atelier-${a.id}`;
 /**
  * „Atelierele care urmează”: every upcoming group workshop as a ticket (date stub, details, sign-up). A full one keeps
  * its „Sold out” stamp and, instead of a button, links to the next workshop that still has seats (DESIGN.md).
- * Past workshops are gone at the next build. Until payments exist (E8) „Mă înscriu” leads to Contact.
+ * Past workshops are gone at the next build. The actions (TicketActions) ask the payment Worker for the seats left:
+ * „Sold out” as they run out, and paying by bank transfer next to the card (E8). No Stripe link yet → Contact.
  */
 export function Tickets({ lang, className }: { lang: Locale; className?: string }) {
-  const C = content(lang).serviciiAteliereDeGrup.GRUP_TICKETS;
+  const { GRUP_TICKETS: C, GRUP_TRANSFER: T } = content(lang).serviciiAteliereDeGrup;
+  const { LEGAL } = content(lang).layout;
   const list = upcoming(ATELIERE);
   const nextFree = (from: number) => list.slice(from + 1).find((a) => !a.soldOut);
   return (
@@ -50,7 +51,7 @@ export function Tickets({ lang, className }: { lang: Locale; className?: string 
             {list.map((a, i) => {
               const d = dateParts(a.date, lang);
               const t = atelierText(a, lang);
-              const next = a.soldOut ? nextFree(i) : undefined;
+              const next = nextFree(i);
               return (
                 <li
                   key={a.id}
@@ -75,19 +76,18 @@ export function Tickets({ lang, className }: { lang: Locale; className?: string 
                         </p>
                         <p className={s.d}>{t.description}</p>
                       </div>
-                      {!a.soldOut ? (
-                        <Button variant="accent" href={a.paymentLink ?? href(lang, "contact")}>
-                          {C.signUp}
-                        </Button>
-                      ) : (
-                        next && (
-                          <a className={s.alt} href={`#${ticketId(next)}`}>
-                            {C.nextOne} <ArrowDown className={s.dn} />
-                          </a>
-                        )
-                      )}
+                      <TicketActions
+                        workshopId={a.id}
+                        title={t.title}
+                        signUpHref={a.stripe?.url ?? href(lang, "contact")}
+                        soldOut={a.soldOut}
+                        nextHref={next && `#${ticketId(next)}`}
+                        copy={{ signUp: C.signUp, soldOut: C.soldOut, nextOne: C.nextOne, transfer: T }}
+                        termsHref={href(lang, "inscriere")}
+                        bank={{ beneficiary: LEGAL.company, name: LEGAL.bank.name, iban: LEGAL.bank.iban }}
+                        dateTag={LANG_TAG[lang].og.replace("_", "-")}
+                      />
                     </div>
-                    {a.soldOut && <span className={s.stamp}>{C.soldOut}</span>}
                     {a.garland && (
                       <span className={s.fx} aria-hidden="true">
                         <svg viewBox="0 0 100 40" preserveAspectRatio="none">

@@ -21,7 +21,9 @@ export default defineConfig({
     { name: "iphone", use: { ...devices["iPhone 14"] } },
   ],
   webServer: {
-    command: `npx wrangler dev --port ${PORT} --log-level warn`,
+    // the Worker's local database (bookings) must exist before it answers /api/locuri
+    // a fresh local database every run: bookings from earlier runs would fill the workshops (8 seats each)
+    command: `rm -rf .wrangler/state && npm run db:local && npx wrangler dev --port ${PORT} --log-level warn`,
     url: `http://localhost:${PORT}/ro`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

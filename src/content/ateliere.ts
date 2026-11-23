@@ -31,8 +31,12 @@ export type Atelier = {
   soldOut: boolean;
   /** The warm string of Christmas lights along the top of its ticket on „Ateliere de grup”. */
   garland: boolean;
-  /** Stripe Payment Link (E8). null until payments are set up. */
-  paymentLink: string | null;
+  /**
+   * Card payment (E8): the workshop's Stripe Payment Link, both its address (buy.stripe.com/…) and its id (plink_…),
+   * as Stripe shows them on the link's page. null until the link exists: „Mă înscriu” then leads to Contact.
+   * Set the link's „After payment” page to /ro/multumim?atelier=<this workshop's id> and its limit to `seats`.
+   */
+  stripe: { url: string; linkId: string } | null;
   /** Optional English texts for /en; whatever is missing falls back to the Romanian above. */
   en?: { title?: string; description?: string; zone?: string };
 };
@@ -51,7 +55,7 @@ export const ATELIERE: Atelier[] = [
     seats: 8,
     soldOut: true,
     garland: false,
-    paymentLink: null,
+    stripe: null,
     // en: Claude, to be checked by Alessia
     en: {
       title: "Ceramics & socialising workshop",
@@ -74,7 +78,7 @@ export const ATELIERE: Atelier[] = [
     seats: 8,
     soldOut: false,
     garland: true,
-    paymentLink: null,
+    stripe: null,
     // en: Claude, to be checked by Alessia
     en: {
       title: "Christmas-themed workshop",
@@ -98,7 +102,7 @@ export const ATELIERE: Atelier[] = [
     seats: 8,
     soldOut: false,
     garland: true,
-    paymentLink: null,
+    stripe: null,
     // en: Claude, to be checked by Alessia
     en: {
       title: "Vision Board workshop “New Year Better Me”",

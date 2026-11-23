@@ -1,15 +1,34 @@
-// Cloudflare Worker that serves the static site from out/ (Workers Static Assets).
-// No script yet: every request is a file. The /api/* routes for payments (Worker + D1) come in stage E8.
+// Cloudflare Worker: the static site from out/ (Workers Static Assets) plus, from E8, a small script (worker/index.ts)
+// for the group-workshop payments. The script runs only for /api/* and /admin; every page is still a plain file.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ava-art-soul",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-15",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin"],
     // /ro/despre-noi serves out/ro/despre-noi.html; /ro/despre-noi/ redirects to the version without the slash.
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
   },
+  // The bookings database (migrations/). Created once in the Cloudflare dashboard (docs/deploy.md, section 8);
+  // locally `wrangler dev` uses a local copy, set up by `npm run db:local`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ava-bookings",
+      "database_id": "d9b74f55-b81f-4410-904b-a8ad08132f91",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // Free rate limiter: at most 5 seat reservations a minute from one visitor.
+  "ratelimits": [{ "name": "RESERVE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Every hour: free the bank-transfer holds whose 48 hours have passed.
+  "triggers": { "crons": ["7 * * * *"] },
+  // Not secret (shown in the Cloudflare dashboard). The Stripe keys are secrets: `wrangler secret put`, never here.
+  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" },
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },

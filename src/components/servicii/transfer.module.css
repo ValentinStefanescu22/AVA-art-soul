@@ -1,0 +1,178 @@
+/* TicketActions.tsx: a ticket's sign-up, its live seats, and the bank-transfer booking in a native <dialog>.
+   Not on the canvas (E8): built from the site's own pieces (paper card, hairline fields, accent button). */
+.acts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.left {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-terra-d);
+  font-variant-numeric: tabular-nums;
+}
+.open {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font: 500 14.5px/1 var(--font-text);
+  color: var(--color-ink2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.open:hover {
+  color: var(--color-ink);
+}
+.open:focus-visible,
+.x:focus-visible,
+.dlg a:focus-visible,
+.dlg input:focus-visible {
+  outline: 2px solid var(--color-terra-d);
+  outline-offset: 2px;
+}
+
+.dlg {
+  margin: auto; /* Tailwind's reset removes the browser's centring of a modal <dialog> */
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 36px 32px 30px;
+  border: 0;
+  border-radius: 22px;
+  corner-shape: squircle;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 40px 80px -40px rgb(46 28 19 / 0.6);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dlg::backdrop {
+  background: rgb(46 28 19 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dlg[open] {
+    animation: rise 0.3s var(--ease-out-soft);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.dlg h2 {
+  margin: 0 40px 8px 0;
+  font: 400 28px/1.15 var(--font-display);
+  font-variation-settings: "opsz" 20;
+  text-wrap: balance;
+}
+.lead,
+.done > p {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--color-body);
+  text-wrap: pretty;
+}
+.x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.x svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.dlg form > label {
+  display: block;
+  margin: 14px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dlg input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid rgb(58 42 32 / 0.35);
+  background: transparent;
+  font: 400 17px/1.3 var(--font-text);
+  color: var(--color-ink);
+}
+.dlg input[aria-invalid="true"] {
+  border-bottom-color: var(--color-terra-d);
+}
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--color-accent);
+}
+.check a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.err {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--color-terra-d);
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+.submit {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.done dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--color-paper);
+  font-size: 15.5px;
+}
+.done dt {
+  color: var(--color-ink2);
+}
+.done dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mono {
+  letter-spacing: 0.04em;
+}
+.note {
+  font-size: 14.5px;
+}
