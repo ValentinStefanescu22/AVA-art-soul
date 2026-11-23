@@ -16,13 +16,21 @@ const urls = readdirSync(OUT, { recursive: true, withFileTypes: true })
   )
   .map((p) => `http://localhost:${PORT}/${p}`);
 
+// Two kinds of machine, two strictnesses for the speed budgets (Vali, 23 nov 2026: „what makes most sense”).
+// Locally (a steady Mac) the budgets stay strict. GitHub's free runners are 2 shared cores whose speed changes from
+// run to run (Lighthouse benchmark 2400–3500 on the same day, the Mac ~4170), and the site's server and Chrome share
+// them: pages untouched for days moved from 150 to 220 ms of blocking time. There the budgets only catch real
+// regressions, with 3 runs per page (the best counts). Accessibility, best practices, SEO and CLS stay strict everywhere.
+const CI = !!process.env.CI;
+const speed = CI ? { score: 0.9, tbt: 300 } : { score: 0.95, tbt: 150 };
+
 module.exports = {
   ci: {
     collect: {
       startServerCommand: `npx wrangler dev --port ${PORT} --log-level warn`,
       startServerReadyPattern: "Ready on",
       url: urls,
-      numberOfRuns: 2,
+      numberOfRuns: CI ? 3 : 2,
       // Real throttling (a slow 4G phone, CPU 4× slower), not Lighthouse's default estimate. The estimate ("simulate")
       // assumes the worst when many files download in parallel and gave Acasă LCP 4.9 s, while the throttled load
       // actually measured 1.7 s (E2, 20 nov 2026). We'd rather fail on real numbers than tune for a model.
@@ -30,7 +38,7 @@ module.exports = {
     },
     assert: {
       assertions: {
-        "categories:performance": ["error", { minScore: 0.95 }],
+        "categories:performance": ["error", { minScore: speed.score }],
         "categories:accessibility": ["error", { minScore: 1 }],
         "categories:best-practices": ["error", { minScore: 1 }],
         // The SEO category is checked audit by audit: until launch the preview is "noindex" on purpose,
@@ -47,7 +55,8 @@ module.exports = {
         // Acasă's 18 KB hero, measured 2.2–2.9 s on the throttled phone; Vali, 20 nov 2026.)
         "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.05 }],
-        "total-blocking-time": ["error", { maxNumericValue: 150 }],
+        // 150 ms locally; 300 ms on the CI runner (Google calls up to 200 „good” and from 600 „poor” on a phone)
+        "total-blocking-time": ["error", { maxNumericValue: speed.tbt }],
         // JavaScript budget per page (transfer size, bytes).
         "resource-summary:script:size": ["error", { maxNumericValue: 180000 }],
       },
