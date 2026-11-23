@@ -1,3 +1,5 @@
+import { todayInBucharest, upcoming } from "@/lib/dates";
+
 // The group workshops (Ateliere de grup), the file Vali updates when Alessia sets a new date.
 // The site shows the nearest upcoming one on Acasă (announcement strip + „Următorul atelier”) and all upcoming ones on
 // „Ateliere de grup”. Past dates disappear by themselves at the next build (CI rebuilds every night).
@@ -12,7 +14,8 @@ export type Atelier = {
   date: string;
   /** Start time "HH:MM", or null while it isn't decided ([ORA]). */
   time: string | null;
-  durationHours: number;
+  /** 3, or [2, 3] when it isn't fixed („2–3 ore”). */
+  durationHours: number | readonly [number, number];
   title: string;
   /** One or two sentences, shown on the ticket. */
   description: string;
@@ -47,12 +50,13 @@ export const ATELIERE: Atelier[] = [
   {
     id: "2026-12-06-craciun",
     date: "2026-12-06",
-    time: null,
+    time: "16:00",
     durationHours: 3,
     title: "Atelier cu tematică de Crăciun",
     description:
       "În spiritul sărbătorilor: ceramică și pictură pe ceramică în același atelier, cu pauze de socializare și gustări.",
-    zone: null,
+    // The area only: the exact address goes in the confirmation after payment (CLAUDE.md, „Locație”).
+    zone: "Cotroceni, sector 6",
     priceLei: 200,
     seats: 8,
     soldOut: false,
@@ -60,18 +64,29 @@ export const ATELIERE: Atelier[] = [
     paymentLink: null,
   },
   {
-    id: "2026-12-13-craciun",
+    id: "2026-12-13-vision-board",
     date: "2026-12-13",
-    time: null,
-    durationHours: 3,
-    title: "Atelier cu tematică de Crăciun",
+    time: "15:00",
+    durationHours: [2, 3],
+    title: "Atelier Vision Board „New Year Better Me”",
+    // First sentence from Vali (23 nov 2026); the rest propus de Claude, de aprobat.
     description:
-      "În spiritul sărbătorilor: ceramică și pictură pe ceramică în același atelier, cu pauze de socializare și gustări.",
-    zone: null,
-    priceLei: 200,
+      "Savurăm băuturi bune, alături de oameni frumoși. Ne oprim din graba de sfârșit de an, privim cu blândețe la ce a fost și ne imaginăm, cu foarfeca, lipiciul și culorile în mână, anul care vine. Pleci acasă cu propriul vision board și cu o intenție limpede pentru noul an.",
+    // A partner place: its name and sector are fine on the site, the street is not.
+    zone: "KINK coffee, sector 3",
+    priceLei: 120,
     seats: 8,
     soldOut: false,
     garland: true,
     paymentLink: null,
   },
 ];
+
+/**
+ * The lowest price among the workshops still to come („de la 120 lei” on Acasă, Ce oferim, Ateliere de grup), so the
+ * texts follow this list. 200 when no date is set. Worked out at build time (the site is rebuilt every night).
+ */
+export function fromLei(list: readonly Atelier[] = ATELIERE, today: string = todayInBucharest()): number {
+  const prices = upcoming(list, today).map((a) => a.priceLei);
+  return prices.length ? Math.min(...prices) : 200;
+}

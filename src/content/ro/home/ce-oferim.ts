@@ -1,3 +1,4 @@
+import { fromLei } from "@/content/ateliere";
 import type { PageKey } from "@/lib/routes";
 import type { ImageKey } from "@/generated/images";
 
@@ -12,7 +13,7 @@ export const CE_OFERIM = {
       position: "50% 45%",
       alt: "Un grup lucrează la roata olarului într-un atelier de ceramică (fotografie provizorie)",
       name: "Ateliere de grup",
-      meta: "3 ore · max. 8 persoane · de la 200 lei",
+      meta: `3 ore · max. 8 persoane · de la ${fromLei()} lei`,
       text: "În fiecare lună ne strângem în jurul lutului, cu o temă nouă de fiecare dată.",
       cta: "Vezi următoarele ateliere",
     },

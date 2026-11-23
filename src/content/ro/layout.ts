@@ -40,8 +40,8 @@ export const LEGAL = {
   company: "VAIDEANU ALESSIA-ALEXANDRA PFA",
   cui: "55380756",
   regCom: "F2026038934007",
-  // Placeholder until Vali sends the registered office address (CLAUDE.md, „Legal”).
-  office: "[ADRESA SEDIULUI]",
+  // The PFA's registered office (Vali, 23 nov 2026). Legally required in the footer; not where the workshops happen.
+  office: "Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța",
   anpc: { label: "ANPC · SAL", href: "https://anpc.ro/ce-este-sal/" },
 } as const;
 

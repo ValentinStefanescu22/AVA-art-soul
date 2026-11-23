@@ -52,11 +52,11 @@ const animationEnd = (el: Element) =>
 const textIs = (t: string) => (_: string, el: Element | null) => el?.tagName === "P" && el.textContent === t;
 
 describe("<UrmatorulAtelier>", () => {
-  it("shows the nearest upcoming workshop, with visible placeholders for its time and place", () => {
+  it("shows the nearest upcoming workshop: date, time, length, area, seats, the dates after it", () => {
     today("2026-11-20");
     render(<UrmatorulAtelier lang="ro" />);
-    expect(screen.getByText(textIs("6 decembrie 2026, duminică, ora [ORA] (3 ore)"))).toBeInTheDocument();
-    expect(screen.getAllByText("[LOCAȚIA]").length).toBeGreaterThan(0);
+    expect(screen.getByText(textIs("6 decembrie 2026, duminică, ora 16:00 (3 ore)"))).toBeInTheDocument();
+    expect(screen.getAllByText(/Cotroceni, sector 6/).length).toBeGreaterThan(0);
     expect(screen.getByText("Doar 8 locuri")).toBeInTheDocument();
     expect(screen.getByText(textIs("Următoarele: 13 decembrie."))).toBeInTheDocument();
     expect(screen.queryByText("Sold out")).not.toBeInTheDocument();

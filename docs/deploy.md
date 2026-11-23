@@ -59,3 +59,19 @@ După pașii 1 și 2, orice push pe `main` publică site-ul, dacă testele trec.
 Verificări după deploy:
 - `https://ava-art-soul.<ceva>.workers.dev/` te duce la `/ro`;
 - în DevTools → Network, răspunsul paginii are `content-security-policy` și `x-robots-tag: noindex`.
+
+## 5. Formularele: Web3Forms („Cere o ofertă”, Contact)
+
+1. Intră pe **web3forms.com** → „Create your Access Key”, cu emailul unde vrea Alessia să primească cererile (ava.events.26@gmail.com). Nu e nevoie de parolă.
+2. Cheia vine pe email. E publică prin natura ei (stă în pagină și permite doar trimiterea unui email către voi), deci e o variabilă, nu un secret.
+3. GitHub → **Settings → Secrets and variables → Actions → Variables → New repository variable**: `WEB3FORMS_KEY` = cheia.
+4. Rulează din nou deploy-ul (**Actions → CI → Run workflow**). Test: trimite o cerere de pe „Pentru companii” și verifică emailul.
+
+## 6. Newsletterul: MailerLite
+
+1. Cont pe **mailerlite.com**, planul gratuit. MailerLite verifică manual conturile noi: completează profilul firmei cu datele PFA și adresa site-ului.
+2. **Subscribers → Groups → Create group**: „Site AVA”.
+3. **Forms → Embedded forms → Create**: un formular simplu doar cu email, legat de grupul „Site AVA”. Bifează **double opt-in** (abonatul confirmă din email): recomandat, e dovada clară a acordului (GDPR).
+4. În formular → **Embed → HTML code**: caută `action="https://assets.mailerlite.com/jsonp/…/subscribe"` și copiază adresa dintre ghilimele.
+5. GitHub → Variables: `NEWSLETTER_URL` = adresa copiată. Apoi **Run workflow**.
+6. Emailul de bun venit (cu codul de 5%) se face în MailerLite → **Automations**, după ce există codul Stripe (E8).

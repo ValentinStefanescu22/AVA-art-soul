@@ -49,7 +49,7 @@ describe("<Hero>", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-20T10:00:00Z"));
     render(<Hero lang="ro" />);
-    expect(screen.getByText("duminică, 6 decembrie, ora [ORA]")).toBeInTheDocument();
+    expect(screen.getByText("duminică, 6 decembrie, ora 16:00")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Mă înscriu/ })).toHaveAttribute("href", "/ro/ce-oferim/ateliere-de-grup");
   });
 

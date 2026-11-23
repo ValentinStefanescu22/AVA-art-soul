@@ -1,3 +1,4 @@
+import { fromLei } from "@/content/ateliere";
 import type { HowCopy } from "@/components/servicii/HowItWorks";
 import type { ServiceHeroCopy } from "@/components/servicii/ServiceHero";
 import type { FaqItem } from "@/content/ro/faq";
@@ -9,7 +10,7 @@ export const GRUP_HERO: ServiceHeroCopy = {
   label: "Ateliere de grup",
   title: "Ateliere de grup",
   lede: "În fiecare lună ne strângem în jurul lutului, cu o temă nouă de fiecare dată. Lucrăm cu mâinile, vorbim, ne ascultăm. Nu ai nevoie de experiență, doar de curiozitate.",
-  pills: ["în fiecare lună", "3 ore", "gustare și băutură incluse", "de la 200 lei"],
+  pills: ["în fiecare lună", "3 ore", "gustare și băutură incluse", `de la ${fromLei()} lei`],
   cta: { label: "Vezi următoarele ateliere", to: { anchor: "#ateliere" } },
   image: "atelier-hero",
   alt: "Masa lungă de la atelierul din octombrie: opt oameni modelează lut, cu ceai și gustări între ei",
@@ -45,7 +46,7 @@ export const GRUP_HOW: HowCopy = {
       text: "Materiale, ghidare, o băutură și o gustare, și posibilitatea de ardere a piesei, la alegerea fiecăruia.",
     },
     { term: "Grup", text: "Maxim 8 persoane, ca să rămână intim." },
-    { term: "Preț", text: "De la 200 lei / persoană, în funcție de temă." },
+    { term: "Preț", text: `De la ${fromLei()} lei / persoană, în funcție de temă.` },
     { term: "Unde", text: "Cotroceni, București. Adresa exactă o primești la înscriere." },
   ],
   card: {

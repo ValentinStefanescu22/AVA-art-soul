@@ -1,4 +1,4 @@
-import { ATELIERE, type Atelier } from "@/content/ateliere";
+import { ATELIERE, fromLei, type Atelier } from "@/content/ateliere";
 import { dateParts, todayInBucharest, upcoming } from "@/lib/dates";
 
 const a = (id: string, date: string): Atelier => ({ ...ATELIERE[0]!, id, date });
@@ -32,5 +32,17 @@ describe("content/ateliere.ts (the file Vali edits)", () => {
 
   it("has unique ids", () => {
     expect(new Set(ATELIERE.map((w) => w.id)).size).toBe(ATELIERE.length);
+  });
+});
+
+describe("fromLei", () => {
+  it("is the lowest price still to come, so „de la … lei” follows the list", () => {
+    const list = [
+      { ...ATELIERE[0]!, date: "2026-11-15", priceLei: 90 },
+      { ...ATELIERE[0]!, date: "2026-12-06", priceLei: 200 },
+      { ...ATELIERE[0]!, date: "2026-12-13", priceLei: 120 },
+    ];
+    expect(fromLei(list, "2026-11-20")).toBe(120); // the 90 lei one is past
+    expect(fromLei(list, "2027-01-01")).toBe(200); // nothing set: the usual price
   });
 });

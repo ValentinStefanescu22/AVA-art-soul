@@ -1,3 +1,4 @@
+import { fromLei } from "@/content/ateliere";
 import type { ImageKey } from "@/generated/images";
 import type { PageKey } from "@/lib/routes";
 
@@ -34,7 +35,7 @@ export const CE_OFERIM = {
           page: "ateliereDeGrup",
           name: "Ateliere de grup",
           line: "În fiecare lună ne strângem în jurul lutului, cu o temă nouă de fiecare dată.",
-          meta: "3 ore · max. 8 persoane · de la 200 lei",
+          meta: `3 ore · max. 8 persoane · de la ${fromLei()} lei`,
           link: "Vezi următoarele ateliere",
           image: "placeholder-grup",
           alt: "Un grup lucrează la roata olarului într-un atelier de ceramică (fotografie provizorie)",

@@ -11,7 +11,7 @@ export const URMATORUL = {
   soldOut: "Sold out",
   /** „15 noiembrie 2026, duminică, ora 17:00 (3 ore)” */
   at: "ora",
-  hours: (n: number) => `${n} ore`,
+  hours: (n: number | readonly [number, number]) => `${typeof n === "number" ? n : n.join("–")} ore`,
   /** Visible placeholders while a workshop's time or place isn't decided (as on the Ateliere de grup tickets). */
   todoTime: "[ORA]",
   todoZone: "[LOCAȚIA]",

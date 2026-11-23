@@ -68,7 +68,7 @@ Retreaturile au reguli separate (avans, termene de plată, anulare), pe care le 
 ### 7. Date de contact
 VAIDEANU ALESSIA-ALEXANDRA PFA
 CUI 55380756 · Reg. Com. F2026038934007
-Sediu: [ADRESA SEDIULUI]
+Sediu: Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța
 Email: ava.events.26@gmail.com · Telefon: 0730 301 996
 
 ---
@@ -83,7 +83,7 @@ Email: ava.events.26@gmail.com · Telefon: 0730 301 996
 - Atelierele sunt spații sigure și blânde; consilierea în dezvoltare personală nu înlocuiește psihoterapia sau tratamentul medical.
 
 ### 1. Cine suntem
-Site-ul [DOMENIU] este administrat de VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, Reg. Com. F2026038934007, cu sediul în [ADRESA SEDIULUI], email ava.events.26@gmail.com, telefon 0730 301 996 („AVA Art & Soul”, „noi”).
+Site-ul [DOMENIU] este administrat de VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, Reg. Com. F2026038934007, cu sediul în Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța, email ava.events.26@gmail.com, telefon 0730 301 996 („AVA Art & Soul”, „noi”).
 
 Activitățile au loc în București, la locațiile anunțate la fiecare eveniment, sau la sediul clientului, pentru companii și școli.
 
@@ -155,7 +155,7 @@ Acestor termeni li se aplică legea română. Dacă nu ajungem la o înțelegere
 - Nu vindem datele tale și nu folosim cookies de urmărire.
 
 ### 1. Cine răspunde de datele tale
-Operatorul datelor este VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, cu sediul în [ADRESA SEDIULUI]. Pentru orice întrebare despre datele tale, scrie-ne la ava.events.26@gmail.com.
+Operatorul datelor este VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, cu sediul în Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța. Pentru orice întrebare despre datele tale, scrie-ne la ava.events.26@gmail.com.
 
 ### 2. Ce date colectăm, de ce și pe ce temei
 

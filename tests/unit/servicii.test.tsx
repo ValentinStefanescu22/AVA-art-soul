@@ -83,13 +83,14 @@ describe("<Tickets>", () => {
     );
   });
 
-  it("Christmas tickets get the string of lights; missing details show as [placeholders]", () => {
+  it("December tickets get the string of lights, and show the time and the area, never the street", () => {
     at("2026-11-20");
     const { container } = render(<Tickets lang="ro" />);
     const xmas = container.querySelector("#atelier-2026-12-06-craciun")!;
     expect(xmas.querySelectorAll("i")).toHaveLength(17);
-    expect(within(xmas as HTMLElement).getByText("[ORA]")).toBeInTheDocument();
-    expect(within(xmas as HTMLElement).getByText("[LOCAȚIA]")).toBeInTheDocument();
+    expect(within(xmas as HTMLElement).getByText(/ora 16:00 · Cotroceni, sector 6/)).toBeInTheDocument();
+    expect(container.querySelector("#atelier-2026-12-13-vision-board")).toHaveTextContent("KINK coffee, sector 3");
+    expect(container.textContent).not.toMatch(/Elefterie|Octavian Goga/);
   });
 
   it("says so when no date is set", () => {

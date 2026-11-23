@@ -103,7 +103,7 @@ La final, raportează toate cele 20: Built / Already done / Skipped, cu fișiere
 
 ## Legal (România)
 
-- Footer cu datele PFA: VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, Reg. Com. F2026038934007, email ava.events.26@gmail.com. Sediul: adresa completă din Constanța vine de la Vali (până atunci placeholder `[ADRESA SEDIULUI]`).
+- Footer cu datele PFA: VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, Reg. Com. F2026038934007, email ava.events.26@gmail.com. Sediul (de la Vali, 23 nov 2026): Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța (în `LEGAL.office`, `src/content/ro/layout.ts`).
 - Politica de confidențialitate (GDPR) și bifă de acord în fiecare formular; la înscriere și acord foto separat.
 - Date colectate: nume întreg, vârstă, email, detalii firmă dacă e cazul, adresă de facturare; email de promo doar opțional.
 - Fără banner de cookies cât timp analytics-ul e fără cookies. Pagina de cookies spune asta.
