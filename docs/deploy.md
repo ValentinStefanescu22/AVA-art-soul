@@ -91,7 +91,7 @@ La fiecare deploy, CI-ul aplică singur schema (`migrations/`), apoi publică.
 ### 7.2 Pagina Alessiei: Cloudflare Access (gratuit)
 
 1. dash.cloudflare.com → **Zero Trust** (prima dată alegi un nume de echipă, de ex. `ava-art-soul`, și planul **Free**).
-2. **Access → Applications → Add an application → Self-hosted**. Domeniu: `ava-art-soul.ava-art-soul.workers.dev`, path: `admin`.
+2. **Access → Applications → Add an application → Self-hosted**. Destinație: Subdomain `ava-art-soul`, Domain `ava-art-soul.workers.dev`, Path `admin` (fără Subdomain, aplicația păzește altă adresă și `/admin` nu cere login). Făcut de Vali pe 24 nov 2026.
 3. **Policy**: Allow, Include → Emails → emailul Alessiei (și al tău, dacă vrei). Login method: **One-time PIN** (codul vine pe email).
 4. Copiază **Application Audience (AUD) Tag** și numele echipei și dă-i-le lui Claude (`ACCESS_AUD`, `ACCESS_TEAM` în `wrangler.jsonc`; nu sunt secrete). Worker-ul verifică și el semnătura Access, deci pagina rămâne închisă chiar dacă aplicația Access ar fi oprită din greșeală.
 

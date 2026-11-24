@@ -28,7 +28,10 @@
   // Every hour: free the bank-transfer holds whose 48 hours have passed.
   "triggers": { "crons": ["7 * * * *"] },
   // Not secret (shown in the Cloudflare dashboard). The Stripe keys are secrets: `wrangler secret put`, never here.
-  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" },
+  "vars": {
+    "ACCESS_TEAM": "ava-art-soul",
+    "ACCESS_AUD": "b34cc51436e4a1e5569bdbb1a9a0294a8abdfa5c7af820fdcb7b3489f10bf868",
+  },
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
