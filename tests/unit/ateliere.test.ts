@@ -39,7 +39,7 @@ describe("content/ateliere.ts (the file Vali edits)", () => {
     expect(w.priceLei).toBeGreaterThan(0);
     expect(w.seats).toBeGreaterThan(0);
     if (w.stripe !== null) {
-      expect(w.stripe.url).toMatch(/^https:\/\/(buy|checkout)\.stripe\.com\//);
+      expect(w.stripe.url).toMatch(/^https:\/\/(buy|book|checkout)\.stripe\.com\//);
       expect(w.stripe.linkId).toMatch(/^plink_/);
     }
   });

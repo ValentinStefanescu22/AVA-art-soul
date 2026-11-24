@@ -32,7 +32,7 @@ export type Atelier = {
   /** The warm string of Christmas lights along the top of its ticket on „Ateliere de grup”. */
   garland: boolean;
   /**
-   * Card payment (E8): the workshop's Stripe Payment Link, both its address (buy.stripe.com/…) and its id (plink_…),
+   * Card payment (E8): the workshop's Stripe Payment Link, both its address (buy.stripe.com/… or book.stripe.com/…) and its id (plink_…),
    * as Stripe shows them on the link's page. null until the link exists: „Mă înscriu” then leads to Contact.
    * Set the link's „After payment” page to /ro/multumim?atelier=<this workshop's id> and its limit to `seats`.
    */
@@ -78,7 +78,8 @@ export const ATELIERE: Atelier[] = [
     seats: 8,
     soldOut: false,
     garland: true,
-    stripe: null,
+    // TEST link (Stripe sandbox, 24 nov 2026): replace with the Live one before launch
+    stripe: { url: "https://book.stripe.com/test_fZufZa2l66uCdmL8bxbjW00", linkId: "plink_1UfJhT2V56zlfyvET7Qx3F5D" },
     // en: Claude, to be checked by Alessia
     en: {
       title: "Christmas-themed workshop",
@@ -102,7 +103,8 @@ export const ATELIERE: Atelier[] = [
     seats: 8,
     soldOut: false,
     garland: true,
-    stripe: null,
+    // TEST link (Stripe sandbox, 24 nov 2026): replace with the Live one before launch
+    stripe: { url: "https://book.stripe.com/test_9B64gs0cY8CKfuTfDZbjW01", linkId: "plink_1UfJmj2V56zlfyvE9j2ELmeE" },
     // en: Claude, to be checked by Alessia
     en: {
       title: "Vision Board workshop “New Year Better Me”",

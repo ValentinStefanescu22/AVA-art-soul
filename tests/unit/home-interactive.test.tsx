@@ -62,12 +62,13 @@ describe("<UrmatorulAtelier>", () => {
     expect(screen.queryByText("Sold out")).not.toBeInTheDocument();
   });
 
-  it("offers „Mă înscriu” while there are seats, linking to Ateliere de grup until a payment link exists", () => {
+  it("offers „Mă înscriu” while there are seats: the payment link, or Ateliere de grup until one exists", () => {
     today("2026-11-20");
     render(<UrmatorulAtelier lang="ro" />);
+    const next = ATELIERE.find((a) => a.date >= "2026-11-20" && !a.soldOut)!;
     const links = screen.getAllByRole("link", { name: /Mă înscriu/ });
     expect(links.length).toBeGreaterThan(0);
-    for (const a of links) expect(a).toHaveAttribute("href", "/ro/ce-oferim/ateliere-de-grup");
+    for (const a of links) expect(a).toHaveAttribute("href", next.stripe?.url ?? "/ro/ce-oferim/ateliere-de-grup");
   });
 
   it("says „Sold out” when every seat is taken, and points to the next dates instead", () => {
