@@ -35,12 +35,12 @@ export const MULTUMIM = {
 
 export const PROGRAMARE = {
   title: "Your booking is made.",
-  lede: "I’ve emailed you the confirmation and the calendar invitation, with all the details of your session.",
+  lede: "I’ve emailed you all the details of your booking.",
   steps: [
     { title: "Check your email", text: "If it’s an online session, the link is in the invitation." },
     {
-      title: "The first chat is free",
-      text: "If you booked the 15-minute introductory chat, there’s nothing to pay.",
+      title: "Paid sessions",
+      text: "I confirm them once I receive the payment: I’ll email you how to pay. The 15-minute introductory chat is free.",
     },
     {
       title: "If you can’t make it",
@@ -48,6 +48,9 @@ export const PROGRAMARE = {
     },
   ],
   stamp: "Booked",
+  pendingStamp: "Sent",
+  pending: "Alessia Văideanu · awaiting confirmation",
+  detail: "{ora} · {min} minutes",
   /** Propus de Claude, de aprobat: Cal.com (E8) will fill in the real service, date and time. */
   generic: {
     weekday: "date",

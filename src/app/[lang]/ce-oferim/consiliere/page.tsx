@@ -64,7 +64,7 @@ export default async function Consiliere({ params }: Props) {
           </div>
         }
       />
-      <Booking copy={CONS_BOOKING} className={band.ps} />
+      <Booking copy={CONS_BOOKING} lang={lang} className={band.ps} />
       <Faq lang={lang} items={CONS_FAQ} name="faq-consiliere" className={band.ss} />
     </>
   );

@@ -67,3 +67,11 @@ export const LAYOUT_COPY = {
     errorNetwork: "We couldn’t subscribe you just now. Please try again in a few minutes.",
   },
 } as const;
+
+/** The Cal.com calendar on Consiliere and Atelier privat (E8). */
+export const CAL_COPY = {
+  loading: "Loading the calendar…",
+  frameTitle: "Alessia’s booking calendar",
+  fallback: "Calendar not showing?",
+  fallbackLink: "Book directly on cal.com",
+};

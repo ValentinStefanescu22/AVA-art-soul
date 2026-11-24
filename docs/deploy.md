@@ -111,7 +111,13 @@ La fiecare deploy, CI-ul aplică singur schema (`migrations/`), apoi publică.
 
 Testează întâi în modul Test al Stripe (aceiași pași, cu cheile `…_test_…` și cardul 4242 4242 4242 4242), apoi refă pașii 2–5 în modul Live.
 
-### 7.4 Ce mai trebuie completat
+### 7.4 Programări: Cal.com (făcut de Vali, 24 nov 2026)
+
+Cont `cal.com/ava-art-soul`, conectat la Google Calendar-ul ava.events.26@gmail.com. Patru tipuri, cu slug-urile din `src/content/*/servicii/{consiliere,atelier-privat}.ts` (`cal`): `discutie-de-cunoastere` (15 min, gratuită, se confirmă singură), `sedinta-de-consiliere` (60 / 90 min), `lut-si-joaca` (90 min), `stagiu-modelaj` (60 min). Cele plătite au **Requires confirmation** (în Policies → Privacy & security). Dacă schimbi slug-ul unui tip în Cal.com, schimbă-l și în fișierele de conținut.
+
+Mai rămân: programul real al Alessiei (Availability), Stripe în Cal.com (Apps → Stripe, după contul Stripe) și, la domeniul nou, nimic de schimbat aici (calendarul se încarcă pe orice adresă).
+
+### 7.5 Ce mai trebuie completat
 
 - **IBAN-ul** contului ING al PFA-ului: `LEGAL.bank.iban` în `src/content/ro/layout.ts` (acum `[IBAN]`, vizibil pe ecranul de după rezervarea prin transfer).
 - Regula de 48 de ore e propusă: trebuie aprobată și trecută în „Înscriere, plată și anulare”.

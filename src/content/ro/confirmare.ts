@@ -37,12 +37,14 @@ export const MULTUMIM = {
 
 export const PROGRAMARE = {
   title: "Programarea e făcută.",
-  lede: "Ți-am trimis pe email confirmarea și invitația în calendar, cu toate detaliile ședinței.",
+  // propus de Claude, de aprobat (E8): the paid sessions wait for Alessia to confirm, so the lede no longer says „confirmarea”
+  lede: "Ți-am trimis pe email toate detaliile programării.",
   steps: [
     { title: "Verifică emailul", text: "Dacă e o ședință online, linkul e în invitație." },
     {
-      title: "Prima discuție e gratuită",
-      text: "Dacă ai programat discuția de cunoaștere de 15 minute, nu ai nimic de plătit.",
+      // propus de Claude, de aprobat (E8)
+      title: "Ședințele plătite",
+      text: "Le confirm după ce primesc plata: îți scriu pe email cum plătești. Discuția de cunoaștere de 15 minute e gratuită.",
     },
     {
       title: "Dacă nu mai poți ajunge",
@@ -50,6 +52,10 @@ export const PROGRAMARE = {
     },
   ],
   stamp: "Programat",
+  // propuse de Claude, de aprobat (E8): the ticket filled in from Cal.com
+  pendingStamp: "Trimis",
+  pending: "Alessia Văideanu · așteaptă confirmarea",
+  detail: "ora {ora} · {min} de minute",
   /** Propus de Claude, de aprobat: Cal.com (E8) will fill in the real service, date and time. */
   generic: {
     weekday: "data",

@@ -95,7 +95,7 @@ export default async function AtelierPrivat({ params }: Props) {
       </section>
 
       <HowItWorks lang={lang} copy={PRIV_HOW} className={band.sp} />
-      <Booking copy={PRIV_BOOKING} className={band.ps} />
+      <Booking copy={PRIV_BOOKING} lang={lang} className={band.ps} />
       <Faq lang={lang} items={PRIV_FAQ} name="faq-privat" className={band.ss} />
     </>
   );

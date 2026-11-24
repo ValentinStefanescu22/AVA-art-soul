@@ -124,8 +124,12 @@ export const PRIV_BOOKING = {
   intro: "Alege atelierul, apoi ziua și ora.",
   typesLabel: "Atelierele",
   types: [
-    { name: "Stagiul de modelaj 1:1", meta: "60 de minute · 4 ședințe pe lună" },
-    { name: "Autocunoaștere prin lut și joacă", meta: "90 de minute · pentru adult sau pentru copilul tău" },
+    { name: "Stagiul de modelaj 1:1", meta: "60 de minute · 4 ședințe pe lună", cal: "stagiu-modelaj" },
+    {
+      name: "Autocunoaștere prin lut și joacă",
+      meta: "90 de minute · pentru adult sau pentru copilul tău",
+      cal: "lut-si-joaca",
+    },
   ],
 };
 

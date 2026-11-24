@@ -86,3 +86,11 @@ export const LAYOUT_COPY = {
     errorNetwork: "Nu am reușit să te abonăm acum. Te rog încearcă din nou peste câteva minute.",
   },
 } as const;
+
+/** The Cal.com calendar on Consiliere and Atelier privat (E8). Propus de Claude, de aprobat. */
+export const CAL_COPY = {
+  loading: "Se încarcă calendarul…",
+  frameTitle: "Calendarul de programări al Alessiei",
+  fallback: "Calendarul nu apare?",
+  fallbackLink: "Programează-te direct pe cal.com",
+};

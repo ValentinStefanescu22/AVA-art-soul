@@ -5,6 +5,7 @@ import ProgramareFacuta from "@/app/[lang]/programare-facuta/page";
 import { NotFound } from "@/components/confirmare/NotFound";
 import { ATELIERE } from "@/content/ateliere";
 import { dateParts, upcoming } from "@/lib/dates";
+import { bookedHref } from "@/lib/cal";
 import { buildIcs } from "@/lib/ics";
 import { PAGES, href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -23,6 +24,31 @@ describe("confirmation pages", () => {
     expect(screen.getByText("Programat")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Adaugă în calendar" })).toBeNull();
   });
+
+  it("Programarea e făcută: after Cal.com, the ticket shows the service, day and hour", async () => {
+    const to = bookedHref("/ro/programare-facuta", "sedinta-de-consiliere", {
+      startTime: "2026-12-03T12:00:00.000Z",
+      endTime: "2026-12-03T13:30:00.000Z",
+      status: "PENDING",
+    });
+    window.history.replaceState({}, "", to);
+    render(await ProgramareFacuta({ params }));
+    expect(await screen.findByRole("heading", { level: 2, name: "Ședință de consiliere" })).toBeInTheDocument();
+    expect(screen.getByText("decembrie")).toBeInTheDocument();
+    expect(screen.getByText("ora 14:00 · 90 de minute")).toBeInTheDocument();
+    expect(screen.getByText("Alessia Văideanu · așteaptă confirmarea")).toBeInTheDocument();
+    expect(screen.getByText("Trimis")).toBeInTheDocument();
+  });
+
+  it.each(["?serviciu=constructor&start=2026-12-03T12:00:00Z", "?serviciu=nu-exista", "?start=nu-e-data"])(
+    "Programarea e făcută with %j: the generic ticket",
+    async (q) => {
+      window.history.replaceState({}, "", `/ro/programare-facuta${q}`);
+      render(await ProgramareFacuta({ params }));
+      expect(screen.getByRole("heading", { level: 2, name: "Programarea ta" })).toBeInTheDocument();
+      expect(screen.getByText("Programat")).toBeInTheDocument();
+    },
+  );
 
   it("both are kept out of search engines", async () => {
     for (const key of ["multumim", "programareFacuta"] as const) {

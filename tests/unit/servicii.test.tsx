@@ -25,6 +25,17 @@ const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][]
 ];
 
 describe("the service pages", () => {
+  it("Consiliere: the session types choose the Cal.com calendar, with a direct link as a fallback", async () => {
+    render(await Consiliere({ params }));
+    const types = within(screen.getByRole("group", { name: "Ședințele" })).getAllByRole("button");
+    expect(types.map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+    const link = screen.getByRole("link", { name: "Programează-te direct pe cal.com" });
+    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/discutie-de-cunoastere");
+    await userEvent.click(types[1]!);
+    expect(types[1]).toHaveAttribute("aria-pressed", "true");
+    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/sedinta-de-consiliere");
+  });
+
   it.each(PAGES)("%s: one h1, and every link to #section has its section", async (title, Page) => {
     const { container } = render(await Page({ params }));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

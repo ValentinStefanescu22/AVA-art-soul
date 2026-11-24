@@ -51,8 +51,12 @@ export const CONS_BOOKING = {
   intro: "The first meeting: book a free 15-minute introductory chat, online.",
   typesLabel: "The sessions",
   types: [
-    { name: "Introductory chat", meta: "15 minutes · online · free" },
-    { name: "Counselling session", meta: "60–90 minutes · online or in person · 180 lei / hour" },
+    { name: "Introductory chat", meta: "15 minutes · online · free", cal: "discutie-de-cunoastere" },
+    {
+      name: "Counselling session",
+      meta: "60–90 minutes · online or in person · 180 lei / hour",
+      cal: "sedinta-de-consiliere",
+    },
   ],
 };
 

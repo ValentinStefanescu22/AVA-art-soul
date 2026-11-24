@@ -44,6 +44,19 @@ describe("scripts/csp.mjs", () => {
     expect(cspFor([], { analytics: false })).toContain("connect-src 'self';");
   });
 
+  it("lets only the two booking pages load Alessia's Cal.com calendar", () => {
+    const pages = ["/ro/ce-oferim/consiliere", "/en/ce-oferim/atelier-privat", "/ro/contact"].map((route) => ({
+      route,
+      hashes: [],
+    }));
+    const rules = buildHeaders(pages, { indexable: false, analytics: false }).split("\n\n").slice(-3);
+    expect(rules[0]).toContain("script-src 'self' https://app.cal.com;");
+    expect(rules[0]).toContain("frame-src https://app.cal.com;");
+    expect(rules[1]).toContain("frame-src https://app.cal.com;");
+    expect(rules[2]).not.toContain("cal.com");
+    expect(rules[2]).toContain("frame-src 'none';");
+  });
+
   it("tells search engines to stay away until launch", () => {
     const pages = [{ route: "/ro", hashes: [] }];
     expect(buildHeaders(pages, { indexable: false, analytics: false })).toContain("X-Robots-Tag: noindex");

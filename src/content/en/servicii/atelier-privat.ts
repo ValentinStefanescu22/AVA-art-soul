@@ -110,8 +110,12 @@ export const PRIV_BOOKING = {
   intro: "Choose the workshop, then the day and time.",
   typesLabel: "The workshops",
   types: [
-    { name: "1:1 modelling course", meta: "60 minutes · 4 sessions a month" },
-    { name: "Self-discovery through clay and play", meta: "90 minutes · for adults or for your child" },
+    { name: "1:1 modelling course", meta: "60 minutes · 4 sessions a month", cal: "stagiu-modelaj" },
+    {
+      name: "Self-discovery through clay and play",
+      meta: "90 minutes · for adults or for your child",
+      cal: "lut-si-joaca",
+    },
   ],
 };
 

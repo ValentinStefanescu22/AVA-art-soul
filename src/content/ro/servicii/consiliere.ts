@@ -52,8 +52,12 @@ export const CONS_BOOKING = {
   intro: "Prima întâlnire: programează o discuție de cunoaștere de 15 minute, gratuită, online.",
   typesLabel: "Ședințele",
   types: [
-    { name: "Discuție de cunoaștere", meta: "15 minute · online · gratuită" },
-    { name: "Ședință de consiliere", meta: "60–90 de minute · online sau față în față · 180 lei / oră" },
+    { name: "Discuție de cunoaștere", meta: "15 minute · online · gratuită", cal: "discutie-de-cunoastere" },
+    {
+      name: "Ședință de consiliere",
+      meta: "60–90 de minute · online sau față în față · 180 lei / oră",
+      cal: "sedinta-de-consiliere",
+    },
   ],
 };
 

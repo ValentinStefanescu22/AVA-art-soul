@@ -38,9 +38,14 @@ export function routeOf(relativeHtmlPath) {
   return p === "index" ? "/" : `/${p.replace(/\/index$/, "")}`;
 }
 
-export function cspFor(hashes, { analytics, connectTo = [] }) {
+/** The pages with Alessia's Cal.com calendar (src/components/servicii/CalBooking.tsx): only they may load it. */
+export const CAL_PAGES = /\/ce-oferim\/(consiliere|atelier-privat)$/;
+const CAL = "https://app.cal.com";
+
+export function cspFor(hashes, { analytics, connectTo = [], cal = false }) {
   const script = ["'self'", ...new Set(hashes)];
   const connect = ["'self'", ...connectTo];
+  if (cal) script.push(CAL);
   if (analytics) {
     script.push("https://static.cloudflareinsights.com");
     connect.push("https://cloudflareinsights.com");
@@ -53,7 +58,7 @@ export function cspFor(hashes, { analytics, connectTo = [] }) {
     "img-src 'self' data:",
     "font-src 'self'",
     `connect-src ${connect.join(" ")}`,
-    "frame-src 'none'",
+    `frame-src ${cal ? CAL : "'none'"}`,
     "form-action 'self'",
     "base-uri 'self'",
     "object-src 'none'",
@@ -85,7 +90,8 @@ export function buildHeaders(pages, { indexable, analytics, connectTo = [] }) {
     "  Cache-Control: public, max-age=31536000, immutable",
   );
   for (const { route, hashes } of pages) {
-    lines.push("", route, `  Content-Security-Policy: ${cspFor(hashes, { analytics, connectTo })}`);
+    const csp = cspFor(hashes, { analytics, connectTo, cal: CAL_PAGES.test(route) });
+    lines.push("", route, `  Content-Security-Policy: ${csp}`);
   }
   return lines.join("\n") + "\n";
 }
