@@ -119,5 +119,5 @@ Mai rămân: programul real al Alessiei (Availability), Stripe în Cal.com (Apps
 
 ### 7.5 Ce mai trebuie completat
 
-- **IBAN-ul** contului ING al PFA-ului: `LEGAL.bank.iban` în `src/content/ro/layout.ts` (acum `[IBAN]`, vizibil pe ecranul de după rezervarea prin transfer).
+- ~~IBAN-ul~~: trecut pe 24 nov 2026 (`LEGAL.bank.iban` în `src/content/ro/layout.ts`), vizibil pe ecranul de după rezervarea prin transfer.
 - Regula de 48 de ore e propusă: trebuie aprobată și trecută în „Înscriere, plată și anulare”.
