@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/layout/Analytics";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/ui/RevealObserver";
@@ -28,14 +29,7 @@ export function Document({ lang, children }: { lang: Locale; children: ReactNode
         </main>
         <Footer lang={lang} />
         <RevealObserver />
-        {SITE.analyticsToken && (
-          // Cloudflare Web Analytics: no cookies, no personal data, so no cookie banner is needed.
-          <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({ token: SITE.analyticsToken })}
-          />
-        )}
+        {SITE.analyticsToken && <Analytics token={SITE.analyticsToken} origin={SITE.url.origin} />}
       </body>
     </html>
   );

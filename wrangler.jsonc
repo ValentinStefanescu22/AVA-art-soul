@@ -34,5 +34,6 @@
   },
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": false },
+  // Workers Logs (free, 3 days): the Worker's errors, e.g. a refused Stripe call, show up under the Worker's Logs tab.
+  "observability": { "enabled": true },
 }

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Analytics } from "@/components/layout/Analytics";
 import { Header } from "@/components/layout/Header";
 import { CONTACT, LAYOUT_COPY, NAV, SERVICES } from "@/content/ro/layout";
 
@@ -57,5 +58,17 @@ describe("<Header>", () => {
     expect(dialog).toHaveAttribute("open");
     await user.click(screen.getByRole("button", { name: LAYOUT_COPY.closeMenu }));
     expect(dialog).not.toHaveAttribute("open");
+  });
+});
+
+describe("<Analytics>", () => {
+  const beacon = () => document.querySelector('script[src*="cloudflareinsights"]');
+  afterEach(() => beacon()?.remove());
+
+  it("adds Cloudflare's beacon only on the site's own address (not in local tests or previews)", () => {
+    render(<Analytics token="t0k" origin="https://ava.example" />);
+    expect(beacon()).toBeNull();
+    render(<Analytics token="t0k" origin={location.origin} />);
+    expect(beacon()).toHaveAttribute("data-cf-beacon", '{"token":"t0k"}');
   });
 });
