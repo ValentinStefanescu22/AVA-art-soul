@@ -9,9 +9,13 @@
 .left {
   margin: 2px 0 0;
   font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink2);
+  font-variant-numeric: tabular-nums;
+}
+.left[data-few] {
   font-weight: 600;
   color: var(--color-terra-d);
-  font-variant-numeric: tabular-nums;
 }
 .pick {
   position: relative;

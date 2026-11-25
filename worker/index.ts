@@ -8,13 +8,14 @@
 //                             the messages from the forms
 // and once an hour (cron) it frees the transfer holds whose 48 hours have passed and deletes year-old messages.
 import { accessEmail } from "./access";
-import { adminPage } from "./admin";
+import { adminPage, bookingsCsv, participantsPage, type WorkshopLabel } from "./admin";
 import {
   addManual,
   bookingsFor,
   expireHolds,
   holdSeat,
   openWorkshops,
+  pastWithBookings,
   recordCardPayment,
   seatsLeft,
   settle,
@@ -22,7 +23,7 @@ import {
   workshop,
   type Db,
 } from "./bookings";
-import { parseRequest, purgeRequests, recentRequests, saveRequest } from "./requests";
+import { markSeen, parseRequest, purgeRequests, recentRequests, saveRequest } from "./requests";
 import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "./stripe";
 
 export interface Env {
@@ -131,6 +132,23 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
     Math.floor(now / 1000),
   );
   if (!email) return new Response("Acces interzis.", { status: 403, headers: SECURITY });
+  // ?lista=<id>: the list for the day of the workshop; ?export=<id>: its sign-ups as a table for Excel
+  const q = new URL(req.url).searchParams;
+  const listId = q.get("lista") ?? q.get("export");
+  if (req.method === "GET" && listId) {
+    const w = label(listId.slice(0, 80));
+    const all = await bookingsFor(env.DB, [w.id]);
+    if (q.has("export"))
+      return new Response(bookingsCsv(all), {
+        headers: {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": `attachment; filename="inscrieri-${w.id.replace(/[^a-z0-9-]/gi, "")}.csv"`,
+          "Cache-Control": "no-store",
+          ...SECURITY,
+        },
+      });
+    return htmlPage(participantsPage(w, all));
+  }
   let notice: string | undefined;
   if (req.method === "POST") {
     // a form on this very page only (another site can't make her browser press the buttons)
@@ -148,6 +166,7 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
         : "Înscrierea nu se mai poate schimba (poate a expirat).";
       if (b) ctx.waitUntil(syncLink(env, b.workshop_id, now).catch((e) => console.error(e)));
     }
+    if (action === "seen") await markSeen(env.DB, field("id", 40), now);
     if (action === "add") {
       const h = {
         workshopId: field("workshop", 80),
@@ -166,6 +185,7 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
     }
   }
   const workshops = openWorkshops(now);
+  const past = await pastWithBookings(env.DB, now);
   const html = adminPage({
     email,
     workshops,
@@ -175,14 +195,25 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
       workshops.map((a) => a.id),
     ),
     requests: await recentRequests(env.DB),
+    past: past.map((p) => ({ ...label(p.id), paid: p.paid })),
     notice,
   });
+  return htmlPage(html);
+}
+
+/** A workshop's name and day from ateliere.ts; one already removed from the file shows its id. */
+function label(id: string): WorkshopLabel {
+  const a = workshop(id);
+  return a ? { id, title: a.title, date: a.date, time: a.time } : { id, title: id, date: null, time: null };
+}
+
+function htmlPage(html: string): Response {
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
       "Content-Security-Policy":
-        "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+        "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
       ...SECURITY,
     },
   });

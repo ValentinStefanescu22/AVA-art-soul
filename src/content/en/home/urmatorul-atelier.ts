@@ -20,6 +20,7 @@ export const URMATORUL = {
   seatsTaken: (n: number) => `All ${n} seats are taken`,
   seatsFree: (n: number) => `Only ${n} seats`,
   seatsCall: (n: number) => `Only ${n} seats, book yours now`,
+  seatsLive: { one: "Last seat left", many: "{n} seats left", manyDe: "{n} seats left", none: "All seats are taken" },
   signUp: "Sign me up",
   seeNext: "See the next workshops",
   /** “Next: 6 and 13 December.” */

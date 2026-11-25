@@ -23,7 +23,7 @@ export type Atelier = {
   title: string;
   /** One or two sentences, shown on the ticket. */
   description: string;
-  /** Area or partner place, never the exact address (CLAUDE.md, „Locație”); null while unknown ([LOCAȚIA]). */
+  /** Where: the address, or the area / partner place (CLAUDE.md, „Locație”); null while unknown ([LOCAȚIA]). */
   zone: string | null;
   priceLei: number;
   seats: number;
@@ -72,8 +72,8 @@ export const ATELIERE: Atelier[] = [
     title: "Atelier cu tematică de Crăciun",
     description:
       "În spiritul sărbătorilor: ceramică și pictură pe ceramică în același atelier, cu pauze de socializare și gustări.",
-    // The area only: the exact address goes in the confirmation after payment (CLAUDE.md, „Locație”).
-    zone: "Cotroceni, sector 6",
+    // The exact address on the ticket (Vali, 25 nov 2026; CLAUDE.md, „Locație”).
+    zone: "Strada Sfântul Elefterie 31, Cotroceni, sector 5",
     priceLei: 200,
     seats: 8,
     soldOut: false,
@@ -85,7 +85,7 @@ export const ATELIERE: Atelier[] = [
       title: "Christmas-themed workshop",
       description:
         "In the spirit of the holidays: ceramics and painting on ceramics in the same workshop, with breaks to socialise and snacks.",
-      zone: "Cotroceni, Sector 6",
+      zone: "31 Sfântul Elefterie Street, Cotroceni, Sector 5",
     },
   },
   {
@@ -113,12 +113,36 @@ export const ATELIERE: Atelier[] = [
       zone: "KINK coffee, Sector 3",
     },
   },
+  {
+    // The same Christmas workshop again (Vali, 25 nov 2026), in the evening.
+    id: "2026-12-18-craciun",
+    date: "2026-12-18",
+    time: "18:30",
+    durationHours: 3,
+    title: "Atelier cu tematică de Crăciun",
+    description:
+      "În spiritul sărbătorilor: ceramică și pictură pe ceramică în același atelier, cu pauze de socializare și gustări.",
+    zone: "Strada Sfântul Elefterie 31, Cotroceni, sector 5",
+    priceLei: 200,
+    seats: 8,
+    soldOut: false,
+    garland: true,
+    // No Stripe link yet: „Mă înscriu” offers the bank transfer (or Contact, if the seats can't be read)
+    stripe: null,
+    // en: Claude, to be checked by Alessia
+    en: {
+      title: "Christmas-themed workshop",
+      description:
+        "In the spirit of the holidays: ceramics and painting on ceramics in the same workshop, with breaks to socialise and snacks.",
+      zone: "31 Sfântul Elefterie Street, Cotroceni, Sector 5",
+    },
+  },
 ];
 
-/** A workshop's texts in a language: the English ones where they exist, otherwise the Romanian ones. */
 /** The ticket's id on „Ateliere de grup”: the announcement strip and „Vezi următorul atelier” link to it. */
 export const ticketId = (a: Atelier) => `atelier-${a.id}`;
 
+/** A workshop's texts in a language: the English ones where they exist, otherwise the Romanian ones. */
 export function atelierText(a: Atelier, lang: Locale): { title: string; description: string; zone: string | null } {
   const t = lang === "en" ? a.en : undefined;
   return { title: t?.title ?? a.title, description: t?.description ?? a.description, zone: t?.zone ?? a.zone };

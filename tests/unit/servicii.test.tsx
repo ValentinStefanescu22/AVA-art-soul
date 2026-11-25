@@ -9,6 +9,7 @@ import PentruCompanii from "@/app/[lang]/ce-oferim/pentru-companii/page";
 import Retreaturi from "@/app/[lang]/ce-oferim/retreaturi/page";
 import ScoliCopii from "@/app/[lang]/ce-oferim/scoli-si-copii/page";
 import { OfferForm } from "@/components/servicii/OfferForm";
+import { seatsText } from "@/lib/seats";
 import { Tickets } from "@/components/servicii/Tickets";
 import { ATELIERE } from "@/content/ateliere";
 import { COMP_OFERTA } from "@/content/ro/servicii/pentru-companii";
@@ -104,14 +105,47 @@ describe("<Tickets>", () => {
     expect(btn).toHaveFocus();
   });
 
-  it("December tickets get the string of lights, and show the time and the area, never the street", () => {
+  it("writes the seats left the Romanian way", () => {
+    const c = {
+      one: "Ultimul loc liber",
+      many: "Mai sunt {n} locuri libere",
+      manyDe: "Mai sunt {n} de locuri libere",
+      none: "Ocupat",
+    };
+    expect(seatsText(1, c)).toBe("Ultimul loc liber");
+    expect(seatsText(7, c)).toBe("Mai sunt 7 locuri libere");
+    expect(seatsText(20, c)).toBe("Mai sunt 20 de locuri libere");
+    expect(seatsText(0, c)).toBe("Ocupat");
+  });
+
+  it("shows the seats left live, and offers the bank transfer even without a Stripe link", async () => {
+    at("2026-11-20");
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({ seats: { "2026-12-06-craciun": 2, "2026-12-13-vision-board": 8, "2026-12-18-craciun": 8 } }),
+      ),
+    );
+    const { container } = render(<Tickets lang="ro" />);
+    const xmas = within(container.querySelector("#atelier-2026-12-06-craciun") as HTMLElement);
+    expect(await xmas.findByText("Mai sunt 2 locuri libere")).toHaveAttribute("data-few", "true");
+    const later = within(container.querySelector("#atelier-2026-12-18-craciun") as HTMLElement);
+    expect(await later.findByText("Mai sunt 8 locuri libere")).not.toHaveAttribute("data-few");
+    await userEvent.click(later.getByRole("button", { name: "Mă înscriu" }));
+    expect(later.queryByRole("link", { name: "Plata cu card" })).toBeNull();
+    expect(later.getByRole("button", { name: "Plata prin transfer bancar" })).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+
+  it("December tickets get the string of lights, and show the time and where", () => {
     at("2026-11-20");
     const { container } = render(<Tickets lang="ro" />);
     const xmas = container.querySelector("#atelier-2026-12-06-craciun")!;
     expect(xmas.querySelectorAll("i")).toHaveLength(17);
-    expect(within(xmas as HTMLElement).getByText(/ora 16:00 · Cotroceni, sector 6/)).toBeInTheDocument();
+    expect(
+      within(xmas as HTMLElement).getByText(/ora 16:00 · Strada Sfântul Elefterie 31, Cotroceni, sector 5/),
+    ).toBeInTheDocument();
+    expect(container.querySelector("#atelier-2026-12-18-craciun")).toHaveTextContent("ora 18:30");
     expect(container.querySelector("#atelier-2026-12-13-vision-board")).toHaveTextContent("KINK coffee, sector 3");
-    expect(container.textContent).not.toMatch(/Elefterie|Octavian Goga/);
   });
 
   it("says so when no date is set", () => {

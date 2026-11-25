@@ -2,7 +2,14 @@
 import type { Db } from "./bookings";
 
 export type RequestKind = "contact" | "oferta";
-export type FormRequest = { id: string; kind: RequestKind; fields: Record<string, string>; created_at: number };
+export type FormRequest = {
+  id: string;
+  kind: RequestKind;
+  fields: Record<string, string>;
+  created_at: number;
+  /** When Alessia marked it as seen; null while it's new. */
+  seen_at: number | null;
+};
 
 const KINDS: readonly RequestKind[] = ["contact", "oferta"];
 const KEEP_MS = 365 * 24 * 3600 * 1000; // 12 months
@@ -22,7 +29,7 @@ export function parseRequest(b: unknown): { kind: RequestKind; fields: Record<st
   return { kind: kind as RequestKind, fields: out };
 }
 
-export async function saveRequest(db: Db, r: Omit<FormRequest, "created_at">, now: number): Promise<void> {
+export async function saveRequest(db: Db, r: Pick<FormRequest, "id" | "kind" | "fields">, now: number): Promise<void> {
   await db
     .prepare(`INSERT INTO requests (id, kind, fields, created_at) VALUES (?, ?, ?, ?)`)
     .bind(r.id, r.kind, JSON.stringify(r.fields), now)
@@ -32,10 +39,16 @@ export async function saveRequest(db: Db, r: Omit<FormRequest, "created_at">, no
 /** Newest first, for Alessia's page. */
 export async function recentRequests(db: Db, limit = 30): Promise<FormRequest[]> {
   const { results } = await db
-    .prepare(`SELECT id, kind, fields, created_at FROM requests ORDER BY created_at DESC LIMIT ?`)
+    .prepare(`SELECT id, kind, fields, created_at, seen_at FROM requests ORDER BY created_at DESC LIMIT ?`)
     .bind(limit)
     .all<Omit<FormRequest, "fields"> & { fields: string }>();
   return results.map((r) => ({ ...r, fields: JSON.parse(r.fields) as Record<string, string> }));
+}
+
+/** Alessia has read it (her page). False if it was already seen or doesn't exist. */
+export async function markSeen(db: Db, id: string, now: number): Promise<boolean> {
+  const r = await db.prepare(`UPDATE requests SET seen_at = ? WHERE id = ? AND seen_at IS NULL`).bind(now, id).run();
+  return r.meta.changes > 0;
 }
 
 /** GDPR: no keeping messages forever. Runs with the hourly cron. */

@@ -47,12 +47,13 @@ describe("link previews (Open Graph, launch checklist 4)", () => {
 });
 
 describe("structured data (JSON-LD)", () => {
-  it("the business serves București and shows no street address (CLAUDE.md, „Locație”)", () => {
+  it("the business serves București and shows no street address (CLAUDE.md, „Locație”; a workshop may)", () => {
     const org = organization("ro");
     expect(org["@type"]).toBe("ProfessionalService");
     expect(org.areaServed).toEqual({ "@type": "City", name: "București" });
+    expect(JSON.stringify([org, person("ro")])).not.toMatch(/streetAddress|Strada|Str\.|Elefterie|Dezrobirii/i);
     const text = JSON.stringify([org, person("ro"), ...ATELIERE.map((a) => workshopEvent("ro", a))]);
-    expect(text).not.toMatch(/streetAddress|Strada|Str\.|Elefterie|Dezrobirii/i);
+    expect(text).not.toMatch(/Dezrobirii/i); // the PFA's office only in the footer
     expect(text).not.toMatch(/psiholog|psihoterapeut|terapi/i);
   });
 

@@ -36,8 +36,13 @@ export const GRUP_TICKETS = {
 /** E8: live seats and paying by bank transfer (propus de Claude, de aprobat). */
 export const GRUP_TRANSFER = {
   // plain strings, not functions: these texts travel to a client component ({n} = seats left)
-  leftOne: "Ultimul loc",
-  leftMany: "Doar {n} locuri",
+  // The seats left, live on every ticket (Vali, 25 nov 2026; propus de Claude, de aprobat).
+  seats: {
+    one: "Ultimul loc liber",
+    many: "Mai sunt {n} locuri libere",
+    manyDe: "Mai sunt {n} de locuri libere",
+    none: "Toate locurile sunt ocupate",
+  },
   open: "Plata prin transfer bancar",
   title: "Rezervă un loc, plătești prin transfer",
   lead: "Îți țin locul 48 de ore. După ce primesc plata, îți trimit confirmarea și adresa exactă pe email.",

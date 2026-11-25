@@ -56,9 +56,9 @@ describe("<UrmatorulAtelier>", () => {
     today("2026-11-20");
     render(<UrmatorulAtelier lang="ro" />);
     expect(screen.getByText(textIs("6 decembrie 2026, duminică, ora 16:00 (3 ore)"))).toBeInTheDocument();
-    expect(screen.getAllByText(/Cotroceni, sector 6/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Strada Sfântul Elefterie 31, Cotroceni, sector 5/).length).toBeGreaterThan(0);
     expect(screen.getByText("Doar 8 locuri")).toBeInTheDocument();
-    expect(screen.getByText(textIs("Următoarele: 13 decembrie."))).toBeInTheDocument();
+    expect(screen.getByText(textIs("Următoarele: 13 și 18 decembrie."))).toBeInTheDocument();
     expect(screen.queryByText("Sold out")).not.toBeInTheDocument();
   });
 
@@ -83,7 +83,7 @@ describe("<UrmatorulAtelier>", () => {
       "href",
       "/ro/ce-oferim/ateliere-de-grup",
     );
-    expect(screen.getByText(textIs("Următoarele: 6 și 13 decembrie."))).toBeInTheDocument();
+    expect(screen.getByText(textIs("Următoarele: 6, 13 și 18 decembrie."))).toBeInTheDocument();
   });
 
   it("falls back calmly when no workshop is planned", () => {
@@ -104,8 +104,8 @@ describe("<UrmatorulAtelier>", () => {
       "iar între timp povestim și ne bucurăm de o băutură și o gustare făcute în casă.",
     ]);
     expect(storyLines(ATELIERE[1]!.description)).toHaveLength(3);
-    expect(dayList(ATELIERE.slice(1), "ro")).toBe("6 și 13 decembrie");
-    expect(dayList(ATELIERE, "ro")).toBe("15 noiembrie, 6 și 13 decembrie");
+    expect(dayList(ATELIERE.slice(1, 3), "ro")).toBe("6 și 13 decembrie");
+    expect(dayList(ATELIERE.slice(0, 3), "ro")).toBe("15 noiembrie, 6 și 13 decembrie");
   });
 
   it("steps the story with the arrows and moves on by itself when a bar fills", () => {

@@ -18,7 +18,8 @@
   font-variation-settings: "opsz" 20;
   color: var(--color-body);
 }
-.ga ul {
+/* the list of tickets only (`>`): the payment menu inside a ticket is a list too, and got the 18px gap */
+.wrap > ul {
   display: grid;
   gap: 18px;
   margin: 0;
@@ -38,7 +39,7 @@
     box-shadow 0.4s ease;
 }
 /* A ticket whose payment choices are open sits above the next one, so the menu isn't hidden under it. */
-.ga li:has([aria-expanded="true"]) {
+.wrap > ul > li:has([aria-expanded="true"]) {
   position: relative;
   z-index: 3;
 }

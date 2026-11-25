@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow } from "@/components/icons";
+import { LiveSeats } from "@/components/servicii/LiveSeats";
 import { Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { content } from "@/content";
@@ -113,7 +114,8 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
     <>
       <p className={s.t}>{c.story.end}</p>
       <p className={s.w}>
-        {c.lei(a.priceLei)} · {a.soldOut ? c.soldOut : c.seatsCall(a.seats)}
+        {c.lei(a.priceLei)} ·{" "}
+        {a.soldOut ? c.soldOut : <LiveSeats workshopId={a.id} initial={c.seatsCall(a.seats)} copy={c.seatsLive} />}
       </p>
       <Link className={s.stk} href={a.soldOut ? groupPage : signUp}>
         <LinkIcon />
@@ -154,7 +156,13 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
             </div>
             <div>
               <dt>{c.facts.seats}</dt>
-              <dd>{a.soldOut ? c.seatsTaken(a.seats) : c.seatsFree(a.seats)}</dd>
+              <dd>
+                {a.soldOut ? (
+                  c.seatsTaken(a.seats)
+                ) : (
+                  <LiveSeats workshopId={a.id} initial={c.seatsFree(a.seats)} copy={c.seatsLive} />
+                )}
+              </dd>
             </div>
             <div>
               <dt>{c.facts.facilitator}</dt>
@@ -174,7 +182,9 @@ export function UrmatorulAtelier({ lang, className }: { lang: Locale; className?
                 <Button variant="accent" href={signUp} className={s.cta}>
                   {c.signUp}
                 </Button>
-                <span className={s.seats}>{c.seatsCall(a.seats)}</span>
+                <span className={s.seats}>
+                  <LiveSeats workshopId={a.id} initial={c.seatsCall(a.seats)} copy={c.seatsLive} />
+                </span>
               </>
             )}
             {later.length > 0 && <p className={s.wn}>{c.nextList(dayList(later, lang))}</p>}

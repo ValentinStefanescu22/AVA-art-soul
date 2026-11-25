@@ -34,7 +34,6 @@ const RULES: { name: string; pattern: RegExp }[] = [
   { name: "Alessia is not a psychologist", pattern: /psiholog/i },
   { name: "Alessia is not a psychotherapist", pattern: /psihoterapeut/i },
   { name: "„terapie” / „art-terapie” is not a service offered", pattern: /\b(art-?)?terapi(e|a|i|ei)\b/i },
-  { name: "the workshop address is never published", pattern: /Elefterie/i },
   // The same rules for the English pages (E7).
   { name: "Alessia is not a psychologist (EN)", pattern: /psychologist/i },
   { name: "Alessia is not a psychotherapist (EN)", pattern: /psychotherapist/i },
@@ -66,7 +65,6 @@ describe("content rules (CLAUDE.md)", () => {
     expect(contentViolations("Sunt psiholog")).toHaveLength(1);
     expect(contentViolations("ședințe de art-terapie")).toHaveLength(1);
     expect(contentViolations("Atelier de ceramică şi pictură")).toHaveLength(1);
-    expect(contentViolations("Strada Elefterie 31")).toHaveLength(1);
     expect(contentViolations("colegele din echipa AVA")).toHaveLength(1);
     expect(contentViolations("I'm a psychologist")).toHaveLength(1);
     expect(contentViolations("Art therapy sessions")).toHaveLength(1);

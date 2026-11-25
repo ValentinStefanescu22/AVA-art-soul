@@ -184,3 +184,15 @@ export async function bookingsFor(db: Db, workshopIds: string[]): Promise<Bookin
     .all<Booking>();
   return results;
 }
+
+/** Workshops already held that had sign-ups, newest first, with how many paid. */
+export async function pastWithBookings(db: Db, now: number): Promise<{ id: string; paid: number }[]> {
+  const open = new Set(openWorkshops(now).map((a) => a.id));
+  const { results } = await db
+    .prepare(
+      `SELECT workshop_id AS id, SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid FROM bookings GROUP BY workshop_id`,
+    )
+    .all<{ id: string; paid: number }>();
+  // ids start with the date (YYYY-MM-DD-…), so sorting them puts the newest first
+  return results.filter((r) => !open.has(r.id)).sort((a, b) => b.id.localeCompare(a.id));
+}

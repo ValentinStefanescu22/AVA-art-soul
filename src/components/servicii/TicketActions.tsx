@@ -7,25 +7,15 @@ import { withTodos } from "@/components/ui/Todo";
 import type { GRUP_TRANSFER } from "@/content/ro/servicii/ateliere-de-grup";
 import { sendForm } from "@/lib/forms";
 import { EMAIL } from "@/lib/newsletter";
+import { liveSeats, seatsText } from "@/lib/seats";
 import t from "./tickets.module.css";
 import s from "./transfer.module.css";
-
-// One request for all the tickets on the page: the seats left, from the payment Worker (worker/index.ts).
-// Without it (next dev, or the Worker down) the tickets simply stay as the build drew them.
-let seats: Promise<Record<string, number> | null> | null = null;
-function liveSeats() {
-  seats ??= fetch("/api/locuri", { cache: "no-store" })
-    .then((r) => (r.ok ? (r.json() as Promise<{ seats: Record<string, number> }>) : null))
-    .then((d) => d?.seats ?? null)
-    .catch(() => null);
-  return seats;
-}
 
 type Copy = { signUp: string; payCard: string; soldOut: string; nextOne: string; transfer: typeof GRUP_TRANSFER };
 type Props = {
   workshopId: string;
   title: string;
-  /** The Stripe Payment Link; without one, „Mă înscriu” goes to Contact. */
+  /** The Stripe Payment Link; without one, „Mă înscriu” offers only the bank transfer (or Contact, seats unknown). */
   cardHref?: string;
   contactHref: string;
   soldOut: boolean;
@@ -143,6 +133,8 @@ export function TicketActions(p: Props) {
           Telefon: v.phone,
           "Acord foto": v.photoConsent ? "da" : "nu",
           "Suma (lei)": String(data.amountLei ?? ""),
+          // one tap from the email to her page, where she marks it paid once the money arrives
+          "Marchează plata aici": `${location.origin}/admin`,
         },
         v.botcheck,
       );
@@ -174,7 +166,7 @@ export function TicketActions(p: Props) {
 
   return (
     <div className={s.acts}>
-      {p.cardHref ? (
+      {p.cardHref || left !== null ? (
         <div className={s.pick} ref={pick}>
           <Button
             variant="accent"
@@ -187,9 +179,11 @@ export function TicketActions(p: Props) {
             <Chevron className={s.chev} />
           </Button>
           <ul className={s.menu} id={`${p.workshopId}-pay`} hidden={!menu}>
-            <li>
-              <a href={p.cardHref}>{p.copy.payCard}</a>
-            </li>
+            {p.cardHref && (
+              <li>
+                <a href={p.cardHref}>{p.copy.payCard}</a>
+              </li>
+            )}
             {left !== null && (
               <li>
                 <button
@@ -212,7 +206,10 @@ export function TicketActions(p: Props) {
       )}
       {left !== null && (
         <>
-          {left <= 3 && <p className={s.left}>{left === 1 ? T.leftOne : T.leftMany.replace("{n}", String(left))}</p>}
+          {/* the seats left, live, on every ticket: few left (3 or less) in terracotta */}
+          <p className={s.left} data-few={left <= 3 || undefined}>
+            {seatsText(left, T.seats)}
+          </p>
           <dialog ref={dlg} className={s.dlg} aria-labelledby={`${p.workshopId}-tr-h`}>
             <button type="button" className={s.x} aria-label={T.close} onClick={() => dlg.current?.close()}>
               <svg viewBox="0 0 16 16" aria-hidden="true">

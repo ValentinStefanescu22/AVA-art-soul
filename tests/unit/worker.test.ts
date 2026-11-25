@@ -10,13 +10,15 @@ import {
   recordCardPayment,
   seatsLeft,
   addManual,
+  bookingsFor,
+  pastWithBookings,
   settle,
   takenOutsideStripe,
   type Db,
   type Stmt,
 } from "../../worker/bookings";
-import { adminPage } from "../../worker/admin";
-import { parseRequest, purgeRequests, recentRequests, saveRequest } from "../../worker/requests";
+import { adminPage, bookingsCsv, participantsPage } from "../../worker/admin";
+import { markSeen, parseRequest, purgeRequests, recentRequests, saveRequest } from "../../worker/requests";
 import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "../../worker/stripe";
 
 // E8: the payment Worker's logic, on Node's built-in SQLite with the real migration (D1 is SQLite too).
@@ -228,6 +230,68 @@ describe("form messages (a copy of the emails)", () => {
     expect(html).toContain("Cerere de ofertă");
     expect(html).toContain("Ana &lt;b&gt; · SRL");
     expect(html).toContain('href="mailto:a@x.ro"');
+  });
+
+  it("a new message waits for „Marchează ca văzut”, then shows when it was seen", async () => {
+    const db = testDb();
+    await saveRequest(db, { id: "r1", kind: "contact", fields: { Nume: "Ana" } }, NOW);
+    let [r] = await recentRequests(db);
+    expect(r!.seen_at).toBeNull();
+    let html = adminPage({ email: "a@x.ro", workshops: [], left: {}, bookings: [], requests: [r!] });
+    expect(html).toContain('value="seen"');
+    expect(html).toMatch(/Mesaje din formulare <i class="tag">1 nou<\/i>/);
+    expect(await markSeen(db, "r1", NOW + 1000)).toBe(true);
+    expect(await markSeen(db, "r1", NOW + 2000)).toBe(false); // already seen: the first time stays
+    [r] = await recentRequests(db);
+    expect(r!.seen_at).toBe(NOW + 1000);
+    html = adminPage({ email: "a@x.ro", workshops: [], left: {}, bookings: [], requests: [r!] });
+    expect(html).not.toContain('value="seen"');
+    expect(html).toContain("văzut ");
+  });
+});
+
+describe("the day-of list, the archive and the table for Excel", () => {
+  it("lists who paid, alphabetically, with phone and photo consent; transfers still waiting apart", async () => {
+    const db = testDb();
+    await addManual(db, { ...person, name: "Zoe", photoConsent: true }, NOW, "m1");
+    await addManual(db, { ...person, name: "Ana <b>", photoConsent: false }, NOW, "m2");
+    await holdSeat(db, { ...person, name: "Ion" }, NOW, "t1");
+    const html = participantsPage(
+      { id: craciun.id, title: craciun.title, date: craciun.date, time: craciun.time },
+      await bookingsFor(db, [craciun.id]),
+    );
+    expect(html.indexOf("Ana &lt;b&gt;")).toBeLessThan(html.indexOf("Zoe")); // alphabetical, escaped
+    expect(html).toContain("2 participanți · 1 cu acord foto");
+    expect(html).toContain("Așteaptă transferul");
+    expect(html).toContain("Ion");
+  });
+
+  it("writes a CSV that Excel opens with diacritics, and never as a formula", async () => {
+    const db = testDb();
+    await addManual(db, { ...person, name: "=HYPERLINK(1)", phone: "+40 700" }, NOW, "m1");
+    const csv = bookingsCsv(await bookingsFor(db, [craciun.id]));
+    expect(csv.startsWith("\uFEFFNume;Email;Telefon;Acord foto")).toBe(true);
+    expect(csv).toContain("'=HYPERLINK(1);");
+    expect(csv).toContain(";'+40 700;");
+  });
+
+  it("keeps workshops already held in an archive, newest first", async () => {
+    const db = testDb();
+    const later = Date.parse("2026-12-20T10:00:00Z");
+    await addManual(db, person, NOW, "m1"); // Crăciun, 6 Dec
+    expect(await pastWithBookings(db, NOW)).toEqual([]); // still upcoming on 24 Nov
+    expect(await pastWithBookings(db, later)).toEqual([{ id: craciun.id, paid: 1 }]);
+    const html = adminPage({
+      email: "a@x.ro",
+      workshops: [],
+      left: {},
+      bookings: [],
+      requests: [],
+      past: [{ id: craciun.id, title: craciun.title, date: craciun.date, time: craciun.time, paid: 1 }],
+    });
+    expect(html).toContain("Ateliere trecute");
+    expect(html).toContain(`/admin?lista=${craciun.id}`);
+    expect(html).toContain(`/admin?export=${craciun.id}`);
   });
 });
 

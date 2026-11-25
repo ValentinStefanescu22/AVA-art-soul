@@ -22,6 +22,13 @@ export const URMATORUL = {
   seatsTaken: (n: number) => `Toate cele ${n} locuri sunt ocupate`,
   seatsFree: (n: number) => `Doar ${n} locuri`,
   seatsCall: (n: number) => `Doar ${n} locuri, rezervă-ți locul acum`,
+  /** Live, once the site knows how many are left (propus de Claude, de aprobat). */
+  seatsLive: {
+    one: "Ultimul loc liber",
+    many: "Mai sunt {n} locuri libere",
+    manyDe: "Mai sunt {n} de locuri libere",
+    none: "Toate locurile sunt ocupate",
+  },
   signUp: "Mă înscriu",
   seeNext: "Vezi următoarele ateliere",
   /** „Următoarele: 6 și 13 decembrie.” */

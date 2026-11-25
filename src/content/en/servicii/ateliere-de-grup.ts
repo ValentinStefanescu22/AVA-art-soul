@@ -33,8 +33,12 @@ export const GRUP_TICKETS = {
 
 /** E8: live seats and paying by bank transfer. */
 export const GRUP_TRANSFER = {
-  leftOne: "Last seat",
-  leftMany: "Only {n} seats left",
+  seats: {
+    one: "Last seat left",
+    many: "{n} seats left",
+    manyDe: "{n} seats left",
+    none: "All seats are taken",
+  },
   open: "Pay by bank transfer",
   title: "Book a seat, pay by bank transfer",
   lead: "I’ll hold your seat for 48 hours. Once the payment arrives, I’ll email you the confirmation and the exact address.",
