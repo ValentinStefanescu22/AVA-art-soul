@@ -117,9 +117,9 @@
     animation-delay: calc(var(--i) * 80ms + 60ms);
   }
 }
+/* no fade: the first card's photo is Ce oferim's LCP (see page.module.css) */
 @keyframes card-in {
   from {
-    opacity: 0;
     translate: 0 26px;
     scale: 0.97;
   }

@@ -33,12 +33,15 @@ export function RevealObserver() {
     const fold = window.innerHeight;
     // Blocks already waiting are picked up again too: the effect can re-run (React dev mode runs it twice) after
     // the previous observer was disconnected, and a hidden block must never be left without one.
-    document.querySelectorAll<HTMLElement>('[data-reveal=""], [data-reveal="wait"]').forEach((el) => {
-      if (el.dataset.reveal === "" && el.getBoundingClientRect().top < fold) return;
+    // All the reads first, then all the writes: a read after a write makes the browser lay the page out again, and
+    // alternating them for every block cost ~50 ms on a slow phone (Lighthouse blocking time, 25 nov 2026).
+    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal=""], [data-reveal="wait"]')];
+    const hide = els.filter((el) => el.dataset.reveal === "wait" || el.getBoundingClientRect().top >= fold);
+    for (const el of hide) {
       el.style.setProperty("--rv-i", String(revealIndex(el)));
       el.setAttribute("data-reveal", "wait");
       io.observe(el);
-    });
+    }
     return () => io.disconnect();
   }, [pathname]);
   return null;

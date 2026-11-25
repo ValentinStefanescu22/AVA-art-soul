@@ -65,16 +65,17 @@
 .tabs {
   margin-top: 196px;
 }
-/* 0.2s, not the canvas's 0.45s: the first card's photo is the page's LCP, and it counts only once visible. */
+/* The lede or the first card's photo is the page's LCP, which Chrome counts only once it is visible: they only
+   rise, they never fade in from transparent (CLAUDE.md, „Animații”; CI measured LCP 2.76 s with the fade, 25 nov
+   2026). */
 @media (prefers-reduced-motion: no-preference) {
   .lede,
   .tabs {
-    animation: up 0.8s var(--ease-out-soft) 0.2s backwards;
+    animation: lift 0.8s var(--ease-out-soft) 0.2s backwards;
   }
 }
-@keyframes up {
+@keyframes lift {
   from {
-    opacity: 0;
     translate: 0 16px;
   }
 }
