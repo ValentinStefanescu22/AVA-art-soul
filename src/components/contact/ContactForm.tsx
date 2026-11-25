@@ -74,7 +74,7 @@ export function ContactForm({ copy: C, privacyHref }: { copy: typeof CONTACT_PAG
     if (!check(3)) return;
     setStatus("sending");
     const botcheck = new FormData(form.current!).get("botcheck") === "on";
-    const res = await sendForm(C.emailSubject, contactFields(read(form.current!)), botcheck);
+    const res = await sendForm(C.emailSubject, contactFields(read(form.current!)), botcheck, { copy: "contact" });
     setStatus(res.ok ? "sent" : res.reason);
   }
 

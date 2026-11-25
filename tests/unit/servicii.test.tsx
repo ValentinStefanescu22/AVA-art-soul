@@ -160,6 +160,24 @@ describe("sendForm", () => {
     const [url, init] = fetchImpl.mock.calls[0]!;
     expect(url).toBe("https://api.web3forms.com/submit");
     expect(JSON.parse(init.body)).toMatchObject({ access_key: "k", subject: "Cerere", Nume: "Ana" });
+    expect(fetchImpl).toHaveBeenCalledTimes(1); // no copy unless asked (seat reservations are already on her page)
+  });
+
+  it("with `copy`, also sends the answers to Alessia's page; its failure doesn't change the answer", async () => {
+    const fetchImpl = vi.fn((url: string) =>
+      url === "/api/cereri"
+        ? Promise.reject(new TypeError("offline"))
+        : Promise.resolve(new Response(JSON.stringify({ success: true }))),
+    );
+    expect(
+      await sendForm("Cerere", { Nume: "Ana" }, false, { key: "k", fetchImpl: fetchImpl as never, copy: "oferta" }),
+    ).toEqual({
+      ok: true,
+    });
+    const [url, init] = fetchImpl.mock.calls[1] as unknown as [string, RequestInit];
+    expect(url).toBe("/api/cereri");
+    expect(init.keepalive).toBe(true);
+    expect(JSON.parse(String(init.body))).toEqual({ kind: "oferta", fields: { Nume: "Ana" } });
   });
 
   it("reports a refused or failed request as a network problem", async () => {

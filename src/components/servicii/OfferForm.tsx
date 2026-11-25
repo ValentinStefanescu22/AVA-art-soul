@@ -83,7 +83,7 @@ export function OfferForm({ copy: C, privacyHref }: { copy: typeof COMP_OFERTA; 
     setStatus("sending");
     const v = read(form.current!);
     const botcheck = new FormData(form.current!).get("botcheck") === "on";
-    const res = await sendForm(C.emailSubject, offerFields(v), botcheck);
+    const res = await sendForm(C.emailSubject, offerFields(v), botcheck, { copy: "oferta" });
     setStatus(res.ok ? "sent" : res.reason);
   }
 

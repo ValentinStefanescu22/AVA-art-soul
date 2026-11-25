@@ -16,6 +16,7 @@ import {
   type Stmt,
 } from "../../worker/bookings";
 import { adminPage } from "../../worker/admin";
+import { parseRequest, purgeRequests, recentRequests, saveRequest } from "../../worker/requests";
 import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "../../worker/stripe";
 
 // E8: the payment Worker's logic, on Node's built-in SQLite with the real migration (D1 is SQLite too).
@@ -176,15 +177,57 @@ describe("Alessia's page", () => {
   it("offers adding someone to the workshops with seats left; a seat added by hand can only be cancelled", async () => {
     const db = testDb();
     const m = (await addManual(db, { ...person, name: "Ana <b>" }, NOW, "m1"))!;
-    const html = adminPage({ email: "a@x.ro", workshops: [craciun], left: { [craciun.id]: 7 }, bookings: [m] });
+    const html = adminPage({
+      email: "a@x.ro",
+      workshops: [craciun],
+      left: { [craciun.id]: 7 },
+      bookings: [m],
+      requests: [],
+    });
     expect(html).toContain(`<option value="${craciun.id}">`);
     expect(html).toContain("Ana &lt;b&gt;"); // escaped
     expect(html).toContain("adăugat de tine");
     expect(html).toContain('value="cancelled"');
     expect(html).not.toContain('value="paid"');
-    expect(adminPage({ email: "a@x.ro", workshops: [craciun], left: { [craciun.id]: 0 }, bookings: [] })).not.toContain(
-      'name="action" value="add"',
+    expect(
+      adminPage({ email: "a@x.ro", workshops: [craciun], left: { [craciun.id]: 0 }, bookings: [], requests: [] }),
+    ).not.toContain('name="action" value="add"');
+  });
+});
+
+describe("form messages (a copy of the emails)", () => {
+  it("accepts only a known form with short text answers", () => {
+    expect(parseRequest({ kind: "oferta", fields: { Nume: "Ana", email: "a@x.ro" } })).toEqual({
+      kind: "oferta",
+      fields: { Nume: "Ana", email: "a@x.ro" },
+    });
+    expect(parseRequest({ kind: "spam", fields: { a: "b" } })).toBeNull();
+    expect(parseRequest({ kind: "contact", fields: {} })).toBeNull();
+    expect(parseRequest({ kind: "contact", fields: { a: 1 } })).toBeNull();
+    expect(
+      parseRequest({ kind: "contact", fields: Object.fromEntries(Array.from({ length: 16 }, (_, i) => [i, "x"])) }),
+    ).toBeNull();
+    expect(parseRequest({ kind: "contact", fields: { Mesaj: "x".repeat(9000) } })!.fields.Mesaj).toHaveLength(5000);
+    expect(parseRequest(null)).toBeNull();
+  });
+
+  it("keeps them newest first, deletes them after 12 months, and shows them escaped on Alessia's page", async () => {
+    const db = testDb();
+    const year = 365 * 24 * 3600 * 1000;
+    await saveRequest(db, { id: "r1", kind: "contact", fields: { Nume: "Old" } }, NOW - year - 1);
+    await saveRequest(
+      db,
+      { id: "r2", kind: "oferta", fields: { Nume: "Ana <b>", Firmă: "SRL", email: "a@x.ro" } },
+      NOW,
     );
+    expect((await recentRequests(db)).map((r) => r.id)).toEqual(["r2", "r1"]);
+    await purgeRequests(db, NOW);
+    const left = await recentRequests(db);
+    expect(left.map((r) => r.id)).toEqual(["r2"]);
+    const html = adminPage({ email: "a@x.ro", workshops: [], left: {}, bookings: [], requests: left });
+    expect(html).toContain("Cerere de ofertă");
+    expect(html).toContain("Ana &lt;b&gt; · SRL");
+    expect(html).toContain('href="mailto:a@x.ro"');
   });
 });
 

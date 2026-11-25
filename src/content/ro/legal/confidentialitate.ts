@@ -85,7 +85,7 @@ export const CONFIDENTIALITATE: LegalDoc = {
             [{ b: "Google" }, ` (căsuța de email ${CONTACT.email}), Google Ireland Limited;`],
             [
               { b: "Cloudflare" },
-              " (găzduirea site-ului și statisticile de vizitare fără cookies), Cloudflare, Inc., SUA;",
+              " (găzduirea site-ului, a înscrierilor și a unei copii a mesajelor din formulare, plus statisticile de vizitare fără cookies), Cloudflare, Inc., SUA;",
             ],
             [{ b: "[PROGRAMUL DE FACTURARE]" }, " și contabila noastră, pentru facturi și evidența contabilă."],
           ],

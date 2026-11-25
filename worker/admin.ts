@@ -1,9 +1,10 @@
 // Alessia's page (/admin): the upcoming group workshops, who signed up, the bank transfers waiting for her „Plătit” or
-// „Anulează”, and a form to add someone by hand (cash, a phone call, Instagram). Plain HTML made by the Worker (not
+// „Anulează”, a form to add someone by hand (cash, a phone call, Instagram) and the copies of the form messages. Plain HTML made by the Worker (not
 // part of the static site), readable on her iPhone.
 import type { Atelier } from "../src/content/ateliere";
 import { dateParts } from "../src/lib/dates";
 import type { Booking } from "./bookings";
+import type { FormRequest } from "./requests";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -79,11 +80,29 @@ function addForm(workshops: Atelier[], left: Record<string, number>): string {
   </details>`;
 }
 
+const KIND = { contact: "Mesaj din Contact", oferta: "Cerere de ofertă" } as const;
+
+/** One message, closed: who and when; open: every answer, as in the email. */
+function request(r: FormRequest): string {
+  const who = [r.fields["Nume"], r.fields["Firmă"]].filter(Boolean).map((v) => esc(v!));
+  const value = (k: string, v: string) =>
+    k === "email"
+      ? `<a href="mailto:${esc(v)}">${esc(v)}</a>`
+      : k === "Telefon" && v !== "—"
+        ? `<a href="tel:${esc(v)}">${esc(v)}</a>`
+        : esc(v);
+  return `<li><details><summary><span><b>${KIND[r.kind]}</b> · ${[...who, when(r.created_at)].join(" · ")}</span></summary>
+    <dl>${Object.entries(r.fields)
+      .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${value(k, v)}</dd>`)
+      .join("")}</dl></details></li>`;
+}
+
 export function adminPage(opts: {
   email: string;
   workshops: Atelier[];
   left: Record<string, number>;
   bookings: Booking[];
+  requests: FormRequest[];
   notice?: string;
 }): string {
   const sections = opts.workshops
@@ -121,11 +140,17 @@ a{color:inherit}
 .add .chk{display:flex;align-items:center;gap:8px;min-height:44px;color:#3A2A20}
 .add .chk input{width:20px;height:20px}
 .add button{margin-top:8px}
+li details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+dl{margin:8px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+dt{font-size:14px;color:#6B5444;margin-top:8px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 </style></head><body><main>
 <h1>Înscrieri la atelierele de grup</h1>
 <p class="m">Conectată ca ${esc(opts.email)}</p>
 ${opts.notice ? `<p class="notice" role="status">${esc(opts.notice)}</p>` : ""}
 ${addForm(opts.workshops, opts.left)}
 ${sections || `<p>Nu e niciun atelier programat.</p>`}
+<h2>Mesaje din formulare</h2>
+<p class="m">O copie a fiecărui mesaj din Contact și din „Cere o ofertă”, în caz că emailul nu ajunge. Se șterg singure după 12 luni.</p>
+${opts.requests.length ? `<ul>${opts.requests.map(request).join("")}</ul>` : `<p class="m">Încă n-a scris nimeni.</p>`}
 </main></body></html>`;
 }

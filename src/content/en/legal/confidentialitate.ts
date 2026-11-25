@@ -83,7 +83,10 @@ export const CONFIDENTIALITATE: LegalDoc = {
             [{ b: "MailerLite" }, " (news emails), MailerLite UAB, Lithuania;"],
             [{ b: "Web3Forms" }, " (sends form messages to our email), [WEB3FORMS OPERATOR AND COUNTRY];"],
             [{ b: "Google" }, ` (the ${CONTACT.email} mailbox), Google Ireland Limited;`],
-            [{ b: "Cloudflare" }, " (site hosting and cookie-free visit statistics), Cloudflare, Inc., USA;"],
+            [
+              { b: "Cloudflare" },
+              " (hosting the site, the sign-ups and a copy of the form messages, plus cookie-free visit statistics), Cloudflare, Inc., USA;",
+            ],
             [{ b: "[INVOICING SOFTWARE]" }, " and our accountant, for invoices and accounting records."],
           ],
         },

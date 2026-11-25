@@ -3,8 +3,10 @@
 //   GET  /api/locuri          seats left per upcoming group workshop (the site shows „Sold out” live)
 //   POST /api/rezervare       hold a seat for 48 hours, to be paid by bank transfer
 //   POST /api/stripe/webhook  Stripe confirms a card payment
-//   GET/POST /admin           Alessia's page (behind Cloudflare Access): transfers paid / cancelled, seats added by hand
-// and once an hour (cron) it frees the transfer holds whose 48 hours have passed.
+//   POST /api/cereri          a copy of a Contact / „Cere o ofertă” message (its email goes through Web3Forms)
+//   GET/POST /admin           Alessia's page (behind Cloudflare Access): transfers paid / cancelled, seats added by hand,
+//                             the messages from the forms
+// and once an hour (cron) it frees the transfer holds whose 48 hours have passed and deletes year-old messages.
 import { accessEmail } from "./access";
 import { adminPage } from "./admin";
 import {
@@ -20,6 +22,7 @@ import {
   workshop,
   type Db,
 } from "./bookings";
+import { parseRequest, purgeRequests, recentRequests, saveRequest } from "./requests";
 import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "./stripe";
 
 export interface Env {
@@ -92,6 +95,18 @@ async function reserve(req: Request, env: Env, ctx: Ctx, now: number): Promise<R
   return json({ ok: true, reference: booking.id, amountLei: booking.amount_lei, expiresAt: booking.expires_at });
 }
 
+/** A copy of a form message. The visitor already sees Web3Forms' answer, so this one only says saved or not. */
+async function formRequest(req: Request, env: Env, now: number): Promise<Response> {
+  if (env.RESERVE_LIMIT) {
+    const { success } = await env.RESERVE_LIMIT.limit({ key: `form:${req.headers.get("CF-Connecting-IP") ?? "?"}` });
+    if (!success) return json({ ok: false, reason: "busy" }, 429);
+  }
+  const r = parseRequest(await req.json().catch(() => null));
+  if (!r) return json({ ok: false, reason: "invalid" }, 400);
+  await saveRequest(env.DB, { id: newId(), ...r }, now);
+  return json({ ok: true }, 201);
+}
+
 async function stripeWebhook(req: Request, env: Env, ctx: Ctx, now: number): Promise<Response> {
   const raw = await req.text();
   const ok = await verifyStripeSignature(
@@ -159,6 +174,7 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
       env.DB,
       workshops.map((a) => a.id),
     ),
+    requests: await recentRequests(env.DB),
     notice,
   });
   return new Response(html, {
@@ -181,6 +197,7 @@ const worker = {
         return json({ seats: await seatsLeft(env.DB, now) }, 200, { "Cache-Control": "no-store" });
       }
       if (pathname === "/api/rezervare" && req.method === "POST") return await reserve(req, env, ctx, now);
+      if (pathname === "/api/cereri" && req.method === "POST") return await formRequest(req, env, now);
       if (pathname === "/api/stripe/webhook" && req.method === "POST") return await stripeWebhook(req, env, ctx, now);
       if (pathname === "/admin") return await admin(req, env, ctx, now);
       if (pathname.startsWith("/api/")) return json({ ok: false }, 404);
@@ -195,6 +212,7 @@ const worker = {
     const now = Date.now();
     for (const id of await expireHolds(env.DB, now))
       ctx.waitUntil(syncLink(env, id, now).catch((e) => console.error(e)));
+    ctx.waitUntil(purgeRequests(env.DB, now).catch((e) => console.error(e)));
   },
 };
 
