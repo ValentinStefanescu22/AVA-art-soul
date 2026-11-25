@@ -3,7 +3,7 @@
 import { LangSwitch } from "./LangSwitch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { Arrow, Chevron, ChevronBack, Vase } from "@/components/icons";
 import type { LAYOUT_COPY, NAV, SERVICES } from "@/content/ro/layout";
 import type { Locale } from "@/lib/i18n";
@@ -29,19 +29,16 @@ export function Header({ lang, nav, services, copy, instagram }: HeaderProps) {
   const hx = useRef<HTMLElement>(null);
   const menu = useRef<MobileMenuHandle>(null);
 
-  // Follow the scroll (once per frame): pill or full bar, cream or ink text, and the rise from under the strip.
+  // Follow the scroll (once per frame): pill or full bar, cream or ink text.
   useEffect(() => {
     let raf = 0;
     const tick = () => {
       raf = 0;
       const el = hx.current;
       if (!el) return;
-      // --top: the announcement strip's height when the page has one (see header.module.css).
-      const top = parseFloat(getComputedStyle(el).getPropertyValue("--top")) || 0;
-      const st = headerState(window.scrollY, top, darkBottomOf(document.querySelector("[data-hx-dark]")));
+      const st = headerState(window.scrollY, darkBottomOf(document.querySelector("[data-hx-dark]")));
       el.dataset.sc = st.sc;
       el.dataset.tone = st.tone;
-      el.style.setProperty("--y", `${st.y}px`);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(tick);
@@ -68,10 +65,25 @@ export function Header({ lang, nav, services, copy, instagram }: HeaderProps) {
       document.addEventListener("keydown", ddEsc.current);
     }
     const r = panel.getBoundingClientRect();
-    if (e.clientY < r.top) {
+    // The triangle never reaches up over the „Ce oferim” link itself, or it would catch the click on it.
+    const below = li.querySelector(":scope > a")?.getBoundingClientRect().bottom ?? 0;
+    const y = Math.max(e.clientY, below);
+    if (y < r.top) {
       panel.style.setProperty("--sx", `${e.clientX - r.left}px`);
-      panel.style.setProperty("--sh", `${r.top - e.clientY + 2}px`);
+      panel.style.setProperty("--sh", `${r.top - y + 1}px`);
     }
+  };
+  // A click on a page keeps the focus on the clicked link, and :focus-within kept the panel open on the new page
+  // until a click elsewhere: close it on every page change. It opens again when the pointer or the focus comes back.
+  const dd = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    const li = dd.current;
+    if (!li) return;
+    li.setAttribute("data-shut", "");
+    if (li.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+  }, [pathname]);
+  const onDdFocus = (e: FocusEvent<HTMLLIElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) e.currentTarget.removeAttribute("data-shut");
   };
   const onDdLeave = (e: PointerEvent<HTMLLIElement>) => {
     e.currentTarget.removeAttribute("data-shut");
@@ -117,7 +129,10 @@ export function Header({ lang, nav, services, copy, instagram }: HeaderProps) {
                   key === "ceOferim" ? (
                     <li
                       key={key}
+                      ref={dd}
                       className={s.dd}
+                      onFocus={onDdFocus}
+                      onPointerEnter={(e) => e.currentTarget.removeAttribute("data-shut")}
                       onPointerMove={onDdMove}
                       onPointerLeave={onDdLeave}
                       onKeyDown={onDdKey}

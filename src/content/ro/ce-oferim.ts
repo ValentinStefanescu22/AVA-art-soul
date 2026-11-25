@@ -116,7 +116,20 @@ export const CE_OFERIM = {
   ] satisfies readonly ServiceTab[],
   deCe: {
     title: "De ce să alegi AVA Art & Soul?",
-    // Still to come from Vali: stays visible as a placeholder until then (CLAUDE.md: never invent it).
-    text: "[TEXTUL PENTRU „DE CE SĂ ALEGI AVA ART & SOUL?”: VINE DE LA VALI]",
+    // The text from Vali (25 nov 2026), word for word.
+    points: [
+      {
+        title: "Experiențe gândite pentru tine",
+        text: "Fiecare atelier, program sau retreat pornește de la oamenii pentru care e făcut. Pentru o echipă, pentru un grup de prieteni sau doar pentru tine, adaptez tema, ritmul și formatul.",
+      },
+      {
+        title: "Relații reale, autentice",
+        text: "Pentru mine, oamenii nu sunt participanți pe o listă. Îmi place să-i cunosc, să-i ascult și să rămân în legătură cu ei. Mulți dintre cei care vin o dată se întorc, iar asta spune mai mult decât orice.",
+      },
+      {
+        title: "Detaliile fac experiența",
+        text: "De la primul mesaj până la final: cum e aranjată masa, ce temă alegem, ce gustare e făcută în casă, cum te simți când intri pe ușă. Lucrurile mici fac diferența dintre o activitate oarecare și o experiență pe care ți-o amintești.",
+      },
+    ],
   },
 };

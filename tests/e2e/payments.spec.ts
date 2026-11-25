@@ -5,7 +5,9 @@ import { expect, test } from "./pages";
 test("a ticket offers paying by bank transfer, checks the form, and shows where to pay", async ({ page, problems }) => {
   await page.goto("/ro/ce-oferim/ateliere-de-grup");
   const ticket = page.locator("#atelier-2026-12-13-vision-board");
-  await ticket.getByRole("button", { name: "Plătesc prin transfer" }).click();
+  await ticket.getByRole("button", { name: "Mă înscriu" }).click();
+  await expect(ticket.getByRole("link", { name: "Plata cu card" })).toHaveAttribute("href", /stripe\.com/);
+  await ticket.getByRole("button", { name: "Plata prin transfer bancar" }).click();
   const dialog = page.getByRole("dialog"); // its name follows its heading: form, then confirmation
   await dialog.getByRole("button", { name: "Rezervă locul" }).click();
   await expect(dialog.getByLabel("Nume și prenume")).toBeFocused();

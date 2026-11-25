@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Todo } from "@/components/ui/Todo";
 import { content } from "@/content";
-import { ATELIERE, atelierText, type Atelier } from "@/content/ateliere";
+import { ATELIERE, atelierText, ticketId } from "@/content/ateliere";
 import { dateParts, upcoming } from "@/lib/dates";
 import { LANG_TAG, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
@@ -22,8 +22,6 @@ const BULBS = Array.from({ length: 17 }, (_, i) => {
     "--dl": `${((i * 2.59) % 4.07).toFixed(2)}s`,
   } as CSSProperties;
 });
-
-const ticketId = (a: Atelier) => `atelier-${a.id}`;
 
 /**
  * „Atelierele care urmează”: every upcoming group workshop as a ticket (date stub, details, sign-up). A full one keeps
@@ -79,10 +77,17 @@ export function Tickets({ lang, className }: { lang: Locale; className?: string 
                       <TicketActions
                         workshopId={a.id}
                         title={t.title}
-                        signUpHref={a.stripe?.url ?? href(lang, "contact")}
+                        cardHref={a.stripe?.url}
+                        contactHref={href(lang, "contact")}
                         soldOut={a.soldOut}
                         nextHref={next && `#${ticketId(next)}`}
-                        copy={{ signUp: C.signUp, soldOut: C.soldOut, nextOne: C.nextOne, transfer: T }}
+                        copy={{
+                          signUp: C.signUp,
+                          payCard: C.payCard,
+                          soldOut: C.soldOut,
+                          nextOne: C.nextOne,
+                          transfer: T,
+                        }}
                         termsHref={href(lang, "inscriere")}
                         bank={{ beneficiary: LEGAL.company, name: LEGAL.bank.name, iban: LEGAL.bank.iban }}
                         dateTag={LANG_TAG[lang].og.replace("_", "-")}

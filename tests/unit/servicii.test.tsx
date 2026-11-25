@@ -88,6 +88,22 @@ describe("<Tickets>", () => {
     );
   });
 
+  it("one „Mă înscriu” opens the payment choices; Escape closes them and gives the focus back", async () => {
+    at("2026-11-20");
+    const { container } = render(<Tickets lang="ro" />);
+    const xmas = within(container.querySelector("#atelier-2026-12-06-craciun") as HTMLElement);
+    const btn = xmas.getByRole("button", { name: "Mă înscriu" });
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(xmas.queryByRole("link", { name: "Plata cu card" })).toBeNull();
+    await userEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    const craciun = ATELIERE.find((a) => a.id === "2026-12-06-craciun")!;
+    expect(xmas.getByRole("link", { name: "Plata cu card" })).toHaveAttribute("href", craciun.stripe!.url);
+    await userEvent.keyboard("{Escape}");
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(btn).toHaveFocus();
+  });
+
   it("December tickets get the string of lights, and show the time and the area, never the street", () => {
     at("2026-11-20");
     const { container } = render(<Tickets lang="ro" />);

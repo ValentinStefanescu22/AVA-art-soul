@@ -26,6 +26,22 @@ export function inlineScripts(html) {
   return scripts;
 }
 
+/**
+ * Next.js streams a page's data as many small inline scripts, `self.__next_f.push(…)`, one after another. Each would
+ * need its own hash, and a page with many photos (Galerie: 46) outgrew Cloudflare's 2,000-character limit for one
+ * header value, so the whole CSP header was dropped. Back-to-back data scripts become one script: they run in the
+ * same order, at the same place, and the page needs a single hash for them.
+ */
+export function mergeFlight(html) {
+  return html.replace(
+    /(?:<script>\(?self\.__next_f[\s\S]*?<\/script>){2,}/g,
+    (run) => `<script>${[...run.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join(";\n")}</script>`,
+  );
+}
+
+/** Cloudflare ignores a header value longer than this (the page would go out with no CSP at all). */
+export const MAX_HEADER = 2000;
+
 export const sha256 = (text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`;
 
 /** "ro.html" → "/ro", "ro/despre-noi.html" → "/ro/despre-noi", "404.html" → null (served for any unknown path). */
@@ -91,6 +107,8 @@ export function buildHeaders(pages, { indexable, analytics, connectTo = [] }) {
   );
   for (const { route, hashes } of pages) {
     const csp = cspFor(hashes, { analytics, connectTo, cal: CAL_PAGES.test(route) });
+    if (csp.length > MAX_HEADER)
+      throw new Error(`${route}: the CSP is ${csp.length} characters, Cloudflare drops headers over ${MAX_HEADER}.`);
     lines.push("", route, `  Content-Security-Policy: ${csp}`);
   }
   return lines.join("\n") + "\n";
@@ -104,7 +122,9 @@ async function main() {
     const rel = path.relative(OUT, path.join(e.parentPath, e.name));
     const route = routeOf(rel);
     if (!route) continue;
-    const html = await readFile(path.join(OUT, rel), "utf8");
+    const raw = await readFile(path.join(OUT, rel), "utf8");
+    const html = mergeFlight(raw);
+    if (html !== raw) await writeFile(path.join(OUT, rel), html);
     pages.push({ route, hashes: inlineScripts(html).map(sha256) });
   }
   pages.sort((a, b) => a.route.localeCompare(b.route));

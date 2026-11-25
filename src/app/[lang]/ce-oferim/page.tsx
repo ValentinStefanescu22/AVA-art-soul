@@ -38,9 +38,14 @@ export default async function CeOferim({ params }: Props) {
           <h2 id="cw-h" data-reveal="">
             {deCe.title}
           </h2>
-          <p className={s.todo} data-reveal="">
-            {deCe.text}
-          </p>
+          <ul className={s.points}>
+            {deCe.points.map((pt) => (
+              <li key={pt.title} data-reveal="">
+                <h3>{pt.title}</h3>
+                <p>{pt.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

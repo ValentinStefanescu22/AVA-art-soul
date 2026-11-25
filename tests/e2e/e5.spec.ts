@@ -18,12 +18,12 @@ test("Galerie: an album filters the grid, a photo opens full screen, Esc gives t
   await page.goto("/ro/galerie");
   const grid = page.getByRole("list", { name: "Toate fotografiile" });
   const all = await grid.getByRole("listitem").count();
-  await page.getByRole("button", { name: /^Piese/ }).click();
-  await expect(page.getByRole("heading", { level: 2, name: "Piese" })).toBeVisible();
-  const piese = page.getByRole("list", { name: "Piese" }).getByRole("listitem");
-  expect(await piese.count()).toBeLessThan(all);
+  await page.getByRole("button", { name: /^Pauza de suflet #1/ }).click();
+  const album = page.getByRole("list", { name: "Pauza de suflet #1" });
+  await expect(page.getByRole("heading", { level: 2, name: "Pauza de suflet #1" })).toBeInViewport(); // it glided there
+  expect(await album.getByRole("listitem").count()).toBeLessThan(all);
 
-  const first = page.getByRole("list", { name: "Piese" }).getByRole("button").first();
+  const first = album.getByRole("button").first();
   await first.click();
   const viewer = page.getByRole("dialog");
   await expect(viewer).toBeVisible();

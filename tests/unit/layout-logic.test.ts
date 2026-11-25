@@ -5,20 +5,14 @@ import { subscribe, validateNewsletter } from "@/lib/newsletter";
 
 describe("header state", () => {
   it("is the full bar at the very top and the pill once you scroll", () => {
-    expect(headerState(0, 0, null).sc).toBe("0");
-    expect(headerState(9, 0, null).sc).toBe("1");
+    expect(headerState(0, null).sc).toBe("0");
+    expect(headerState(9, null).sc).toBe("1");
   });
 
   it("uses cream text over the dark hero and ink text once past it", () => {
-    expect(headerState(0, 0, 700).tone).toBe("dark");
-    expect(headerState(800, 0, -100).tone).toBe("light");
-    expect(headerState(0, 0, null).tone).toBe("light"); // a page without a dark hero
-  });
-
-  it("rises from under Acasă's announcement strip, never further", () => {
-    expect(headerState(10, 42, null).y).toBe(10);
-    expect(headerState(500, 42, null).y).toBe(42);
-    expect(headerState(-30, 42, null).y).toBe(0); // iOS rubber-band scroll above the top
+    expect(headerState(0, 700).tone).toBe("dark");
+    expect(headerState(800, -100).tone).toBe("light");
+    expect(headerState(0, null).tone).toBe("light"); // a page without a dark hero
   });
 });
 

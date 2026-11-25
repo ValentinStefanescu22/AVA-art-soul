@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
-import { Hero, stripDate } from "@/components/home/Hero";
+import { Hero } from "@/components/home/Hero";
+import { AnnouncementStrip, stripDate } from "@/components/layout/AnnouncementStrip";
 import { imprint, springStep } from "@/components/home/HeroStamp";
 import { ATELIERE } from "@/content/ateliere";
 import { HERO } from "@/content/ro/home/hero";
@@ -47,19 +48,22 @@ describe("<Hero>", () => {
     expect(stripDate({ ...w, time: "17:00" }, "ro")).toBe("duminică, 6 decembrie, ora 17:00");
   });
 
-  it("announces the next workshop and links the strip to Ateliere de grup", () => {
+  it("announces the next workshop and links straight to its ticket on Ateliere de grup", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-20T10:00:00Z"));
-    render(<Hero lang="ro" />);
+    render(<AnnouncementStrip lang="ro" />);
     expect(screen.getByText("duminică, 6 decembrie, ora 16:00")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Mă înscriu/ })).toHaveAttribute("href", "/ro/ce-oferim/ateliere-de-grup");
+    expect(screen.getByRole("link", { name: /Mă înscriu/ })).toHaveAttribute(
+      "href",
+      "/ro/ce-oferim/ateliere-de-grup#atelier-2026-12-06-craciun",
+    );
   });
 
   it("hides the strip when nothing is scheduled", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2030-01-01T10:00:00Z"));
-    const { container } = render(<Hero lang="ro" />);
-    expect(container.querySelector("[data-hx-strip]")).toBeNull();
+    const { container } = render(<AnnouncementStrip lang="ro" />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("has one h1 with the brand for screen readers, and both main actions", () => {

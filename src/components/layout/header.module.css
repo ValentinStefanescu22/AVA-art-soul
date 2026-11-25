@@ -3,8 +3,8 @@
    Its tone (cream text over a dark hero, ink over the light page) is set by Header.tsx from what is under it.
    Before that script runs, CSS guesses from the page itself: a page with a dark hero marks it `data-hx-dark`. */
 
-/* The dock has no height and sticks to the top; the bar inside starts under Acasă's announcement strip (--top) and
-   rises to 0 while you scroll the first pixels (--y). */
+/* The dock has no height and sticks to the top. It comes after the announcement strip (AnnouncementStrip), so the
+   bar starts just below the strip and stays at the top once the strip has scrolled away. */
 .dock {
   position: sticky;
   top: 0;
@@ -13,11 +13,10 @@
 }
 .hx {
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --top: 0px;
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(var(--top, 0px) - var(--y, 0px));
+  top: 0;
   padding-top: env(safe-area-inset-top);
   color: var(--color-ink);
 }
@@ -92,11 +91,6 @@
     inset 0 -1px 0 rgb(255 255 255 / 0.4),
     inset 0 0 0 1px rgb(255 255 255 / 0.55),
     0 14px 34px -18px rgb(70 38 18 / 0.45);
-}
-
-/* A page with an announcement strip above the hero (Acasă) marks it data-hx-strip: the bar starts under it. */
-:global(body:has([data-hx-strip])) .hx {
-  --top: 42px;
 }
 
 /* Logo */
@@ -220,7 +214,7 @@
   left: 0;
   right: 0;
   bottom: 100%;
-  height: var(--sh, 56px);
+  height: var(--sh, 12px); /* before the pointer moves: only the gap, never over the „Ce oferim” link */
   clip-path: polygon(var(--sx, 50%) 0, 0 100%, 100% 100%);
 }
 .panel ul {

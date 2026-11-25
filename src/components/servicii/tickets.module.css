@@ -37,6 +37,17 @@
     translate 0.4s var(--ease-out-soft),
     box-shadow 0.4s ease;
 }
+/* A ticket whose payment choices are open sits above the next one, so the menu isn't hidden under it. */
+.ga li:has([aria-expanded="true"]) {
+  position: relative;
+  z-index: 3;
+}
+/* Arrived from the announcement strip or „Vezi următorul atelier” (#atelier-…): this ticket is the one in focus. */
+.ga li:target .card {
+  box-shadow:
+    0 0 0 2px var(--color-terra-d),
+    0 22px 48px -24px rgb(58 42 32 / 0.5);
+}
 @media (hover: hover) {
   .card:hover {
     translate: 0 -3px;

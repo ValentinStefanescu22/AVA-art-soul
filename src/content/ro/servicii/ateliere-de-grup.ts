@@ -12,9 +12,10 @@ export const GRUP_HERO: ServiceHeroCopy = {
   lede: "În fiecare lună ne strângem în jurul lutului, cu o temă nouă de fiecare dată. Lucrăm cu mâinile, vorbim, ne ascultăm. Nu ai nevoie de experiență, doar de curiozitate.",
   pills: ["în fiecare lună", "3 ore", "gustare și băutură incluse", `de la ${fromLei()} lei`],
   cta: { label: "Vezi următoarele ateliere", to: { anchor: "#ateliere" } },
-  image: "atelier-hero",
-  alt: "Masa lungă de la atelierul din octombrie: opt oameni modelează lut, cu ceai și gustări între ei",
-  focus: "50% 55%",
+  // from Pauza de suflet #2 (Vali chose the new background, 25 nov 2026)
+  image: "galerie-pauza-2-img-0091",
+  alt: "Două participante întind lutul cu sucitorul, la masa decorată cu crenguțe roșii",
+  focus: "55% 45%",
 };
 
 export const GRUP_TICKETS = {
@@ -24,6 +25,8 @@ export const GRUP_TICKETS = {
   zoneTodo: "[LOCAȚIA]",
   lei: (n: number) => `${n} lei`,
   signUp: "Mă înscriu",
+  /** The two choices under „Mă înscriu” (Vali, 25 nov 2026); the second is GRUP_TRANSFER.open. */
+  payCard: "Plata cu card",
   soldOut: "Sold out",
   nextOne: "Vezi următorul atelier",
   /** Propus de Claude, de aprobat: shown when no date is set yet. */
@@ -35,7 +38,7 @@ export const GRUP_TRANSFER = {
   // plain strings, not functions: these texts travel to a client component ({n} = seats left)
   leftOne: "Ultimul loc",
   leftMany: "Doar {n} locuri",
-  open: "Plătesc prin transfer",
+  open: "Plata prin transfer bancar",
   title: "Rezervă un loc, plătești prin transfer",
   lead: "Îți țin locul 48 de ore. După ce primesc plata, îți trimit confirmarea și adresa exactă pe email.",
   name: "Nume și prenume",

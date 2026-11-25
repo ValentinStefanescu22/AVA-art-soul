@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Analytics } from "@/components/layout/Analytics";
+import { AnnouncementStrip } from "@/components/layout/AnnouncementStrip";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/ui/RevealObserver";
@@ -17,12 +18,14 @@ export function Document({ lang, children }: { lang: Locale; children: ReactNode
   return (
     <html
       lang={LANG_TAG[lang].html}
+      data-scroll-behavior="smooth"
       className={`${bodoni.variable} ${bodoniItalic.variable} ${literata.variable} ${pinyon.variable}`}
     >
       <body>
         <a className="skip" href="#continut">
           {LAYOUT_COPY.skip}
         </a>
+        <AnnouncementStrip lang={lang} />
         <Header lang={lang} nav={NAV} services={SERVICES} copy={LAYOUT_COPY} instagram={CONTACT.instagram} />
         <main id="continut" tabIndex={-1}>
           {children}

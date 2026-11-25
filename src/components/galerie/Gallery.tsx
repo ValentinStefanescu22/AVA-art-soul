@@ -31,6 +31,7 @@ export function Gallery({
   const [open, setOpen] = useState<number | null>(null); // position in `list`
   const dlg = useRef<HTMLDialogElement>(null);
   const from = useRef<HTMLElement | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const x0 = useRef<number | null>(null);
   const current = albums.find((a) => a.id === album)!;
   const list = album === albums[0]!.id ? photos : photos.filter((p) => p.album === album);
@@ -53,7 +54,11 @@ export function Gallery({
               type="button"
               className={s.alb}
               aria-pressed={a.id === album}
-              onClick={() => setAlbum(a.id)}
+              onClick={() => {
+                setAlbum(a.id);
+                // after React draws the album: glide to its photos (smooth via CSS, instant with reduced motion)
+                requestAnimationFrame(() => grid.current?.scrollIntoView({ block: "start" }));
+              }}
               style={{ "--i": i } as CSSProperties}
             >
               <span className={s.stack} aria-hidden="true">
@@ -68,7 +73,7 @@ export function Gallery({
         ))}
         <li data-reveal="">{soon}</li>
       </ul>
-      <div className={s.open}>
+      <div className={s.open} ref={grid}>
         <h2 id="gal-album">{current.title}</h2>
         <ul className={s.grid} aria-labelledby="gal-album">
           {list.map((p, i) => (

@@ -200,9 +200,9 @@ Sursa: `Footer3Heath`.
 |---|---|---|
 | Principal | pastilă `--ink`, text `--paper`, 50–52px înălțime, padding 26–30px; hover `#2A1D15` | newsletter, acțiuni generale |
 | Rezervare (accent) | pastilă `--accent` `#2F5D50`, text `#F8F1E8`; hover `#244A3F`; ora aleasă din calendar tot așa | înscriere, programare, rezervare, „Solicită un atelier”, „Adaugă în calendar” |
-| Accent pe închis | pastilă `--accent`, text `#F8F1E8`, contur interior 1px crem 50% (verdele singur are doar 1.95:1 față de maro); hover `#376B5C` | butonul principal din hero-uri, cardul „Cere o ofertă”, Contact, abonarea de la Evenimente / Retreaturi, „Programează discuția” (Vali, 20 nov 2026) |
-| Crem pe închis | pastilă `--paper` pe fundal închis | acțiuni secundare pe închis: „Scrie-ne”, newsletterul din footer |
-| Contur pe închis | `rgba(244,237,228,.08)` + contur 1px crem 50% + blur | al doilea buton din hero |
+| Accent pe închis | pastilă `--accent`, text `#F8F1E8`, contur interior 1px crem 50% (verdele singur are doar 1.95:1 față de maro); hover `#376B5C` | butonul principal din hero-urile paginilor de servicii, cardul „Cere o ofertă”, Contact, abonarea de la Evenimente / Retreaturi, „Programează discuția” (Vali, 20 nov 2026) |
+| Crem pe închis | pastilă `--paper` pe fundal închis | „Pentru tine” în hero-ul de pe Acasă (Vali, 25 nov 2026: verdele nu merge pe lutul teracotă), „Scrie-ne”, newsletterul din footer |
+| Teracotă pe închis | pastilă `--terra-d` `#9C472C`, text `#F8F1E8` 5.6:1, contur interior 1px crem 50%; hover `--terra-dd` | „Pentru companii” în hero-ul de pe Acasă (Vali, 25 nov 2026: nu mai e transparent) |
 | Link „mai mult” | text 500 + săgeată, sublinierea se strânge la hover, săgeata alunecă 4px | „Află mai multe”, „Vezi atelierul…” |
 
 **Săgeți și telefon (Vali, 12 nov):**
@@ -279,7 +279,7 @@ Textele butoanelor sunt verbe clare, cele din document sau cele aprobate în com
 
 | Pagină | Secțiuni, în ordine (planșa de pe canvas) |
 |---|---|
-| **Acasă** (`Acasa`) | Hero: bandă de anunț + titlu centrat (`HeroAnuntCentrat`) · Cine sunt (`CopertaH`) · Ce oferim, acordeon de poze (`CeFacem5Acordeon`) · Următorul atelier, story + bilet (`UrmatorulA`) · Ce spun oamenii (`OameniB2`) · FAQ în carduri (`Faq3Carduri`) · Footer 3 · Pop-up 3 |
+| **Acasă** (`Acasa`) | Hero: titlu centrat (`HeroAnuntCentrat`; banda de anunț e acum deasupra header-ului pe toate paginile, `AnnouncementStrip`, Vali 25 nov 2026) · Cine sunt (`CopertaH`) · Ce oferim, acordeon de poze (`CeFacem5Acordeon`) · Următorul atelier, story + bilet (`UrmatorulA`) · Ce spun oamenii (`OameniB2`) · FAQ în carduri (`Faq3Carduri`) · Footer 3 · Pop-up 3 |
 | **Despre noi** (`DespreNoi`) | Deschiderea maro cu portretul (`DespreNoiDeschidere`) · Povestea, interviu (`Povestea4Interviu`) · Formări, centrat (`Formari3DCentrat`) · Comunitatea AVA, intro + carduri (`Comunitate5Carduri`) · Footer 3 |
 | **Ce oferim** (`CeFacem`) | Comutatorul cu degradeu (`CFPagina1Comutator`) · De ce să alegi AVA Art & Soul? (`CFDeCe`, textul vine de la Vali) · Footer 3 |
 | **Ateliere de grup** (`AteliereDeGrup`) | Fotografie pe tot ecranul (`GrupHero2Aman`) · Atelierele care urmează, bilete cu ștampila „Sold out”; cele de Crăciun au o ghirlandă de beculețe care sclipește pe marginea de sus (`GrupCraciun2Beculete`, construit din `GrupAteliere3Bilete`) · Ai deja un grup? (`GrupSolicita`) · Cum funcționează + colaborări (`GrupDetalii`) · Întrebări frecvente în carduri (`GrupFaq`) · Footer 3 |
@@ -288,7 +288,7 @@ Textele butoanelor sunt verbe clare, cele din document sau cele aprobate în com
 | **Atelier privat 1:1** (`AtelierPrivat`, 13 nov) | Deschiderea (`PrivHero`) · Cele două ateliere, acordeon (`PrivAteliere4Acordeon`) · Cum funcționează + voucher (`PrivDetalii`) · Programarea pe lună, cu cele două ateliere (`PrivProgramare`) · Întrebări frecvente (`PrivFaq`) · Footer 3 |
 | **Pentru școli și copii** (`ScoliCopii`) | Deschiderea (`ScoliHero`) · Cum funcționează (`ScoliDetalii`) · Întrebări frecvente (`ScoliFaq`) · Footer 3 |
 | **Retreaturi** / **Evenimente** (`Retreaturi`, `Evenimente`) | „În curând” pe tot ecranul, cu abonarea la newsletter (`Retreat1Ecran`, `Evenimente1Ecran`) · Footer 3 |
-| **Galerie** (`Galerie`) | Albume, primul „Toate fotografiile”; gruparea pe albume se reface mai târziu (`Galerie2Albume`) · Footer 3 |
+| **Galerie** (`Galerie`) | Albume: „Toate fotografiile”, apoi câte unul pe atelier, cel mai nou primul; click pe album → alunecă la pozele lui (`Galerie2Albume`) · Footer 3 |
 | **Contact** (`Contact`) | Formularul pas cu pas, alegere multiplă la „Ce te interesează?”, mesaj opțional (`Contact5Pasi`) · Footer 3 |
 | **Paginile legale** (`Inscrieri`, `Termeni`, `Confidentialitate`, `Cookies`) | Șablonul 4: file între paginile de text, fără „Pe scurt” (`Legal…`, textul din `docs/texte-legale.md`) · Footer 3 |
 | **Întrebări frecvente** (`IntrebariFrecvente`, 13 nov) | Categoriile într-o listă alături, toate întrebările una sub alta (`Faq2Lista`) · Footer 3 |

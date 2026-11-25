@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Galerie({ params }: Props) {
   const lang = toLocale((await params).lang);
   const C = content(lang).galerie.GALERIE;
-  const photo = (id: number) => PHOTOS[id]!;
+  const photo = (id: number) => PHOTOS.find((p) => p.id === id)!; // by id: the list's order is the gallery's, not the ids'
   // `key`: the covers travel to the client component as an array, and React wants keys on arrays of elements.
   const pic = (id: number, sizes: string, alt: string, priority = false) => (
     <Picture

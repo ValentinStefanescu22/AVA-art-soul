@@ -116,6 +116,9 @@ export const ATELIERE: Atelier[] = [
 ];
 
 /** A workshop's texts in a language: the English ones where they exist, otherwise the Romanian ones. */
+/** The ticket's id on „Ateliere de grup”: the announcement strip and „Vezi următorul atelier” link to it. */
+export const ticketId = (a: Atelier) => `atelier-${a.id}`;
+
 export function atelierText(a: Atelier, lang: Locale): { title: string; description: string; zone: string | null } {
   const t = lang === "en" ? a.en : undefined;
   return { title: t?.title ?? a.title, description: t?.description ?? a.description, zone: t?.zone ?? a.zone };

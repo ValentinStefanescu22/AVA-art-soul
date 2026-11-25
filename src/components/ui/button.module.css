@@ -51,18 +51,17 @@
 .cream:focus-visible {
   outline-color: var(--color-glow);
 }
-/* The quiet second button on a dark hero („Pentru companii”): glass with a cream ring. */
-.lineOnDark {
-  background: rgb(244 237 228 / 0.08);
-  color: var(--color-paper);
+/* The second button on Acasă's dark hero („Pentru companii”, Vali 25 nov 2026): terracotta, cream text 5.6:1;
+   the thin cream ring separates it from the brown photo (2.8:1 alone). */
+.terraOnDark {
+  background: var(--color-terra-d);
+  color: var(--color-on-accent);
   box-shadow: inset 0 0 0 1px rgb(244 237 228 / 0.5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
-.lineOnDark:hover {
-  background: rgb(244 237 228 / 0.16);
+.terraOnDark:hover {
+  background: var(--color-terra-dd);
 }
-.lineOnDark:focus-visible {
+.terraOnDark:focus-visible {
   outline-color: var(--color-glow);
 }
 /* Principal: general actions (newsletter…). */

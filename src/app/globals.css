@@ -49,7 +49,11 @@
 
 @layer base {
   html {
-    scroll-padding-top: 88px;
+    scroll-padding-top: 88px; /* a link to a section stops it clear of the floating header */
+    /* In-page links („Cere o ofertă” → the form, „Vezi următoarele ateliere” → the tickets, an album → its photos)
+       glide instead of jumping; reduced motion turns it off (below). Next.js skips it on page changes
+       (data-scroll-behavior on <html>, Document.tsx). */
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {

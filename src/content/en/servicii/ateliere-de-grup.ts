@@ -11,9 +11,10 @@ export const GRUP_HERO: ServiceHeroCopy = {
   lede: "Every month we gather around the clay, with a new theme each time. We work with our hands, we talk, we listen. You don’t need any experience, just curiosity.",
   pills: ["every month", "3 hours", "snack and drink included", `from ${fromLei()} lei`],
   cta: { label: "See the upcoming workshops", to: { anchor: "#ateliere" } },
-  image: "atelier-hero",
-  alt: "The long table at the October workshop: eight people shaping clay, with tea and snacks between them",
-  focus: "50% 55%",
+  // from Pauza de suflet #2 (Vali chose the new background, 25 nov 2026)
+  image: "galerie-pauza-2-img-0091",
+  alt: "Two participants rolling out clay at a table decorated with red berry sprigs",
+  focus: "55% 45%",
 };
 
 export const GRUP_TICKETS = {
@@ -23,6 +24,7 @@ export const GRUP_TICKETS = {
   zoneTodo: "[LOCATION]",
   lei: (n: number) => `${n} lei`,
   signUp: "Sign me up",
+  payCard: "Pay by card",
   soldOut: "Sold out",
   nextOne: "See the next workshop",
   /** Propus de Claude, de aprobat: shown when no date is set yet. */

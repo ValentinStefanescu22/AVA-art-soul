@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowDown } from "@/components/icons";
+import { ArrowDown, Chevron } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { withTodos } from "@/components/ui/Todo";
 import type { GRUP_TRANSFER } from "@/content/ro/servicii/ateliere-de-grup";
@@ -21,12 +21,13 @@ function liveSeats() {
   return seats;
 }
 
-type Copy = { signUp: string; soldOut: string; nextOne: string; transfer: typeof GRUP_TRANSFER };
+type Copy = { signUp: string; payCard: string; soldOut: string; nextOne: string; transfer: typeof GRUP_TRANSFER };
 type Props = {
   workshopId: string;
   title: string;
-  /** The Stripe Payment Link, or Contact while there is none. */
-  signUpHref: string;
+  /** The Stripe Payment Link; without one, „Mă înscriu” goes to Contact. */
+  cardHref?: string;
+  contactHref: string;
   soldOut: boolean;
   /** „Vezi următorul atelier” target when full (the next ticket with seats), if any. */
   nextHref?: string;
@@ -39,15 +40,20 @@ type Props = {
 type Field = "name" | "email" | "phone" | "terms";
 type Done = { reference: string; amountLei: number; expiresAt: number };
 
-/** A ticket's actions: sign up by card, or hold the seat for a bank transfer; „Sold out” as the seats run out. */
+/**
+ * A ticket's actions: one „Mă înscriu” that opens two choices (Vali, 25 nov 2026): pay by card (Stripe) or hold the
+ * seat for a bank transfer (once the Worker answers with the seats left). „Sold out” as the seats run out.
+ */
 export function TicketActions(p: Props) {
   const T = p.copy.transfer;
   const [left, setLeft] = useState<number | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Field | "form", string>>>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState<Done | null>(null);
+  const [menu, setMenu] = useState(false);
   const dlg = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
+  const pick = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let on = true;
@@ -56,6 +62,23 @@ export function TicketActions(p: Props) {
       on = false;
     };
   }, [p.workshopId]);
+
+  // The choices close on Escape (focus back on „Mă înscriu”) and on a tap anywhere else.
+  useEffect(() => {
+    if (!menu) return;
+    const out = (e: PointerEvent) => !pick.current?.contains(e.target as Node) && setMenu(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenu(false);
+      pick.current?.querySelector<HTMLElement>("button")?.focus();
+    };
+    document.addEventListener("pointerdown", out);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", out);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [menu]);
 
   const full = p.soldOut || left === 0;
   if (full) {
@@ -151,15 +174,45 @@ export function TicketActions(p: Props) {
 
   return (
     <div className={s.acts}>
-      <Button variant="accent" href={p.signUpHref}>
-        {p.copy.signUp}
-      </Button>
+      {p.cardHref ? (
+        <div className={s.pick} ref={pick}>
+          <Button
+            variant="accent"
+            type="button"
+            aria-expanded={menu}
+            aria-controls={`${p.workshopId}-pay`}
+            onClick={() => setMenu((m) => !m)}
+          >
+            {p.copy.signUp}
+            <Chevron className={s.chev} />
+          </Button>
+          <ul className={s.menu} id={`${p.workshopId}-pay`} hidden={!menu}>
+            <li>
+              <a href={p.cardHref}>{p.copy.payCard}</a>
+            </li>
+            {left !== null && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenu(false);
+                    dlg.current?.showModal();
+                  }}
+                >
+                  {T.open}
+                </button>
+              </li>
+            )}
+          </ul>
+        </div>
+      ) : (
+        <Button variant="accent" href={p.contactHref}>
+          {p.copy.signUp}
+        </Button>
+      )}
       {left !== null && (
         <>
           {left <= 3 && <p className={s.left}>{left === 1 ? T.leftOne : T.leftMany.replace("{n}", String(left))}</p>}
-          <button type="button" className={s.open} onClick={() => dlg.current?.showModal()}>
-            {T.open}
-          </button>
           <dialog ref={dlg} className={s.dlg} aria-labelledby={`${p.workshopId}-tr-h`}>
             <button type="button" className={s.x} aria-label={T.close} onClick={() => dlg.current?.close()}>
               <svg viewBox="0 0 16 16" aria-hidden="true">

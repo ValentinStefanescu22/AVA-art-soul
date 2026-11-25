@@ -99,7 +99,20 @@ export const CE_OFERIM = {
   ] satisfies readonly ServiceTab[],
   deCe: {
     title: "Why choose AVA Art & Soul?",
-    // Still to come from Vali: stays visible as a placeholder until then.
-    text: "[THE TEXT FOR “WHY CHOOSE AVA ART & SOUL?”: COMING FROM VALI]",
+    // en: Claude, to be checked by Alessia
+    points: [
+      {
+        title: "Experiences shaped around you",
+        text: "Every workshop, programme or retreat starts from the people it is made for. For a team, a group of friends or just for you, I adapt the theme, the pace and the format.",
+      },
+      {
+        title: "Real, genuine connections",
+        text: "To me, people are not participants on a list. I like getting to know them, listening to them and staying in touch. Many who come once come back, and that says more than anything.",
+      },
+      {
+        title: "The details make the experience",
+        text: "From the first message to the very end: how the table is set, the theme we choose, the homemade snack, how you feel when you walk through the door. Small things make the difference between just another activity and an experience you remember.",
+      },
+    ],
   },
 };

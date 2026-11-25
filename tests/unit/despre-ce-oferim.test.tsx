@@ -60,11 +60,15 @@ describe("<ServiceTabs>", () => {
 });
 
 describe("Ce oferim page", () => {
-  it("has one h1 and keeps the missing „De ce” text as a visible placeholder", async () => {
+  it("has one h1, and „De ce să alegi AVA” gives its three reasons", async () => {
     render(await CeOferimPage({ params }));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: CE_OFERIM.title })).toBeInTheDocument();
-    expect(screen.getByText(/^\[.*\]$/)).toBeVisible();
+    for (const pt of CE_OFERIM.deCe.points) {
+      expect(screen.getByRole("heading", { level: 3, name: pt.title })).toBeInTheDocument();
+      expect(screen.getByText(pt.text)).toBeInTheDocument();
+    }
+    expect(screen.queryByText(/^\[.*\]$/)).toBeNull();
   });
 });
 

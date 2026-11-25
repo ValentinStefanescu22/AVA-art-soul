@@ -1,5 +1,5 @@
 // @ts-expect-error — plain JS build script, tested through its exports
-import { buildHeaders, cspFor, inlineScripts, routeOf, sha256 } from "../../scripts/csp.mjs";
+import { buildHeaders, cspFor, inlineScripts, mergeFlight, routeOf, sha256 } from "../../scripts/csp.mjs";
 
 describe("scripts/csp.mjs", () => {
   it("hashes only inline scripts that the browser executes", () => {
@@ -10,6 +10,31 @@ describe("scripts/csp.mjs", () => {
       `<script type="speculationrules">{"prerender":[]}</script>`,
     ].join("");
     expect(inlineScripts(html)).toEqual(["self.__next_f.push([1])", `{"prerender":[]}`]);
+  });
+
+  it("joins Next's back-to-back data scripts into one, in order, and leaves every other script alone", () => {
+    const html = [
+      `<script src="/_next/a.js" async=""></script>`,
+      `<script>(self.__next_f=self.__next_f||[]).push([0])</script>`,
+      `<script>self.__next_f.push([1,"a"])</script>`,
+      `<script>self.__next_f.push([1,"b"])</script>`,
+      `<div></div><script>self.__next_f.push([1,"c"])</script>`,
+      `<script type="application/ld+json">{}</script>`,
+    ].join("");
+    const out = mergeFlight(html);
+    expect(inlineScripts(out)).toEqual([
+      `(self.__next_f=self.__next_f||[]).push([0]);\nself.__next_f.push([1,"a"]);\nself.__next_f.push([1,"b"])`,
+      `self.__next_f.push([1,"c"])`,
+    ]);
+    expect(out).toContain(`<script src="/_next/a.js" async=""></script>`);
+    expect(out).toContain(`<script type="application/ld+json">{}</script>`);
+  });
+
+  it("refuses to write a CSP longer than Cloudflare sends", () => {
+    const hashes = Array.from({ length: 40 }, (_, i) => sha256(String(i)));
+    expect(() => buildHeaders([{ route: "/ro/galerie", hashes }], { indexable: false, analytics: false })).toThrow(
+      /\/ro\/galerie: the CSP is \d+ characters/,
+    );
   });
 
   it("produces the standard CSP hash format", () => {
