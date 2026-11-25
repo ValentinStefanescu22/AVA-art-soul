@@ -106,8 +106,10 @@ La fiecare deploy, CI-ul aplică singur schema (`migrations/`), apoi publică.
    - **After payment** → Don't show confirmation page → Redirect → `https://<site>/ro/multumim?atelier=<id-ul atelierului>`.
    Apoi dă-i lui Claude (sau scrie în `src/content/ateliere.ts`, la `stripe`) adresa linkului (`https://buy.stripe.com/…`) și ID-ul lui (`plink_…`).
 3. **Webhook** (Developers → Webhooks → Add endpoint): URL `https://<site>/api/stripe/webhook`, evenimente `checkout.session.completed` și `checkout.session.async_payment_succeeded`. Copiază **Signing secret** (`whsec_…`).
-4. **Cheie restricționată** (Developers → API keys → Create restricted key): doar **Payment Links: Write**. Copiaz-o (`rk_live_…`).
-5. Cele două chei merg **doar** în Cloudflare, nu în GitHub și nu în cod: Workers & Pages → `ava-art-soul` → Settings → Variables and Secrets → Add → tip **Secret**: `STRIPE_WEBHOOK_SECRET` și `STRIPE_SECRET_KEY`. Claude nu le vede.
+4. **Cheie restricționată** (Developers → API keys → **Create secret key** → permisiuni restricționate; Stripe a unificat cheile în 2026): totul pe None, doar **Payment Links: Write**. Copiaz-o (poate începe cu `sk_` sau `rk_`; contează permisiunile). Nu pune pe site cheia „Secret key” cu Full access.
+5. Cele două chei merg **doar** în Cloudflare, nu în GitHub și nu în cod: Workers & Pages → `ava-art-soul` → Settings → Variables and Secrets → Add → tip **Secret**: `STRIPE_WEBHOOK_SECRET` și `STRIPE_SECRET_KEY`. Claude nu le vede. Neapărat **Secret**, nu „Variable”: fiecare publicare din CI înlocuiește variabilele cu cele din `wrangler.jsonc` și ar șterge cheia (așa s-a pierdut prima dată `STRIPE_SECRET_KEY`, 24 nov 2026). Semn că merge: după o rezervare prin transfer, în Stripe → Developers → Logs apare `POST /v1/payment_links/plink_…` cu 200, iar limita linkului scade.
+
+Testat în sandbox pe 25 nov 2026: plata cu cardul (webhook, locul scade, Mulțumim), transferul (locul ținut, limita linkului scade), Plătit / Anulează pe `/admin`.
 
 Testează întâi în modul Test al Stripe (aceiași pași, cu cheile `…_test_…` și cardul 4242 4242 4242 4242), apoi refă pașii 2–5 în modul Live.
 

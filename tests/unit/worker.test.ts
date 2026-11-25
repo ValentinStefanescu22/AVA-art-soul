@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { ATELIERE } from "@/content/ateliere";
@@ -9,20 +9,27 @@ import {
   HOLD_MS,
   recordCardPayment,
   seatsLeft,
-  settleTransfer,
-  transfersHolding,
+  addManual,
+  settle,
+  takenOutsideStripe,
   type Db,
   type Stmt,
 } from "../../worker/bookings";
+import { adminPage } from "../../worker/admin";
 import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "../../worker/stripe";
 
 // E8: the payment Worker's logic, on Node's built-in SQLite with the real migration (D1 is SQLite too).
 
-const MIGRATION = readFileSync(path.resolve(import.meta.dirname, "../../migrations/0001_bookings.sql"), "utf8");
+// every migration, in order, like `wrangler d1 migrations apply`
+const DIR = path.resolve(import.meta.dirname, "../../migrations");
+const MIGRATIONS = readdirSync(DIR)
+  .filter((f) => f.endsWith(".sql"))
+  .sort()
+  .map((f) => readFileSync(path.join(DIR, f), "utf8"));
 
 function testDb(): Db {
   const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(MIGRATION);
+  for (const m of MIGRATIONS) sqlite.exec(m);
   const stmt = (sql: string, values: unknown[] = []): Stmt => {
     const s = sqlite.prepare(sql);
     const v = values as never[];
@@ -76,11 +83,11 @@ describe("seats (Worker + D1)", () => {
     const b = (await holdSeat(db, person, NOW, id()))!;
     expect(b).toMatchObject({ method: "transfer", status: "pending", amount_lei: craciun.priceLei, photo_consent: 1 });
     expect(b.expires_at).toBe(NOW + HOLD_MS);
-    expect(await transfersHolding(db, craciun.id, NOW)).toBe(1);
+    expect(await takenOutsideStripe(db, craciun.id, NOW)).toBe(1);
     const later = NOW + HOLD_MS + 1;
     expect((await seatsLeft(db, later))[craciun.id]).toBe(craciun.seats); // free even before the cron runs
     expect(await expireHolds(db, later)).toEqual([craciun.id]);
-    expect(await transfersHolding(db, craciun.id, later)).toBe(0);
+    expect(await takenOutsideStripe(db, craciun.id, later)).toBe(0);
   });
 
   it("never sells more seats than the workshop has", async () => {
@@ -100,11 +107,40 @@ describe("seats (Worker + D1)", () => {
     const db = testDb();
     const a = (await holdSeat(db, person, NOW, id()))!;
     const b = (await holdSeat(db, person, NOW, id()))!;
-    expect(await settleTransfer(db, a.id, "paid")).toMatchObject({ status: "paid", expires_at: null });
-    expect(await settleTransfer(db, b.id, "cancelled")).toMatchObject({ status: "cancelled" });
-    expect(await settleTransfer(db, a.id, "cancelled")).toBeNull(); // already settled
+    expect(await settle(db, a.id, "paid")).toMatchObject({ status: "paid", expires_at: null });
+    expect(await settle(db, b.id, "cancelled")).toMatchObject({ status: "cancelled" });
+    expect(await settle(db, a.id, "cancelled")).toBeNull(); // already settled
     const later = NOW + HOLD_MS + 1;
     expect((await seatsLeft(db, later))[craciun.id]).toBe(craciun.seats - 1); // the paid one stays taken
+  });
+
+  it("Alessia adds someone by hand: paid at once, counted outside Stripe, cancellable, never past the seats", async () => {
+    const db = testDb();
+    const m = (await addManual(db, { ...person, email: "", photoConsent: false }, NOW, id()))!;
+    expect(m).toMatchObject({ method: "manual", status: "paid", expires_at: null, amount_lei: craciun.priceLei });
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats - 1);
+    expect(await takenOutsideStripe(db, craciun.id, NOW + 10 * HOLD_MS)).toBe(1); // it never expires
+    expect(await settle(db, m.id, "paid")).toBeNull(); // only cancelling applies to it
+    expect(await settle(db, m.id, "cancelled")).toMatchObject({ status: "cancelled" });
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats);
+    for (let i = 0; i < craciun.seats; i++) expect(await addManual(db, person, NOW, id())).not.toBeNull();
+    expect(await addManual(db, person, NOW, id())).toBeNull();
+  });
+
+  it("a card payment can't be cancelled on Alessia's page (that's a refund in Stripe)", async () => {
+    const db = testDb();
+    const card = {
+      sessionId: "cs_9",
+      workshopId: craciun.id,
+      name: "C",
+      email: "c@x.ro",
+      phone: "",
+      photoConsent: false,
+      amountLei: 200,
+    };
+    await recordCardPayment(db, card, NOW, "card1");
+    expect(await settle(db, "card1", "cancelled")).toBeNull();
+    expect(await takenOutsideStripe(db, craciun.id, NOW)).toBe(0);
   });
 
   it("the same Stripe event twice records one payment", async () => {
@@ -121,6 +157,34 @@ describe("seats (Worker + D1)", () => {
     expect(await recordCardPayment(db, p, NOW, id())).toBe(true);
     expect(await recordCardPayment(db, p, NOW, id())).toBe(false);
     expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats - 1);
+  });
+});
+
+describe("migrations", () => {
+  it("0002 keeps the bookings already made when it widens the methods", () => {
+    const sqlite = new DatabaseSync(":memory:");
+    sqlite.exec(MIGRATIONS[0]!);
+    sqlite.exec(
+      `INSERT INTO bookings (id, workshop_id, method, status, name, email, amount_lei, created_at) VALUES ('x', 'w', 'card', 'paid', 'A', 'a@x.ro', 200, 1)`,
+    );
+    for (const m of MIGRATIONS.slice(1)) sqlite.exec(m);
+    expect(sqlite.prepare("SELECT id, method FROM bookings").all()).toEqual([{ id: "x", method: "card" }]);
+  });
+});
+
+describe("Alessia's page", () => {
+  it("offers adding someone to the workshops with seats left; a seat added by hand can only be cancelled", async () => {
+    const db = testDb();
+    const m = (await addManual(db, { ...person, name: "Ana <b>" }, NOW, "m1"))!;
+    const html = adminPage({ email: "a@x.ro", workshops: [craciun], left: { [craciun.id]: 7 }, bookings: [m] });
+    expect(html).toContain(`<option value="${craciun.id}">`);
+    expect(html).toContain("Ana &lt;b&gt;"); // escaped
+    expect(html).toContain("adăugat de tine");
+    expect(html).toContain('value="cancelled"');
+    expect(html).not.toContain('value="paid"');
+    expect(adminPage({ email: "a@x.ro", workshops: [craciun], left: { [craciun.id]: 0 }, bookings: [] })).not.toContain(
+      'name="action" value="add"',
+    );
   });
 });
 

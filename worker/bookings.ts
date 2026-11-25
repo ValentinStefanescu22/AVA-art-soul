@@ -1,4 +1,4 @@
-// The seats of the group workshops, in the D1 database (migrations/0001_bookings.sql). Pure logic over a small
+// The seats of the group workshops, in the D1 database (migrations/). Pure logic over a small
 // database interface, so tests run it on Node's built-in SQLite (tests/unit/worker-bookings.test.ts).
 import { ATELIERE, type Atelier } from "../src/content/ateliere";
 import { todayInBucharest } from "../src/lib/dates";
@@ -19,7 +19,8 @@ export const HOLD_MS = 48 * 60 * 60 * 1000; // a bank-transfer hold (CLAUDE.md, 
 export type Booking = {
   id: string;
   workshop_id: string;
-  method: "card" | "transfer";
+  /** manual: added by Alessia on her page (cash, a phone call, a message on Instagram). */
+  method: "card" | "transfer" | "manual";
   status: "paid" | "pending" | "expired" | "cancelled";
   name: string;
   email: string;
@@ -56,10 +57,10 @@ export async function seatsLeft(db: Db, now: number): Promise<Record<string, num
   );
 }
 
-/** Transfer holds still running for a workshop (they lower the Stripe link's limit). */
-export async function transfersHolding(db: Db, workshopId: string, now: number): Promise<number> {
+/** Seats taken without Stripe (transfer holds, manual bookings): they lower the Stripe link's limit. */
+export async function takenOutsideStripe(db: Db, workshopId: string, now: number): Promise<number> {
   const row = await db
-    .prepare(`SELECT COUNT(*) AS n FROM bookings WHERE workshop_id = ? AND method = 'transfer' AND ${TAKEN}`)
+    .prepare(`SELECT COUNT(*) AS n FROM bookings WHERE workshop_id = ? AND method != 'card' AND ${TAKEN}`)
     .bind(workshopId, now)
     .first<{ n: number }>();
   return row?.n ?? 0;
@@ -71,25 +72,43 @@ export type NewHold = { workshopId: string; name: string; email: string; phone: 
  * Holds a seat for a bank transfer, for 48 hours. One SQL statement checks the seats left and inserts, so two people
  * can't both take the last seat. Returns the booking, or null when the workshop is full (or unknown, or past).
  */
-export async function holdSeat(db: Db, h: NewHold, now: number, id: string): Promise<Booking | null> {
+export function holdSeat(db: Db, h: NewHold, now: number, id: string): Promise<Booking | null> {
+  return takeSeat(db, h, now, id, "transfer");
+}
+
+/** Alessia adds someone by hand on her page: the seat is taken and paid at once. Null when full (or unknown, past). */
+export function addManual(db: Db, h: NewHold, now: number, id: string): Promise<Booking | null> {
+  return takeSeat(db, h, now, id, "manual");
+}
+
+async function takeSeat(
+  db: Db,
+  h: NewHold,
+  now: number,
+  id: string,
+  method: "transfer" | "manual",
+): Promise<Booking | null> {
   const a = openWorkshops(now).find((w) => w.id === h.workshopId);
   if (!a || a.soldOut) return null;
+  const hold = method === "transfer";
   const { meta } = await db
     .prepare(
       `INSERT INTO bookings (id, workshop_id, method, status, name, email, phone, photo_consent, amount_lei, created_at, expires_at)
-       SELECT ?, ?, 'transfer', 'pending', ?, ?, ?, ?, ?, ?, ?
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
        WHERE (SELECT COUNT(*) FROM bookings WHERE workshop_id = ? AND ${TAKEN}) < ?`,
     )
     .bind(
       id,
       a.id,
+      method,
+      hold ? "pending" : "paid",
       h.name,
       h.email,
       h.phone,
       h.photoConsent ? 1 : 0,
       a.priceLei,
       now,
-      now + HOLD_MS,
+      hold ? now + HOLD_MS : null,
       a.id,
       now,
       a.seats,
@@ -125,13 +144,17 @@ export async function recordCardPayment(db: Db, p: CardPayment, now: number, id:
   return meta.changes === 1;
 }
 
-/** Alessia's buttons on her page: a transfer arrived (paid) or the person gave up (cancelled). Pending holds only. */
-export async function settleTransfer(db: Db, id: string, to: "paid" | "cancelled"): Promise<Booking | null> {
+/**
+ * Alessia's buttons on her page: a transfer arrived (paid) or the person gave up (cancelled), for pending transfer
+ * holds; and cancelling a seat she added by hand. Card payments are refunded in Stripe, not here.
+ */
+export async function settle(db: Db, id: string, to: "paid" | "cancelled"): Promise<Booking | null> {
   const { meta } = await db
     .prepare(
-      `UPDATE bookings SET status = ?, expires_at = NULL WHERE id = ? AND method = 'transfer' AND status = 'pending'`,
+      `UPDATE bookings SET status = ?, expires_at = NULL WHERE id = ?
+       AND ((method = 'transfer' AND status = 'pending') OR (? = 'cancelled' AND method = 'manual' AND status = 'paid'))`,
     )
-    .bind(to, id)
+    .bind(to, id, to)
     .run();
   if (meta.changes !== 1) return null;
   return db.prepare(`SELECT * FROM bookings WHERE id = ?`).bind(id).first<Booking>();

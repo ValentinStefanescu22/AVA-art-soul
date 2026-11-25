@@ -3,19 +3,20 @@
 //   GET  /api/locuri          seats left per upcoming group workshop (the site shows „Sold out” live)
 //   POST /api/rezervare       hold a seat for 48 hours, to be paid by bank transfer
 //   POST /api/stripe/webhook  Stripe confirms a card payment
-//   GET/POST /admin           Alessia's page (behind Cloudflare Access): transfers paid / cancelled
+//   GET/POST /admin           Alessia's page (behind Cloudflare Access): transfers paid / cancelled, seats added by hand
 // and once an hour (cron) it frees the transfer holds whose 48 hours have passed.
 import { accessEmail } from "./access";
 import { adminPage } from "./admin";
 import {
+  addManual,
   bookingsFor,
   expireHolds,
   holdSeat,
   openWorkshops,
   recordCardPayment,
   seatsLeft,
-  settleTransfer,
-  transfersHolding,
+  settle,
+  takenOutsideStripe,
   workshop,
   type Db,
 } from "./bookings";
@@ -46,11 +47,11 @@ const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =
   });
 const newId = () => crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase(); // also the transfer reference
 
-/** After a transfer hold changes, the Payment Link may sell only the seats not held. Never blocks the request. */
+/** After a seat taken outside Stripe changes, the Payment Link may sell only the rest. Never blocks the request. */
 async function syncLink(env: Env, workshopId: string, now: number) {
   const a = workshop(workshopId);
   if (!a?.stripe || !env.STRIPE_SECRET_KEY) return;
-  const holds = await transfersHolding(env.DB, a.id, now);
+  const holds = await takenOutsideStripe(env.DB, a.id, now);
   const paid = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM bookings WHERE workshop_id = ? AND method = 'card' AND status = 'paid'`,
   )
@@ -121,12 +122,32 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
     if (req.headers.get("Origin") !== new URL(req.url).origin) return new Response("Cerere refuzată.", { status: 403 });
     const form = await req.formData();
     const action = form.get("action");
+    const field = (k: string, max: number) =>
+      String(form.get(k) ?? "")
+        .trim()
+        .slice(0, max);
     if (action === "paid" || action === "cancelled") {
-      const b = await settleTransfer(env.DB, String(form.get("id") ?? ""), action);
+      const b = await settle(env.DB, field("id", 40), action);
       notice = b
         ? `${b.name}: ${action === "paid" ? "marcat plătit" : "anulat, locul s-a eliberat"}.`
-        : "Rezervarea nu mai așteaptă (poate a expirat).";
+        : "Înscrierea nu se mai poate schimba (poate a expirat).";
       if (b) ctx.waitUntil(syncLink(env, b.workshop_id, now).catch((e) => console.error(e)));
+    }
+    if (action === "add") {
+      const h = {
+        workshopId: field("workshop", 80),
+        name: field("name", 120),
+        email: field("email", 200),
+        phone: field("phone", 40),
+        photoConsent: form.get("photo") === "on",
+      };
+      if (!h.name || (h.email && !EMAIL.test(h.email))) {
+        notice = "Scrie numele (și un email corect, dacă îl ai).";
+      } else {
+        const b = await addManual(env.DB, h, now, newId());
+        notice = b ? `${b.name}: adăugat(ă), locul e ocupat.` : "Atelierul e plin, nu mai e niciun loc.";
+        if (b) ctx.waitUntil(syncLink(env, b.workshop_id, now).catch((e) => console.error(e)));
+      }
     }
   }
   const workshops = openWorkshops(now);
