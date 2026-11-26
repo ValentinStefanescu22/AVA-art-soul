@@ -223,13 +223,30 @@
   color: var(--color-ink2);
 }
 .done dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+.done dd > :first-child {
+  min-width: 0;
+}
 .mono {
   letter-spacing: 0.04em;
 }
-.note {
-  font-size: 14.5px;
+.ref {
+  color: var(--color-terra-d);
+}
+/* The one thing that must not be missed: a terracotta rule on the left, the text in full ink */
+.done > .note {
+  margin: 0;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--color-terra);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-wrap: pretty;
 }

@@ -80,7 +80,12 @@ export const LAYOUT_COPY = {
     consentBefore: "Sunt de acord să primesc emailuri de la AVA Art & Soul. Am citit ",
     consentLink: "Politica de confidențialitate",
     consentAfter: ".",
-    done: "Mulțumesc! Codul de 5% te așteaptă în email.",
+    // The thank-you with the 5% code (propus de Claude, de aprobat). `code` must match the promotion code in Stripe (Live).
+    done: "Mulțumesc! Codul tău de 5%:",
+    code: "BUNVENIT5",
+    doneNote: "Îl primești și pe email. Îl scrii la plata cu cardul, ca să primești reducerea.",
+    copyCode: "Copiază codul",
+    copied: "Copiat",
     // Error messages: propuse de Claude (20 nov 2026), de aprobat.
     errorEmail: "Scrie o adresă de email validă, de exemplu nume@exemplu.ro.",
     errorConsent: "Bifează acordul, ca să te putem abona.",

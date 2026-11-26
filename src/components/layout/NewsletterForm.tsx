@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { Button, type ButtonVariant } from "@/components/ui/Button";
+import { CopyButton } from "@/components/ui/CopyButton";
 import type { LAYOUT_COPY } from "@/content/ro/layout";
 import { subscribe, validateNewsletter, type NewsletterErrors } from "@/lib/newsletter";
+import c from "./coupon.module.css";
 import footer from "./footer.module.css";
 
 type Styles = Readonly<Record<string, string>>; // keys used: form, label, row, input, submit, consent, err, done
@@ -43,11 +45,18 @@ export function NewsletterForm({ id, copy, privacyHref, styles: s = footer, vari
     if (res.ok) window.dispatchEvent(new CustomEvent("ava:subscribed")); // the home pop-up stays closed after this
   }
 
+  // The 5% code right away (Vali, 26 nov 2026), not only in the welcome email: that one may land in spam, and many
+  // subscribe just before signing up for a workshop.
   if (status === "sent") {
     return (
-      <p className={s.done} role="status">
-        {copy.done}
-      </p>
+      <div role="status">
+        <p className={s.done}>{copy.done}</p>
+        <p className={c.code}>
+          <b>{copy.code}</b>
+          <CopyButton text={copy.code} label={copy.copyCode} copied={copy.copied} />
+        </p>
+        <p className={c.note}>{copy.doneNote}</p>
+      </div>
     );
   }
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowDown, Chevron } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { withTodos } from "@/components/ui/Todo";
 import type { GRUP_TRANSFER } from "@/content/ro/servicii/ateliere-de-grup";
 import { sendForm } from "@/lib/forms";
@@ -225,16 +226,38 @@ export function TicketActions(p: Props) {
                 <p>{T.done.text}</p>
                 <dl>
                   <dt>{T.done.amount}</dt>
-                  <dd>{done.amountLei} lei</dd>
+                  <dd>
+                    <span>{done.amountLei} lei</span>
+                    <CopyButton
+                      text={String(done.amountLei)}
+                      label={`${T.done.copy}: ${T.done.amount}`}
+                      copied={T.done.copied}
+                    />
+                  </dd>
                   <dt>{T.done.to}</dt>
-                  <dd>{p.bank.beneficiary}</dd>
+                  <dd>
+                    <span>{p.bank.beneficiary}</span>
+                    <CopyButton
+                      text={p.bank.beneficiary}
+                      label={`${T.done.copy}: ${T.done.to}`}
+                      copied={T.done.copied}
+                    />
+                  </dd>
                   <dt>{T.done.iban}</dt>
-                  <dd className={s.mono}>{withTodos(p.bank.iban)}</dd>
+                  <dd className={s.mono}>
+                    <span>{withTodos(p.bank.iban)}</span>
+                    <CopyButton text={p.bank.iban} label={`${T.done.copy}: ${T.done.iban}`} copied={T.done.copied} />
+                  </dd>
                   <dt>{T.done.bank}</dt>
                   <dd>{p.bank.name}</dd>
                   <dt>{T.done.reference}</dt>
                   <dd className={s.mono}>
-                    <b>{done.reference}</b>
+                    <b className={s.ref}>{done.reference}</b>
+                    <CopyButton
+                      text={done.reference}
+                      label={`${T.done.copy}: ${T.done.reference}`}
+                      copied={T.done.copied}
+                    />
                   </dd>
                   <dt>{T.done.until}</dt>
                   <dd>{until}</dd>

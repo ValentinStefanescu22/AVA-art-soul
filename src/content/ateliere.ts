@@ -76,7 +76,7 @@ export const ATELIERE: Atelier[] = [
     zone: "Strada Sfântul Elefterie 31, Cotroceni, sector 5",
     priceLei: 200,
     seats: 8,
-    soldOut: false,
+    soldOut: true,
     garland: true,
     // TEST link (Stripe sandbox, 24 nov 2026): replace with the Live one before launch
     stripe: { url: "https://book.stripe.com/test_fZufZa2l66uCdmL8bxbjW00", linkId: "plink_1UfJhT2V56zlfyvET7Qx3F5D" },
@@ -100,7 +100,7 @@ export const ATELIERE: Atelier[] = [
     // A partner place: its name and sector are fine on the site, the street is not.
     zone: "KINK coffee, sector 3",
     priceLei: 120,
-    seats: 8,
+    seats: 15,
     soldOut: false,
     garland: true,
     // TEST link (Stripe sandbox, 24 nov 2026): replace with the Live one before launch
@@ -124,7 +124,7 @@ export const ATELIERE: Atelier[] = [
       "În spiritul sărbătorilor: ceramică și pictură pe ceramică în același atelier, cu pauze de socializare și gustări.",
     zone: "Strada Sfântul Elefterie 31, Cotroceni, sector 5",
     priceLei: 200,
-    seats: 8,
+    seats: 6,
     soldOut: false,
     garland: true,
     // No Stripe link yet: „Mă înscriu” offers the bank transfer (or Contact, if the seats can't be read)

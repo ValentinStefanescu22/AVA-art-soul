@@ -14,6 +14,9 @@ import { Tickets } from "@/components/servicii/Tickets";
 import { ATELIERE } from "@/content/ateliere";
 import { COMP_OFERTA } from "@/content/ro/servicii/pentru-companii";
 import { offerFields, sendForm, validateOfferStep, type OfferInput } from "@/lib/forms";
+import { keepOpen } from "./open-workshop";
+
+keepOpen("2026-12-06-craciun"); // the examples below use it as an open workshop
 
 const params = Promise.resolve({ lang: "ro" });
 const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][] = [

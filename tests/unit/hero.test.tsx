@@ -5,6 +5,9 @@ import { AnnouncementStrip, stripDate } from "@/components/layout/AnnouncementSt
 import { imprint, springStep } from "@/components/home/HeroStamp";
 import { ATELIERE } from "@/content/ateliere";
 import { HERO } from "@/content/ro/home/hero";
+import { keepOpen } from "./open-workshop";
+
+keepOpen("2026-12-06-craciun"); // the examples below use it as an open workshop
 
 beforeEach(() => {
   // jsdom has neither observer; the stamp only needs them to exist

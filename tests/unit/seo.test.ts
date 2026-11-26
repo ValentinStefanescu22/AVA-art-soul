@@ -58,7 +58,7 @@ describe("structured data (JSON-LD)", () => {
   });
 
   it("a workshop is an Event with Bucharest times, price in lei and its seats state", () => {
-    const craciun = ATELIERE.find((a) => a.id === "2026-12-06-craciun")!;
+    const craciun = { ...ATELIERE.find((a) => a.id === "2026-12-06-craciun")!, soldOut: false };
     const ev = workshopEvent("ro", craciun);
     expect(ev).toMatchObject({
       "@type": "Event",

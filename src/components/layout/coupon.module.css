@@ -1,0 +1,26 @@
+/* The 5% code after subscribing: a dashed „coupon” in the colour of the text around it (light card or dark band). */
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 6px 8px 6px 16px;
+  border: 1.5px dashed color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 12px;
+}
+.code b {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+.code > button {
+  margin: -6px -4px -6px 0;
+}
+.note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.8;
+  text-wrap: pretty;
+}

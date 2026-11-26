@@ -74,6 +74,8 @@ export const GRUP_TRANSFER = {
     bank: "Banca",
     reference: "Detalii plată",
     until: "Până la",
+    copy: "Copiază",
+    copied: "Copiat",
     note: "Scrie neapărat codul la detaliile plății, ca să știu că e transferul tău.",
   },
   // The email Alessia receives (Web3Forms): always in Romanian, she reads it.

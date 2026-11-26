@@ -21,7 +21,18 @@ test("a ticket offers paying by bank transfer, checks the form, and shows where 
   await dialog.getByRole("button", { name: "Rezervă locul" }).click();
   await expect(dialog.getByRole("heading", { name: "Locul tău e rezervat" })).toBeVisible();
   await expect(dialog.getByText("120 lei")).toBeVisible();
-  await expect(dialog.getByText(/^[0-9A-F]{8}$/)).toBeVisible(); // the payment reference
+  const reference = (await dialog.getByText(/^[0-9A-F]{8}$/).textContent())!; // the payment reference
+  // one tap copies it for the banking app: a tick where the clipboard is allowed, else the code is selected
+  const copy = dialog.getByRole("button", { name: "Copiază: Detalii plată" });
+  await copy.click();
+  await expect
+    .poll(
+      async () => (await copy.getAttribute("data-ok")) !== null || (await page.evaluate(() => String(getSelection()))),
+    )
+    .toBeTruthy();
+  expect([true, reference]).toContain(
+    (await copy.getAttribute("data-ok")) !== null || (await page.evaluate(() => String(getSelection()))),
+  );
   expect(problems).toEqual([]);
 });
 

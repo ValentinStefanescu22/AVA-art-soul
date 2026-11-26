@@ -20,6 +20,7 @@ import {
 import { adminPage, bookingsCsv, participantsPage } from "../../worker/admin";
 import { markSeen, parseRequest, purgeRequests, recentRequests, saveRequest } from "../../worker/requests";
 import { cardPaymentFrom, syncLinkLimit, verifyStripeSignature } from "../../worker/stripe";
+import { keepOpen } from "./open-workshop";
 
 // E8: the payment Worker's logic, on Node's built-in SQLite with the real migration (D1 is SQLite too).
 
@@ -46,7 +47,7 @@ function testDb(): Db {
   return { prepare: (sql) => stmt(sql) };
 }
 
-const craciun = ATELIERE.find((a) => a.id === "2026-12-06-craciun")!;
+const craciun = keepOpen("2026-12-06-craciun");
 const NOW = Date.parse("2026-11-24T10:00:00Z");
 const person = {
   workshopId: craciun.id,

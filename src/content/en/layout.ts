@@ -60,7 +60,12 @@ export const LAYOUT_COPY = {
     consentBefore: "I agree to receive emails from AVA Art & Soul. I have read the ",
     consentLink: "Privacy policy",
     consentAfter: ".",
-    done: "Thank you! Your 5% code is waiting in your inbox.",
+    // The thank-you with the 5% code (Claude, to be checked). `code` must match the promotion code in Stripe (Live).
+    done: "Thank you! Your 5% code:",
+    code: "BUNVENIT5",
+    doneNote: "It’s in your inbox too. Enter it when you pay by card to get the discount.",
+    copyCode: "Copy the code",
+    copied: "Copied",
     // Error messages: propuse de Claude (20 nov 2026), de aprobat.
     errorEmail: "Please enter a valid email address, for example name@example.com.",
     errorConsent: "Please tick the box so we can subscribe you.",

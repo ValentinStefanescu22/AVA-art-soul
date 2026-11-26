@@ -5,6 +5,9 @@ import { Testimoniale } from "@/components/home/Testimoniale";
 import { dayList, storyLines, UrmatorulAtelier } from "@/components/home/UrmatorulAtelier";
 import { ATELIERE } from "@/content/ateliere";
 import { TESTIMONIALE } from "@/content/testimoniale";
+import { keepOpen } from "./open-workshop";
+
+keepOpen("2026-12-06-craciun"); // the examples below use it as an open workshop
 
 // A fake IntersectionObserver we can drive by hand: `show()` tells every live observer its elements are on screen.
 const live = new Set<{ cb: IntersectionObserverCallback; els: Set<Element> }>();

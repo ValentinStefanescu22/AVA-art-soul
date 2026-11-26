@@ -70,6 +70,8 @@ export const GRUP_TRANSFER = {
     bank: "Bank",
     reference: "Payment reference",
     until: "By",
+    copy: "Copy",
+    copied: "Copied",
     note: "Please include the code in the payment reference, so I know the transfer is yours.",
   },
   emailSubject: "Rezervare prin transfer: ",

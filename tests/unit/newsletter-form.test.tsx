@@ -50,7 +50,10 @@ describe("<NewsletterForm> (launch checklist 11, 12, 13)", () => {
     expect(submit()).toBeDisabled();
     expect(submit()).toHaveTextContent(copy.sending);
     finish({ ok: true });
-    expect(await screen.findByRole("status")).toHaveTextContent(copy.done);
+    const thanks = await screen.findByRole("status");
+    expect(thanks).toHaveTextContent(copy.done);
+    expect(thanks).toHaveTextContent("BUNVENIT5"); // the 5% code right away, not only by email
+    expect(screen.getByRole("button", { name: copy.copyCode })).toBeInTheDocument();
   });
 
   it("keeps what you typed and lets you try again after a network error", async () => {
