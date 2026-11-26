@@ -78,8 +78,8 @@ export const ATELIERE: Atelier[] = [
     seats: 8,
     soldOut: true,
     garland: true,
-    // TEST link (Stripe sandbox, 24 nov 2026): replace with the Live one before launch
-    stripe: { url: "https://book.stripe.com/test_fZufZa2l66uCdmL8bxbjW00", linkId: "plink_1UfJhT2V56zlfyvET7Qx3F5D" },
+    // Sold out before Stripe went Live (26 nov 2026): no card link
+    stripe: null,
     // en: Claude, to be checked by Alessia
     en: {
       title: "Christmas-themed workshop",
@@ -103,8 +103,8 @@ export const ATELIERE: Atelier[] = [
     seats: 15,
     soldOut: false,
     garland: true,
-    // TEST link (Stripe sandbox, 24 nov 2026): replace with the Live one before launch
-    stripe: { url: "https://book.stripe.com/test_9B64gs0cY8CKfuTfDZbjW01", linkId: "plink_1UfJmj2V56zlfyvE9j2ELmeE" },
+    // Stripe Live (26 nov 2026)
+    stripe: { url: "https://book.stripe.com/9B64gs0cY8CKfuTfDZbjW01", linkId: "plink_1Ug3kZ2V56zlfyvEwRReEPkz" },
     // en: Claude, to be checked by Alessia
     en: {
       title: "Vision Board workshop “New Year Better Me”",
@@ -127,8 +127,8 @@ export const ATELIERE: Atelier[] = [
     seats: 6,
     soldOut: false,
     garland: true,
-    // No Stripe link yet: „Mă înscriu” offers the bank transfer (or Contact, if the seats can't be read)
-    stripe: null,
+    // Stripe Live (26 nov 2026)
+    stripe: { url: "https://book.stripe.com/fZufZa2l66uCdmL8bxbjW00", linkId: "plink_1Ug3gu2V56zlfyvEcRwYmI1M" },
     // en: Claude, to be checked by Alessia
     en: {
       title: "Christmas-themed workshop",

@@ -16,7 +16,9 @@ import { COMP_OFERTA } from "@/content/ro/servicii/pentru-companii";
 import { offerFields, sendForm, validateOfferStep, type OfferInput } from "@/lib/forms";
 import { keepOpen } from "./open-workshop";
 
-keepOpen("2026-12-06-craciun"); // the examples below use it as an open workshop
+// the examples below: 6 December open and paid by card, 18 December by bank transfer only
+keepOpen("2026-12-06-craciun", { stripe: { url: "https://buy.stripe.com/test_x", linkId: "plink_test" } });
+keepOpen("2026-12-18-craciun", { stripe: null });
 
 const params = Promise.resolve({ lang: "ro" });
 const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][] = [
