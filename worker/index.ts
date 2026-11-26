@@ -86,9 +86,10 @@ async function reserve(req: Request, env: Env, ctx: Ctx, now: number): Promise<R
     name: str("name", 120),
     email: str("email", 200),
     phone: str("phone", 40),
+    address: str("address", 300),
     photoConsent: b.photoConsent === true,
   };
-  if (!h.name || !EMAIL.test(h.email) || !h.phone || b.terms !== true)
+  if (!h.name || !EMAIL.test(h.email) || !h.phone || !h.address || b.terms !== true)
     return json({ ok: false, reason: "invalid" }, 400);
   const booking = await holdSeat(env.DB, h, now, newId());
   if (!booking) return json({ ok: false, reason: "full" }, 409);
@@ -173,6 +174,7 @@ async function admin(req: Request, env: Env, ctx: Ctx, now: number): Promise<Res
         name: field("name", 120),
         email: field("email", 200),
         phone: field("phone", 40),
+        address: field("address", 300),
         photoConsent: form.get("photo") === "on",
       };
       if (!h.name || (h.email && !EMAIL.test(h.email))) {

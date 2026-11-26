@@ -53,6 +53,7 @@ const person = {
   name: "Ana Pop",
   email: "ana@example.ro",
   phone: "0700000000",
+  address: "Str. Lalelelor 1, București",
   photoConsent: true,
 };
 let n = 0;
@@ -72,6 +73,7 @@ describe("seats (Worker + D1)", () => {
         name: "B",
         email: "b@x.ro",
         phone: "",
+        address: "",
         photoConsent: false,
         amountLei: 200,
       },
@@ -138,6 +140,7 @@ describe("seats (Worker + D1)", () => {
       name: "C",
       email: "c@x.ro",
       phone: "",
+      address: "",
       photoConsent: false,
       amountLei: 200,
     };
@@ -154,6 +157,7 @@ describe("seats (Worker + D1)", () => {
       name: "C",
       email: "c@x.ro",
       phone: "",
+      address: "",
       photoConsent: false,
       amountLei: 200,
     };
@@ -270,7 +274,8 @@ describe("the day-of list, the archive and the table for Excel", () => {
     const db = testDb();
     await addManual(db, { ...person, name: "=HYPERLINK(1)", phone: "+40 700" }, NOW, "m1");
     const csv = bookingsCsv(await bookingsFor(db, [craciun.id]));
-    expect(csv.startsWith("\uFEFFNume;Email;Telefon;Acord foto")).toBe(true);
+    expect(csv.startsWith("\uFEFFNume;Email;Telefon;Adresa de facturare;Acord foto")).toBe(true);
+    expect(csv).toContain(";Str. Lalelelor 1, București;");
     expect(csv).toContain("'=HYPERLINK(1);");
     expect(csv).toContain(";'+40 700;");
   });
@@ -328,7 +333,12 @@ describe("reading a paid Checkout Session", () => {
     payment_link: "plink_test_craciun",
     payment_status: "paid",
     amount_total: 20000,
-    customer_details: { name: "Ana Pop", email: "ana@example.ro", phone: "+40700000000" },
+    customer_details: {
+      name: "Ana Pop",
+      email: "ana@example.ro",
+      phone: "+40700000000",
+      address: { line1: "Str. Lalelelor 1", line2: null, postal_code: "010101", city: "București", country: "RO" },
+    },
     custom_fields: [{ key: "acordfoto", dropdown: { value: "da" } }],
   };
 
@@ -339,6 +349,7 @@ describe("reading a paid Checkout Session", () => {
       name: "Ana Pop",
       email: "ana@example.ro",
       phone: "+40700000000",
+      address: "Str. Lalelelor 1, 010101 București, RO",
       photoConsent: true,
       amountLei: 200,
     });

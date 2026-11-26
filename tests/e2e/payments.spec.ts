@@ -16,6 +16,7 @@ test("a ticket offers paying by bank transfer, checks the form, and shows where 
   await dialog.getByLabel("Nume și prenume").fill("Test E2E");
   await dialog.getByLabel("Email").fill("test@example.ro");
   await dialog.getByLabel("Telefon").fill("0700000000");
+  await dialog.getByLabel("Adresa de facturare").fill("Str. Lalelelor 1, București");
   await dialog.locator('input[name="terms"]').check();
   await dialog.getByRole("button", { name: "Rezervă locul" }).click();
   await expect(dialog.getByRole("heading", { name: "Locul tău e rezervat" })).toBeVisible();

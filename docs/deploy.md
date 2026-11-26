@@ -100,6 +100,7 @@ La fiecare deploy, CI-ul aplică singur schema (`migrations/`), apoi publică.
 1. Alessia își face contul (stripe.com, cu verificarea identității) și leagă contul ING Business al PFA-ului.
 2. **Pentru fiecare atelier, un Payment Link** (Product catalog → produs cu prețul în RON, apoi Payment Links → New):
    - **Limit the number of payments** = numărul de locuri;
+   - **Collect customers' addresses** → **Billing addresses only** (adresa pentru factura din Oblio; apare pe pagina Alessiei și în tabelul pentru Excel);
    - **Collect customers' phone numbers** pornit; **Require customers to accept your terms of service** pornit (link spre pagina „Înscriere, plată și anulare”);
    - **Add custom field** → Dropdown, cheia `acordfoto`, etichetă „Accept să apar în fotografiile de la atelier”, opțiuni `da` / `nu`;
    - **Allow promotion codes** pornit (codul de 5% din emailul de bun venit);

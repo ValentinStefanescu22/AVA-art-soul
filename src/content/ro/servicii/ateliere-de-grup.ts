@@ -49,6 +49,7 @@ export const GRUP_TRANSFER = {
   name: "Nume și prenume",
   email: "Email",
   phone: "Telefon",
+  address: "Adresa de facturare", // propus de Claude, de aprobat
   terms: ["Am citit ", "regulile de înscriere, plată și anulare", " și sunt de acord cu ele."],
   photo: "Sunt de acord să apar în fotografiile de la atelier (opțional).",
   submit: "Rezervă locul",
@@ -58,6 +59,7 @@ export const GRUP_TRANSFER = {
     name: "Scrie-mi numele tău.",
     email: "Scrie o adresă de email validă, de exemplu nume@exemplu.ro.",
     phone: "Lasă-mi un număr de telefon, în caz că trebuie să te anunț ceva.",
+    address: "Scrie adresa pentru factură: stradă, număr, oraș.",
     terms: "Bifează acordul, ca să-ți pot ține locul.",
     full: "Între timp s-au ocupat toate locurile. Te aștept la următorul atelier!",
     busy: "Prea multe încercări într-un minut. Mai încearcă puțin mai târziu.",

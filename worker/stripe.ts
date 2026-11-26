@@ -46,9 +46,21 @@ type Session = {
   payment_link: string | null;
   payment_status: string;
   amount_total: number | null;
-  customer_details: { name: string | null; email: string | null; phone: string | null } | null;
+  customer_details: {
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+    address?: Partial<Record<"line1" | "line2" | "postal_code" | "city" | "state" | "country", string | null>> | null;
+  } | null;
   custom_fields?: { key: string; dropdown?: { value: string | null } | null }[];
 };
+
+/** Stripe's billing address on one line, for the invoice: „Str. X 1, 010101 București, B, RO”. */
+function addressLine(a: NonNullable<Session["customer_details"]>["address"]): string {
+  if (!a) return "";
+  const city = [a.postal_code, a.city].filter(Boolean).join(" ");
+  return [a.line1, a.line2, city, a.state, a.country].filter(Boolean).join(", ");
+}
 
 /** The photo-consent custom field on the Payment Link: key "acordfoto", a dropdown whose value "da" means yes. */
 export const PHOTO_FIELD = "acordfoto";
@@ -72,6 +84,7 @@ export function cardPaymentFrom(event: { type: string; data: { object: Session }
     name: s.customer_details?.name ?? "",
     email: s.customer_details?.email ?? "",
     phone: s.customer_details?.phone ?? "",
+    address: addressLine(s.customer_details?.address),
     photoConsent: consent === "da",
     amountLei: s.amount_total !== null ? Math.round(s.amount_total / 100) : a.priceLei,
   };

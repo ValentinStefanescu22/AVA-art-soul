@@ -45,6 +45,7 @@ export const GRUP_TRANSFER = {
   name: "Full name",
   email: "Email",
   phone: "Phone",
+  address: "Billing address", // Claude, to be checked
   terms: ["I’ve read the ", "booking, payment and cancellation rules", " and I agree to them."],
   photo: "I’m happy to appear in photos from the workshop (optional).",
   submit: "Book my seat",
@@ -54,6 +55,7 @@ export const GRUP_TRANSFER = {
     name: "Please tell me your name.",
     email: "Please enter a valid email address, e.g. name@example.com.",
     phone: "Please leave a phone number, in case I need to let you know something.",
+    address: "Please write the address for the invoice: street, number, city.",
     terms: "Please tick the box so I can hold your seat.",
     full: "All the seats have just gone. I hope to see you at the next workshop!",
     busy: "Too many tries in a minute. Please try again a little later.",

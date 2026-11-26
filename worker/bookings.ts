@@ -25,6 +25,8 @@ export type Booking = {
   name: string;
   email: string;
   phone: string;
+  /** Billing address, for the invoice; '' when not given. */
+  address: string;
   photo_consent: number;
   amount_lei: number;
   created_at: number;
@@ -66,7 +68,14 @@ export async function takenOutsideStripe(db: Db, workshopId: string, now: number
   return row?.n ?? 0;
 }
 
-export type NewHold = { workshopId: string; name: string; email: string; phone: string; photoConsent: boolean };
+export type NewHold = {
+  workshopId: string;
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  photoConsent: boolean;
+};
 
 /**
  * Holds a seat for a bank transfer, for 48 hours. One SQL statement checks the seats left and inserts, so two people
@@ -93,8 +102,8 @@ async function takeSeat(
   const hold = method === "transfer";
   const { meta } = await db
     .prepare(
-      `INSERT INTO bookings (id, workshop_id, method, status, name, email, phone, photo_consent, amount_lei, created_at, expires_at)
-       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+      `INSERT INTO bookings (id, workshop_id, method, status, name, email, phone, address, photo_consent, amount_lei, created_at, expires_at)
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
        WHERE (SELECT COUNT(*) FROM bookings WHERE workshop_id = ? AND ${TAKEN}) < ?`,
     )
     .bind(
@@ -105,6 +114,7 @@ async function takeSeat(
       h.name,
       h.email,
       h.phone,
+      h.address,
       h.photoConsent ? 1 : 0,
       a.priceLei,
       now,
@@ -124,6 +134,7 @@ export type CardPayment = {
   name: string;
   email: string;
   phone: string;
+  address: string;
   photoConsent: boolean;
   amountLei: number;
 };
@@ -135,11 +146,11 @@ export type CardPayment = {
 export async function recordCardPayment(db: Db, p: CardPayment, now: number, id: string): Promise<boolean> {
   const { meta } = await db
     .prepare(
-      `INSERT INTO bookings (id, workshop_id, method, status, name, email, phone, photo_consent, amount_lei, created_at, stripe_session)
-       VALUES (?, ?, 'card', 'paid', ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO bookings (id, workshop_id, method, status, name, email, phone, address, photo_consent, amount_lei, created_at, stripe_session)
+       VALUES (?, ?, 'card', 'paid', ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (stripe_session) DO NOTHING`,
     )
-    .bind(id, p.workshopId, p.name, p.email, p.phone, p.photoConsent ? 1 : 0, p.amountLei, now, p.sessionId)
+    .bind(id, p.workshopId, p.name, p.email, p.phone, p.address, p.photoConsent ? 1 : 0, p.amountLei, now, p.sessionId)
     .run();
   return meta.changes === 1;
 }

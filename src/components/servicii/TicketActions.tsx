@@ -27,7 +27,7 @@ type Props = {
   /** BCP 47 tag for the deadline's date and time („ro-RO”, „en-GB”). */
   dateTag: string;
 };
-type Field = "name" | "email" | "phone" | "terms";
+type Field = "name" | "email" | "phone" | "address" | "terms";
 type Done = { reference: string; amountLei: number; expiresAt: number };
 
 /**
@@ -91,6 +91,7 @@ export function TicketActions(p: Props) {
       name: String(d.get("name") ?? "").trim(),
       email: String(d.get("email") ?? "").trim(),
       phone: String(d.get("phone") ?? "").trim(),
+      address: String(d.get("address") ?? "").trim(),
       terms: d.get("terms") === "on",
       photoConsent: d.get("photo") === "on",
       botcheck: d.get("botcheck") === "on",
@@ -99,9 +100,10 @@ export function TicketActions(p: Props) {
     if (!v.name) found.name = T.errors.name;
     if (!EMAIL.test(v.email)) found.email = T.errors.email;
     if (!v.phone) found.phone = T.errors.phone;
+    if (!v.address) found.address = T.errors.address;
     if (!v.terms) found.terms = T.errors.terms;
     setErrors(found);
-    const first = (["name", "email", "phone", "terms"] as Field[]).find((f) => found[f]);
+    const first = (["name", "email", "phone", "address", "terms"] as Field[]).find((f) => found[f]);
     if (first) return form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
 
     setSending(true);
@@ -131,6 +133,7 @@ export function TicketActions(p: Props) {
           Nume: v.name,
           email: v.email,
           Telefon: v.phone,
+          "Adresa de facturare": v.address,
           "Acord foto": v.photoConsent ? "da" : "nu",
           "Suma (lei)": String(data.amountLei ?? ""),
           // one tap from the email to her page, where she marks it paid once the money arrives
@@ -265,6 +268,14 @@ export function TicketActions(p: Props) {
                   {...described("phone")}
                 />
                 {err("phone")}
+                <label htmlFor={`${p.workshopId}-address`}>{T.address}</label>
+                <input
+                  id={`${p.workshopId}-address`}
+                  name="address"
+                  autoComplete="street-address"
+                  {...described("address")}
+                />
+                {err("address")}
                 <div className={s.check}>
                   <input id={`${p.workshopId}-terms`} name="terms" type="checkbox" {...described("terms")} />
                   <label htmlFor={`${p.workshopId}-terms`}>

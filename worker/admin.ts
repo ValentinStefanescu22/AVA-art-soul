@@ -48,6 +48,7 @@ function row(b: Booking): string {
     <div class="m">${[
       b.email && `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>`,
       b.phone && `<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`,
+      b.address && esc(b.address),
       `acord foto: ${b.photo_consent ? "da" : "nu"}`,
     ]
       .filter(Boolean)
@@ -74,6 +75,7 @@ function addForm(workshops: Atelier[], left: Record<string, number>): string {
       <label for="a-n">Nume și prenume</label><input id="a-n" name="name" required autocomplete="off">
       <label for="a-p">Telefon (opțional)</label><input id="a-p" name="phone" type="tel" autocomplete="off">
       <label for="a-e">Email (opțional)</label><input id="a-e" name="email" type="email" autocomplete="off">
+      <label for="a-a">Adresa de facturare (opțional)</label><input id="a-a" name="address" autocomplete="off">
       <label class="chk"><input name="photo" type="checkbox"> Acord foto</label>
       <button>Adaugă, e plătit</button>
     </form>
@@ -261,12 +263,24 @@ export function bookingsCsv(bookings: Booking[]): string {
     expired: "expirat",
     cancelled: "anulat",
   };
-  const head = ["Nume", "Email", "Telefon", "Acord foto", "Plată", "Stare", "Sumă (lei)", "Înscris la", "Referință"];
+  const head = [
+    "Nume",
+    "Email",
+    "Telefon",
+    "Adresa de facturare",
+    "Acord foto",
+    "Plată",
+    "Stare",
+    "Sumă (lei)",
+    "Înscris la",
+    "Referință",
+  ];
   const rows = bookings.map((b) =>
     [
       b.name,
       b.email,
       b.phone,
+      b.address,
       b.photo_consent ? "da" : "nu",
       PAID_BY[b.method],
       STATUS_CSV[b.status],
