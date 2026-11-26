@@ -1,5 +1,5 @@
 // Alessia's page (/admin): the upcoming group workshops, who signed up, the bank transfers waiting for her „Plătit” or
-// „Anulează”, a form to add someone by hand (cash, a phone call, Instagram) and the copies of the form messages. Plain HTML made by the Worker (not
+// „Anulează”, „Eliberează locul” for a card seat refunded in Stripe, a form to add someone by hand (cash, a phone call, Instagram) and the copies of the form messages. Plain HTML made by the Worker (not
 // part of the static site), readable on her iPhone.
 import type { Atelier } from "../src/content/ateliere";
 import { dateParts } from "../src/lib/dates";
@@ -34,13 +34,19 @@ const METHOD: Record<Booking["method"], (b: Booking) => string> = {
 function row(b: Booking): string {
   const pending = b.status === "pending";
   const manual = b.method === "manual" && b.status === "paid";
-  const actions =
-    pending || manual
-      ? `<form method="post" class="act">
-           <input type="hidden" name="id" value="${esc(b.id)}">
-           ${pending ? `<button name="action" value="paid">Plătit</button>` : ""}
-           <button name="action" value="cancelled" class="ghost">Anulează</button>
-         </form>`
+  const card = b.method === "card" && b.status === "paid";
+  const form = (buttons: string) =>
+    `<form method="post" class="act"><input type="hidden" name="id" value="${esc(b.id)}">${buttons}</form>`;
+  // a card seat is freed only after a second tap, with what to do in Stripe first: it can't be undone here
+  const actions = card
+    ? `<details class="free"><summary>Eliberează locul</summary>
+         <p class="m">Banii nu se întorc de aici: fă întâi refund în Stripe, dacă e cazul (sau mută persoana la alt atelier).</p>
+         ${form(`<button name="action" value="cancelled" class="ghost">Da, eliberează locul</button>`)}
+       </details>`
+    : pending || manual
+      ? form(
+          `${pending ? `<button name="action" value="paid">Plătit</button>` : ""}<button name="action" value="cancelled" class="ghost">Anulează</button>`,
+        )
       : "";
   const until = b.status === "pending" && b.expires_at ? ` · până la ${when(b.expires_at)}` : "";
   return `<li class="${b.status}">
@@ -122,6 +128,7 @@ ul{list-style:none;padding:0;margin:12px 0}
 li{background:#FBF7F1;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 0 0 1px rgb(58 42 32/.08)}
 li.pending{box-shadow:0 0 0 2px #9C472C}li.expired,li.cancelled{opacity:.6}
 .act{display:flex;gap:8px;margin-top:10px}
+.free summary{min-height:44px;display:inline-flex;align-items:center;font-size:15px;color:#9C472C;cursor:pointer}
 button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#2F5E50;color:#fff;font:600 15px system-ui}
 button.ghost{background:transparent;color:#3A2A20;box-shadow:inset 0 0 0 1px #3A2A20}
 .notice{background:#E6EFE9;border-radius:12px;padding:10px 14px}

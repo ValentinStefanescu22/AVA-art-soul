@@ -132,7 +132,7 @@ describe("seats (Worker + D1)", () => {
     expect(await addManual(db, person, NOW, id())).toBeNull();
   });
 
-  it("a card payment can't be cancelled on Alessia's page (that's a refund in Stripe)", async () => {
+  it("a card seat can be freed on Alessia's page (after a refund in Stripe), but not marked paid again", async () => {
     const db = testDb();
     const card = {
       sessionId: "cs_9",
@@ -145,7 +145,11 @@ describe("seats (Worker + D1)", () => {
       amountLei: 200,
     };
     await recordCardPayment(db, card, NOW, "card1");
-    expect(await settle(db, "card1", "cancelled")).toBeNull();
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats - 1);
+    expect(await settle(db, "card1", "paid")).toBeNull();
+    expect((await settle(db, "card1", "cancelled"))?.status).toBe("cancelled");
+    expect((await seatsLeft(db, NOW))[craciun.id]).toBe(craciun.seats);
+    expect(await settle(db, "card1", "cancelled")).toBeNull(); // twice: nothing more to free
     expect(await takenOutsideStripe(db, craciun.id, NOW)).toBe(0);
   });
 
@@ -198,6 +202,23 @@ describe("Alessia's page", () => {
     expect(
       adminPage({ email: "a@x.ro", workshops: [craciun], left: { [craciun.id]: 0 }, bookings: [], requests: [] }),
     ).not.toContain('name="action" value="add"');
+  });
+
+  it("frees a card seat only behind a second tap, with the reminder to refund in Stripe first", async () => {
+    const db = testDb();
+    const p = { ...person, sessionId: "cs_1", amountLei: 200 };
+    await recordCardPayment(db, p, NOW, "c1");
+    const html = adminPage({
+      email: "a@x.ro",
+      workshops: [craciun],
+      left: { [craciun.id]: 7 },
+      bookings: await bookingsFor(db, [craciun.id]),
+      requests: [],
+    });
+    expect(html).toContain("<summary>Eliberează locul</summary>");
+    expect(html).toContain("refund în Stripe");
+    expect(html).toContain('value="cancelled" class="ghost">Da, eliberează locul');
+    expect(html).not.toContain('value="paid"');
   });
 });
 
@@ -372,12 +393,19 @@ describe("the Payment Link's limit follows the transfer holds", () => {
   }) as unknown as typeof fetch;
 
   it("lowers the limit by the holds, and switches the link off when the card seats are gone", async () => {
-    const base = { linkId: "plink_1", seats: 8, secretKey: "rk_test" };
+    const base = { linkId: "plink_1", seats: 8, cardFreed: 0, secretKey: "rk_test" };
     expect(await syncLinkLimit({ ...base, holds: 2, cardPaid: 3 }, fakeFetch)).toEqual({ active: true, limit: 6 });
     expect(calls.at(-1)!.url).toBe("https://api.stripe.com/v1/payment_links/plink_1");
     expect(decodeURIComponent(calls.at(-1)!.body)).toContain("restrictions[completed_sessions][limit]=6");
     expect(await syncLinkLimit({ ...base, holds: 3, cardPaid: 5 }, fakeFetch)).toEqual({ active: false });
     expect(calls.at(-1)!.body).toBe("active=false");
+  });
+
+  it("gives back to the link the card seats Alessia freed (Stripe still counts their checkouts)", async () => {
+    const base = { linkId: "plink_1", seats: 8, holds: 0, secretKey: "rk_test" };
+    // 8 seats, 8 card checkouts, 1 refunded and freed: one seat open again, so Stripe must allow a 9th checkout
+    expect(await syncLinkLimit({ ...base, cardPaid: 7, cardFreed: 1 }, fakeFetch)).toEqual({ active: true, limit: 9 });
+    expect(await syncLinkLimit({ ...base, cardPaid: 8, cardFreed: 1 }, fakeFetch)).toEqual({ active: false });
   });
 });
 

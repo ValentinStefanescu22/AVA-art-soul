@@ -157,13 +157,14 @@ export async function recordCardPayment(db: Db, p: CardPayment, now: number, id:
 
 /**
  * Alessia's buttons on her page: a transfer arrived (paid) or the person gave up (cancelled), for pending transfer
- * holds; and cancelling a seat she added by hand. Card payments are refunded in Stripe, not here.
+ * holds; and freeing a paid seat she added by hand or one paid by card (after she refunds it in Stripe, or moves the
+ * person to another workshop: the money itself is handled in Stripe, not here).
  */
 export async function settle(db: Db, id: string, to: "paid" | "cancelled"): Promise<Booking | null> {
   const { meta } = await db
     .prepare(
       `UPDATE bookings SET status = ?, expires_at = NULL WHERE id = ?
-       AND ((method = 'transfer' AND status = 'pending') OR (? = 'cancelled' AND method = 'manual' AND status = 'paid'))`,
+       AND ((method = 'transfer' AND status = 'pending') OR (? = 'cancelled' AND method IN ('manual', 'card') AND status = 'paid'))`,
     )
     .bind(to, id, to)
     .run();

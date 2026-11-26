@@ -56,16 +56,18 @@ async function syncLink(env: Env, workshopId: string, now: number) {
   const a = workshop(workshopId);
   if (!a?.stripe || !env.STRIPE_SECRET_KEY) return;
   const holds = await takenOutsideStripe(env.DB, a.id, now);
-  const paid = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM bookings WHERE workshop_id = ? AND method = 'card' AND status = 'paid'`,
+  const card = await env.DB.prepare(
+    `SELECT SUM(status = 'paid') AS paid, SUM(status = 'cancelled') AS freed
+     FROM bookings WHERE workshop_id = ? AND method = 'card'`,
   )
     .bind(a.id)
-    .first<{ n: number }>();
+    .first<{ paid: number | null; freed: number | null }>();
   await syncLinkLimit({
     linkId: a.stripe.linkId,
     seats: a.seats,
     holds,
-    cardPaid: paid?.n ?? 0,
+    cardPaid: card?.paid ?? 0,
+    cardFreed: card?.freed ?? 0,
     secretKey: env.STRIPE_SECRET_KEY,
   });
 }

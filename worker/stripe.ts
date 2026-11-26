@@ -93,15 +93,16 @@ export function cardPaymentFrom(event: { type: string; data: { object: Session }
 /**
  * Keeps a workshop's Payment Link in step with the seats: card buyers may take `seats` minus the transfer holds.
  * When that is no more than the card payments already made, the link is switched off (Stripe then shows „no longer
- * available”); otherwise it is on, with that limit. Returns what was sent, for the log.
+ * available”); otherwise it is on, with that limit. Stripe's limit counts every checkout ever completed on the link,
+ * refunded ones too, so card seats Alessia freed on her page are added back (`cardFreed`). Returns what was sent.
  */
 export async function syncLinkLimit(
-  opts: { linkId: string; seats: number; holds: number; cardPaid: number; secretKey: string },
+  opts: { linkId: string; seats: number; holds: number; cardPaid: number; cardFreed: number; secretKey: string },
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ active: boolean; limit?: number }> {
-  const limit = opts.seats - opts.holds;
+  const limit = opts.seats - opts.holds + opts.cardFreed;
   const body = new URLSearchParams();
-  const active = limit > opts.cardPaid;
+  const active = opts.seats - opts.holds > opts.cardPaid;
   body.set("active", String(active));
   if (active) body.set("restrictions[completed_sessions][limit]", String(limit));
   const res = await fetchImpl(`https://api.stripe.com/v1/payment_links/${encodeURIComponent(opts.linkId)}`, {
