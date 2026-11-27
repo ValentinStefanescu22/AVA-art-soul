@@ -25,7 +25,7 @@ const PAGES: [string, (p: { params: typeof params }) => Promise<ReactElement>][]
   ["Ateliere de grup", AteliereDeGrup],
   ["Pentru companii", PentruCompanii],
   ["Consiliere 1:1", Consiliere],
-  ["Atelier privat 1:1", AtelierPrivat],
+  ["Dezvoltare prin artă", AtelierPrivat],
   ["Retreaturi", Retreaturi],
   ["Pentru școli și copii", ScoliCopii],
 ];
@@ -34,12 +34,35 @@ describe("the service pages", () => {
   it("Consiliere: the session types choose the Cal.com calendar, with a direct link as a fallback", async () => {
     render(await Consiliere({ params }));
     const types = within(screen.getByRole("group", { name: "Ședințele" })).getAllByRole("button");
-    expect(types.map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+    expect(types.map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false", "false"]);
     const link = screen.getByRole("link", { name: "Programează-te direct pe cal.com" });
     expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/discutie-de-cunoastere");
     await userEvent.click(types[1]!);
     expect(types[1]).toHaveAttribute("aria-pressed", "true");
-    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/sedinta-de-consiliere");
+    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/sedinta-de-consiliere-60");
+  });
+
+  it("Dezvoltare prin artă: adults and children, 1 to 3 in all, pick the Cal.com type for that mix and its price", async () => {
+    render(await AtelierPrivat({ params }));
+    const party = screen.getByRole("group", { name: "Cine vine" });
+    const link = screen.getByRole("link", { name: "Programează-te direct pe cal.com" });
+    const sum = within(party).getByRole("status");
+    const btn = (n: string) => within(party).getByRole("button", { name: n });
+    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/dezvoltare-prin-arta-1-adult");
+    expect(sum).toHaveTextContent("1 adult250 lei");
+    expect(btn("Mai puțin: Adulți")).toHaveAttribute("aria-disabled", "true"); // never 0 people
+    await userEvent.click(btn("Mai mult: Copii și adolescenți"));
+    await userEvent.click(btn("Mai mult: Adulți"));
+    expect(sum).toHaveTextContent("2 adulți, 1 copil720 lei");
+    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/dezvoltare-prin-arta-2-adulti-1-copil");
+    expect(btn("Mai mult: Adulți")).toHaveAttribute("aria-disabled", "true"); // 3 at most
+    await userEvent.click(btn("Mai mult: Adulți"));
+    expect(sum).toHaveTextContent("2 adulți, 1 copil720 lei");
+    await userEvent.click(btn("Mai puțin: Adulți"));
+    await userEvent.click(btn("Mai puțin: Adulți"));
+    await userEvent.click(btn("Mai mult: Copii și adolescenți"));
+    expect(sum).toHaveTextContent("2 copii440 lei");
+    expect(link).toHaveAttribute("href", "https://cal.com/ava-art-soul/dezvoltare-prin-arta-2-copii");
   });
 
   it.each(PAGES)("%s: one h1, and every link to #section has its section", async (title, Page) => {
@@ -62,7 +85,7 @@ describe("the service pages", () => {
     expect(screen.getByText(/nu înlocuiește psihoterapia sau tratamentul medical/)).toBeInTheDocument();
   });
 
-  it("Atelier privat says the workshops don't replace the child's therapy (CLAUDE.md)", async () => {
+  it("Dezvoltare prin artă says the workshops don't replace the child's therapy (CLAUDE.md)", async () => {
     render(await AtelierPrivat({ params }));
     expect(
       screen.getAllByText(/nu înlocuiesc terapia logopedică, ocupațională sau kinetoterapia/).length,

@@ -15,7 +15,7 @@ export const CONTACT_PAGE = {
     "Group workshop",
     "For companies",
     "Counselling",
-    "Private workshop",
+    "Growth through art",
     "Retreat",
     "Collaboration",
     "Something else",

@@ -27,7 +27,7 @@ export const TERMENI: LegalDoc = {
           ul: [
             ["group clay workshops (hand-building, ceramic painting);"],
             [
-              "private 1:1 workshops (the hand-building course and the self-discovery workshops through clay and play), for adults and children;",
+              "private “Growth through art” workshops (self-discovery through clay and play), for 1–3 people, adults and children;",
             ],
             ["personal development counselling sessions, online or face to face;"],
             ["workshops and programmes for companies;"],

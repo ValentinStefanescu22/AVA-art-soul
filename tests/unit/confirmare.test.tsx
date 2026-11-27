@@ -26,14 +26,16 @@ describe("confirmation pages", () => {
   });
 
   it("Programarea e făcută: after Cal.com, the ticket shows the service, day and hour", async () => {
-    const to = bookedHref("/ro/programare-facuta", "sedinta-de-consiliere", {
+    const to = bookedHref("/ro/programare-facuta", "sedinta-de-consiliere-90", {
       startTime: "2026-12-03T12:00:00.000Z",
       endTime: "2026-12-03T13:30:00.000Z",
       status: "PENDING",
     });
     window.history.replaceState({}, "", to);
     render(await ProgramareFacuta({ params }));
-    expect(await screen.findByRole("heading", { level: 2, name: "Ședință de consiliere" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Ședință de consiliere, 90 de minute" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("decembrie")).toBeInTheDocument();
     expect(screen.getByText("ora 14:00 · 90 de minute")).toBeInTheDocument();
     expect(screen.getByText("Alessia Văideanu · așteaptă confirmarea")).toBeInTheDocument();

@@ -132,6 +132,118 @@
   text-underline-offset: 3px;
 }
 
+/* Dezvoltare prin artă: adults and children, − and +, the total (propus de Claude). */
+.party {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgb(58 42 32 / 0.1);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  box-shadow: inset 0 0 0 1px rgb(58 42 32 / 0.18);
+}
+.row p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+.row b {
+  font: 400 20px/1.2 var(--font-display);
+  font-variation-settings: "opsz" 20;
+}
+.row p span {
+  font-size: 14px;
+  color: var(--color-ink2);
+  font-variant-numeric: tabular-nums;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.step button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-sand-l);
+  color: var(--color-ink);
+  font: 400 22px/1 var(--font-text);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.step button:hover {
+  background: var(--color-sand);
+}
+.step svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.step button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+.step button:focus-visible {
+  outline: 2px solid var(--color-terra-d);
+  outline-offset: 2px;
+}
+.step .n {
+  min-width: 2ch;
+  text-align: center;
+  font: 400 24px/1 var(--font-display);
+  font-variation-settings: "opsz" 20;
+  font-variant-numeric: tabular-nums;
+}
+.sum {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 0;
+  padding: 0 4px;
+}
+.sum span {
+  color: var(--color-body);
+}
+.sum b {
+  font: 400 26px/1.1 var(--font-display);
+  font-variation-settings: "opsz" 20;
+  color: var(--color-terra-d);
+  font-variant-numeric: tabular-nums;
+}
+.max {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 14px;
+  color: var(--color-ink2);
+}
+@media (max-width: 720px) {
+  .party {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}
+
 @media (max-width: 980px) {
   .box {
     margin-top: 32px;

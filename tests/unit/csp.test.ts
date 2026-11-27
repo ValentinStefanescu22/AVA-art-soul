@@ -51,14 +51,14 @@ describe("scripts/csp.mjs", () => {
   it("never allows unsafe-inline or eval for scripts", () => {
     const csp = cspFor(["'sha256-abc'"], { analytics: false });
     const scriptSrc = csp.split("; ").find((d: string) => d.startsWith("script-src"));
-    expect(scriptSrc).toBe("script-src 'self' 'sha256-abc'");
+    expect(scriptSrc).toBe("script-src 'self' 'sha256-abc' https://app.cal.com");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
   });
 
   it("opens only the Cloudflare analytics origins when analytics is on", () => {
     const csp = cspFor([], { analytics: true });
-    expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com");
+    expect(csp).toContain("script-src 'self' https://app.cal.com https://static.cloudflareinsights.com");
     expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com");
   });
 
@@ -69,17 +69,10 @@ describe("scripts/csp.mjs", () => {
     expect(cspFor([], { analytics: false })).toContain("connect-src 'self';");
   });
 
-  it("lets only the two booking pages load Alessia's Cal.com calendar", () => {
-    const pages = ["/ro/ce-oferim/consiliere", "/en/ce-oferim/atelier-privat", "/ro/contact"].map((route) => ({
-      route,
-      hashes: [],
-    }));
-    const rules = buildHeaders(pages, { indexable: false, analytics: false }).split("\n\n").slice(-3);
-    expect(rules[0]).toContain("script-src 'self' https://app.cal.com;");
-    expect(rules[0]).toContain("frame-src https://app.cal.com;");
-    expect(rules[1]).toContain("frame-src https://app.cal.com;");
-    expect(rules[2]).not.toContain("cal.com");
-    expect(rules[2]).toContain("frame-src 'none';");
+  it("lets every page load Alessia's Cal.com calendar (a click keeps the first page's CSP)", () => {
+    const csp = cspFor([], { analytics: false });
+    expect(csp).toContain("script-src 'self' https://app.cal.com;");
+    expect(csp).toContain("frame-src https://app.cal.com;");
   });
 
   it("tells search engines to stay away until launch", () => {

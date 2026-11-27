@@ -185,6 +185,13 @@ details[open] .ic {
 .act {
   margin-top: 24px;
 }
+/* the long label wraps in the narrow column (1024px), not past the screen */
+.btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
 
 @media (max-width: 980px) {
   .acc summary {

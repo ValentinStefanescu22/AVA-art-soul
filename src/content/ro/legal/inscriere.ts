@@ -20,9 +20,9 @@ export const INSCRIERE: LegalDoc = {
         p(
           "Poți plăti și prin transfer bancar. Locul ți se rezervă 48 de ore, iar dacă plata nu ajunge în acest timp, locul se eliberează.",
         ),
-        // propus de Claude, de aprobat: metoda de plată la consiliere și atelierele private (CLAUDE.md, „Înscrieri și plăți”).
+        // propus de Claude, de aprobat: plata la consiliere și atelierele private (Vali, 27 nov 2026: doar card, înainte de programare).
         p(
-          "Ședințele de consiliere și atelierele private le programezi din calendarul de pe pagina lor. Plata se face online, cu cardul (Stripe), sau prin transfer bancar.",
+          "Ședințele de consiliere și atelierele private le programezi din calendarul de pe pagina lor. Plata se face online, cu cardul (Stripe), chiar în calendar, iar programarea se face după plată.",
         ),
         p("Pentru companii și școli trimitem o ofertă personalizată, iar plata se face pe baza facturii."),
       ],

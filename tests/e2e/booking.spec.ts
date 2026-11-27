@@ -27,20 +27,48 @@ test("the calendar loads only near the screen, and a booking ends on Programarea
   await embed;
   await page.waitForFunction(() => "__calFire" in window);
 
-  await page.getByRole("button", { name: /Ședință de consiliere/ }).click();
+  await page.getByRole("button", { name: /Ședință de consiliere, 60 de minute/ }).click();
   await expect(page.getByRole("link", { name: "Programează-te direct pe cal.com" })).toHaveAttribute(
     "href",
-    "https://cal.com/ava-art-soul/sedinta-de-consiliere",
+    "https://cal.com/ava-art-soul/sedinta-de-consiliere-60",
   );
-  await page.evaluate(() =>
-    (window as unknown as { __calFire: (...a: unknown[]) => void }).__calFire(
-      "sedinta-de-consiliere",
-      "bookingSuccessfulV2",
-      { startTime: "2026-12-03T12:00:00.000Z", endTime: "2026-12-03T13:00:00.000Z", status: "PENDING" },
-    ),
-  );
-  await expect(page).toHaveURL(/\/ro\/programare-facuta\?serviciu=sedinta-de-consiliere&/);
-  await expect(page.getByRole("heading", { level: 2, name: "Ședință de consiliere" })).toBeVisible();
+  const fire = (data: Record<string, unknown>) =>
+    page.evaluate(
+      (d) =>
+        (window as unknown as { __calFire: (...a: unknown[]) => void }).__calFire(
+          "sedinta-de-consiliere-60",
+          "bookingSuccessfulV2",
+          d,
+        ),
+      data,
+    );
+  const slot = { startTime: "2026-12-03T12:00:00.000Z", endTime: "2026-12-03T13:00:00.000Z" };
+
+  // paid session (Stripe in Cal.com): booked but not paid yet, so we stay for Cal.com's payment step
+  await fire({ ...slot, status: "ACCEPTED", paymentRequired: true });
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/ro\/ce-oferim\/consiliere/);
+
+  await fire({ ...slot, status: "ACCEPTED", paymentRequired: false });
+  await expect(page).toHaveURL(/\/ro\/programare-facuta\?serviciu=sedinta-de-consiliere-60&/);
+  await expect(page.getByRole("heading", { level: 2, name: "Ședință de consiliere, 60 de minute" })).toBeVisible();
   await expect(page.getByText("ora 14:00 · 60 de minute")).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test("the calendar also loads after arriving by a click from another page (that page's CSP stays)", async ({
+  page,
+  problems,
+}) => {
+  await page.goto("/ro");
+  const embed = page.waitForRequest("https://app.cal.com/embed/embed.js");
+  await page
+    .locator('a[href="/ro/ce-oferim/consiliere"]')
+    .first()
+    .evaluate((a: HTMLAnchorElement) => a.click());
+  await expect(page).toHaveURL(/\/ro\/ce-oferim\/consiliere$/);
+  await page.locator("#programare").scrollIntoViewIfNeeded();
+  await embed;
+  await page.waitForFunction(() => "__calFire" in window); // the script ran: the CSP let it in
   expect(problems).toEqual([]);
 });

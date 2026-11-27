@@ -27,7 +27,7 @@ export const TERMENI: LegalDoc = {
           ul: [
             ["ateliere de grup cu lut (modelaj, pictură pe ceramică);"],
             [
-              "ateliere private 1:1 (stagiul de modelaj și atelierele de autocunoaștere prin lut și joacă), pentru adulți și copii;",
+              "ateliere private „Dezvoltare prin artă” (autocunoaștere prin lut și joacă), pentru 1–3 persoane, adulți și copii;",
             ],
             ["ședințe de consiliere în dezvoltare personală, online sau față în față;"],
             ["ateliere și programe pentru companii;"],

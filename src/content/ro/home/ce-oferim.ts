@@ -22,10 +22,10 @@ export const CE_OFERIM = {
       image: "placeholder-privat",
       position: "50% 35%",
       alt: "O femeie modelează un bol de lut la masă (fotografie provizorie)",
-      name: "Atelier privat 1:1",
-      meta: "pentru adulți și copii · de la 220 lei",
+      name: "Dezvoltare prin artă",
+      meta: "1–3 persoane · adulți și copii · de la 220 lei",
       text: "Lutul, tu și eu. Un atelier de modelaj, în ritmul tău, fără grup și fără grabă.",
-      cta: "Rezervă un atelier privat",
+      cta: "Rezervă atelierul",
     },
     {
       page: "consiliere",

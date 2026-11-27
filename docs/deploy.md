@@ -116,9 +116,33 @@ Testează întâi în modul Test al Stripe (aceiași pași, cu cheile `…_test_
 
 ### 7.4 Programări: Cal.com (făcut de Vali, 24 nov 2026)
 
-Cont `cal.com/ava-art-soul`, conectat la Google Calendar-ul ava.events.26@gmail.com. Patru tipuri, cu slug-urile din `src/content/*/servicii/{consiliere,atelier-privat}.ts` (`cal`): `discutie-de-cunoastere` (15 min, gratuită, se confirmă singură), `sedinta-de-consiliere` (60 / 90 min), `lut-si-joaca` (90 min), `stagiu-modelaj` (60 min). Cele plătite au **Requires confirmation** (în Policies → Privacy & security). Dacă schimbi slug-ul unui tip în Cal.com, schimbă-l și în fișierele de conținut.
+Cont `cal.com/ava-art-soul`, conectat la Google Calendar-ul ava.events.26@gmail.com. Tipurile, cu slug-urile din `src/content/*/servicii/consiliere.ts` (`cal`) și `src/lib/cal.ts` (`partySlug`): `discutie-de-cunoastere` (15 min, gratuită), `sedinta-de-consiliere-60` (180 lei), `sedinta-de-consiliere-90` (270 lei) și, pentru „Dezvoltare prin artă” (90 min, 1–3 persoane, adult 250 lei, copil / adolescent 220 lei; Vali, 28 nov 2026), câte un tip pentru fiecare amestec:
 
-Mai rămân: programul real al Alessiei (Availability), Stripe în Cal.com (Apps → Stripe, după contul Stripe) și, la domeniul nou, nimic de schimbat aici (calendarul se încarcă pe orice adresă).
+| Slug | Preț |
+|---|---|
+| `dezvoltare-prin-arta-1-adult` | 250 |
+| `dezvoltare-prin-arta-1-copil` | 220 |
+| `dezvoltare-prin-arta-2-adulti` | 500 |
+| `dezvoltare-prin-arta-1-adult-1-copil` | 470 |
+| `dezvoltare-prin-arta-2-copii` | 440 |
+| `dezvoltare-prin-arta-3-adulti` | 750 |
+| `dezvoltare-prin-arta-2-adulti-1-copil` | 720 |
+| `dezvoltare-prin-arta-1-adult-2-copii` | 690 |
+| `dezvoltare-prin-arta-3-copii` | 660 |
+
+`lut-si-joaca-adult`, `lut-si-joaca-copil` și `stagiu-modelaj` se pot șterge după ce merg tipurile noi. Fără **Requires confirmation** (scos de Vali pe 27 nov 2026): oamenii se programează direct, iar dacă Alessia nu poate, le scrie ea. Dacă schimbi slug-ul unui tip în Cal.com, schimbă-l și în cod.
+
+Mai rămân: programul real al Alessiei (Availability) și, la domeniul nou, nimic de schimbat aici (calendarul se încarcă pe orice adresă).
+
+### 7.4.1 Plata ședințelor: Stripe în Cal.com (Vali, 27 nov 2026)
+
+Doar cu cardul, înainte ca programarea să se facă; fără transfer bancar la ședințe. Cal.com are un singur preț pe tip, de aceea un tip pentru fiecare preț (lista de mai sus).
+
+1. Cal.com → **Apps** → **Stripe** → Install, apoi conectezi contul Stripe al Alessiei (Live).
+2. La fiecare tip plătit: **Apps** → Stripe → pornit, prețul în **RON**. Fără „Requires confirmation”.
+3. Testează o dată cu cardul tău: alegi ora, plătești în calendar, primești emailul de confirmare, iar ora dispare pentru ceilalți; apoi refund în Stripe și anulezi programarea în Cal.com.
+
+Pe site, la o ședință plătită omul rămâne în calendar cât plătește (pagina de plată e a lui Cal.com). La testul de la pasul 3, uită-te ce urmează după plată: confirmarea lui Cal.com în calendar sau „Programarea e făcută”; ambele sunt în regulă.
 
 ### 7.5 Ce mai trebuie completat
 

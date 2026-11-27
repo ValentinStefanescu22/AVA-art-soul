@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CAL_ORIGIN, CAL_USER, bookedHref, calPage } from "@/lib/cal";
+import { CAL_ORIGIN, CAL_USER, PARTY_MAX, bookedHref, calPage, partySlug, partyText, type PartyCopy } from "@/lib/cal";
 import s from "./booking.module.css";
 
 export type CalType = { name: string; meta: string; /** the event type's slug on cal.com */ cal: string };
 export type CalCopy = { loading: string; frameTitle: string; fallback: string; fallbackLink: string };
 
-type CalEvent = { detail: { data?: { startTime?: string; endTime?: string; status?: string } } };
+type CalEvent = {
+  detail: { data?: { startTime?: string; endTime?: string; status?: string; paymentRequired?: boolean } };
+};
 type CalFn = ((...args: unknown[]) => void) & { q: unknown[][]; ns: Record<string, CalFn>; loaded?: boolean };
 
 /**
@@ -43,7 +45,8 @@ function cal(): CalFn {
 }
 
 /**
- * The session types (left, or on top on a phone) and Alessia's calendar for the chosen one. The calendar loads when
+ * The session types (on top) and Alessia's calendar for the chosen one; or, with `party` (Dezvoltare prin artă), how
+ * many adults and children are coming, which picks the type for that mix. The calendar loads when
  * the section comes near the screen, one Cal.com namespace per type, so switching back is instant. After booking,
  * Cal.com tells us and we go to „Programarea e făcută” (its own redirect is a paid feature).
  */
@@ -52,14 +55,17 @@ export function CalBooking({
   label,
   copy,
   doneHref,
+  party,
 }: {
   types: readonly CalType[];
   label: string;
   copy: CalCopy;
   /** /ro/programare-facuta */
   doneHref: string;
+  party?: PartyCopy;
 }) {
   const [sel, setSel] = useState(0);
+  const [mix, setMix] = useState({ adults: 1, kids: 0 });
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState<Record<string, true>>({});
   const box = useRef<HTMLDivElement>(null);
@@ -106,20 +112,42 @@ export function CalBooking({
     });
     ns("on", {
       action: "bookingSuccessfulV2",
-      callback: (e: CalEvent) => location.assign(bookedHref(doneHref, slug, e.detail.data ?? {})),
+      callback: (e: CalEvent) => {
+        // A paid session (Stripe in Cal.com, 27 Nov 2026) reports the booking before it is paid: stay, so Cal.com shows
+        // its payment step in the calendar; the booking is made, and confirmed by email, once paid.
+        if (e.detail.data?.paymentRequired) return;
+        location.assign(bookedHref(doneHref, slug, e.detail.data ?? {}));
+      },
     });
   }, [near, slug, copy.frameTitle, doneHref]);
 
   return (
     <div className={s.box} ref={box}>
-      <div className={s.types} role="group" aria-label={label}>
-        {types.map((t, i) => (
-          <button key={t.cal} type="button" aria-pressed={i === sel} onClick={() => setSel(i)}>
-            <b>{t.name}</b>
-            <span>{t.meta}</span>
-          </button>
-        ))}
-      </div>
+      {party ? (
+        <Party
+          copy={party}
+          label={label}
+          mix={mix}
+          onChange={(m) => {
+            setMix(m);
+            setSel(
+              Math.max(
+                0,
+                types.findIndex((t) => t.cal === partySlug(m.adults, m.kids)),
+              ),
+            );
+          }}
+        />
+      ) : (
+        <div className={s.types} role="group" aria-label={label}>
+          {types.map((t, i) => (
+            <button key={t.cal} type="button" aria-pressed={i === sel} onClick={() => setSel(i)}>
+              <b>{t.name}</b>
+              <span>{t.meta}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className={s.cal}>
         {types.map((t) => (
           <div key={t.cal} id={`cal-${t.cal}`} className={s.frame} hidden={t.cal !== slug} />
@@ -136,6 +164,73 @@ export function CalBooking({
           </a>
         </p>
       </div>
+    </div>
+  );
+}
+
+type Mix = { adults: number; kids: number };
+
+/**
+ * Adults and children, − and + like a theatre booking: 1 to PARTY_MAX people in all, the total live. aria-disabled, not
+ * disabled, at the limits: the button just pressed keeps the keyboard focus.
+ */
+function Party({
+  copy: p,
+  label,
+  mix,
+  onChange,
+}: {
+  copy: PartyCopy;
+  label: string;
+  mix: Mix;
+  onChange: (m: Mix) => void;
+}) {
+  const total = mix.adults + mix.kids;
+  const lei = mix.adults * p.adults.price + mix.kids * p.kids.price;
+  return (
+    <div className={s.party} role="group" aria-label={label}>
+      {(["adults", "kids"] as const).map((k) => {
+        const kind = p[k];
+        const n = mix[k];
+        return (
+          <div className={s.row} key={k}>
+            <p>
+              <b>{kind.name}</b>
+              <span>
+                {kind.price} lei{kind.note && ` · ${kind.note}`}
+              </span>
+            </p>
+            <div className={s.step}>
+              <button
+                type="button"
+                aria-label={`${p.less}: ${kind.name}`}
+                aria-disabled={n === 0 || total === 1}
+                onClick={() => !(n === 0 || total === 1) && onChange({ ...mix, [k]: n - 1 })}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8H13" />
+                </svg>
+              </button>
+              <span className={s.n}>{n}</span>
+              <button
+                type="button"
+                aria-label={`${p.more}: ${kind.name}`}
+                aria-disabled={total === PARTY_MAX}
+                onClick={() => !(total === PARTY_MAX) && onChange({ ...mix, [k]: n + 1 })}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8H13M8 3V13" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        );
+      })}
+      <p className={s.sum} role="status">
+        <span>{partyText(p, mix.adults, mix.kids)}</span>
+        <b>{lei} lei</b>
+      </p>
+      <p className={s.max}>{p.max}</p>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export const INSCRIERE: LegalDoc = {
         ),
         // propus de Claude, de aprobat: metoda de plată la consiliere și atelierele private (CLAUDE.md, „Înscrieri și plăți”).
         p(
-          "You book counselling sessions and private workshops from the calendar on their page. Payment is made online by card (Stripe) or by bank transfer.",
+          "You book counselling sessions and private workshops from the calendar on their page. Payment is made online by card (Stripe), in the calendar itself, and the booking is made once you’ve paid.",
         ),
         p("For companies and schools we send a personalised offer, and payment is made against the invoice."),
       ],

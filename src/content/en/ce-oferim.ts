@@ -26,9 +26,9 @@ export const CE_OFERIM = {
         },
         {
           page: "atelierPrivat",
-          name: "Private 1:1 workshop",
+          name: "Growth through art",
           line: "The clay, you and me. A modelling workshop at your pace, with no group and no rush.",
-          meta: "for adults and children · from 220 lei",
+          meta: "1–3 people · adults and children · from 220 lei",
           link: "Find out more",
           image: "placeholder-privat",
           alt: "A woman shaping a clay bowl at a table (temporary photo)",

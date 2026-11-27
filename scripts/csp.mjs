@@ -54,14 +54,16 @@ export function routeOf(relativeHtmlPath) {
   return p === "index" ? "/" : `/${p.replace(/\/index$/, "")}`;
 }
 
-/** The pages with Alessia's Cal.com calendar (src/components/servicii/CalBooking.tsx): only they may load it. */
-export const CAL_PAGES = /\/ce-oferim\/(consiliere|atelier-privat)$/;
+/**
+ * Alessia's Cal.com calendar (src/components/servicii/CalBooking.tsx). Allowed on every page, not only Consiliere and
+ * Atelier privat: after a click from another page the browser keeps that first page's CSP, and the calendar was blocked
+ * until a refresh (27 Nov 2026).
+ */
 const CAL = "https://app.cal.com";
 
-export function cspFor(hashes, { analytics, connectTo = [], cal = false }) {
-  const script = ["'self'", ...new Set(hashes)];
+export function cspFor(hashes, { analytics, connectTo = [] }) {
+  const script = ["'self'", ...new Set(hashes), CAL];
   const connect = ["'self'", ...connectTo];
-  if (cal) script.push(CAL);
   if (analytics) {
     script.push("https://static.cloudflareinsights.com");
     connect.push("https://cloudflareinsights.com");
@@ -74,7 +76,7 @@ export function cspFor(hashes, { analytics, connectTo = [], cal = false }) {
     "img-src 'self' data:",
     "font-src 'self'",
     `connect-src ${connect.join(" ")}`,
-    `frame-src ${cal ? CAL : "'none'"}`,
+    `frame-src ${CAL}`,
     "form-action 'self'",
     "base-uri 'self'",
     "object-src 'none'",
@@ -106,7 +108,7 @@ export function buildHeaders(pages, { indexable, analytics, connectTo = [] }) {
     "  Cache-Control: public, max-age=31536000, immutable",
   );
   for (const { route, hashes } of pages) {
-    const csp = cspFor(hashes, { analytics, connectTo, cal: CAL_PAGES.test(route) });
+    const csp = cspFor(hashes, { analytics, connectTo });
     if (csp.length > MAX_HEADER)
       throw new Error(`${route}: the CSP is ${csp.length} characters, Cloudflare drops headers over ${MAX_HEADER}.`);
     lines.push("", route, `  Content-Security-Policy: ${csp}`);

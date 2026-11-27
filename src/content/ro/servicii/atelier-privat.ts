@@ -2,15 +2,17 @@ import type { HowCopy } from "@/components/servicii/HowItWorks";
 import type { ServiceHeroCopy } from "@/components/servicii/ServiceHero";
 import type { FaqItem } from "@/content/ro/faq";
 import type { ImageKey } from "@/generated/images";
+import { partyTypes, type PartyCopy } from "@/lib/cal";
 
-// Atelier privat 1:1. Text copied from the canvas: PrivHero, PrivAteliere4Acordeon, PrivDetalii, PrivProgramare,
+// Dezvoltare prin artă (fost „Atelier privat 1:1”, redenumit de Vali pe 28 nov 2026; slug-ul rămâne atelier-privat). Text copied from the canvas: PrivHero, PrivAteliere4Acordeon, PrivDetalii, PrivProgramare,
 // PrivFaq (.aidesigner/canvas/project/).
 
 export const PRIV_HERO: ServiceHeroCopy = {
-  label: "Atelier privat 1:1",
-  title: "Atelier privat 1:1",
-  lede: "Lutul, tu și eu. Un atelier de modelaj, în ritmul tău, fără grup și fără grabă. Pentru adult sau copil.",
-  pills: ["pentru adult sau copil", "60 sau 90 de minute", "pentru 1 sau 2 persoane", "și ca voucher-cadou"],
+  label: "Dezvoltare prin artă",
+  title: "Dezvoltare prin artă",
+  // Vali, 28 nov 2026: 1–3 persoane, adulți, copii și adolescenți (pastilele și finalul lede-ului: propuse de Claude, de aprobat)
+  lede: "Lutul, tu și eu. Un atelier de modelaj, în ritmul tău, fără grup și fără grabă. Pentru adulți, copii și adolescenți.",
+  pills: ["pentru adulți și copii", "90 de minute", "pentru 1–3 persoane", "și ca voucher-cadou"],
   cta: { label: "Alege atelierul", to: { anchor: "#ateliere" } },
   image: "placeholder-privat",
   alt: "O femeie modelează un bol de lut la masă (fotografie provizorie)",
@@ -32,38 +34,12 @@ export type PrivWorkshop = {
   cta: string;
 };
 
-const OPTIONS = "Pentru o persoană sau pentru două (cupluri, mamă-fiică), și ca voucher-cadou.";
+// propus de Claude, de aprobat (Vali, 28 nov 2026: cel mult 3 persoane, oricum amestecate)
+const OPTIONS = "Pentru 1–3 persoane, adulți sau copii, cum vreți (cupluri, mamă-fiică, frați), și ca voucher-cadou.";
 
 export const PRIV_WORKSHOPS = {
   title: "Alege atelierul",
   items: [
-    {
-      title: "Stagiul de modelaj 1:1",
-      sub: "tehnici și proiecte personale",
-      image: "placeholder-privat",
-      alt: "Mâini care modelează un bol de lut",
-      focus: "50% 50%",
-      lists: [
-        {
-          lead: "Este pentru tine dacă:",
-          items: [
-            "Îți dorești să înveți tehnici specifice de modelaj.",
-            "Vrei să aduci la viață proiecte personale.",
-            "Îți dorești să realizezi obiecte sau proiecte complexe, care necesită timp și mai multă atenție.",
-          ],
-        },
-      ],
-      facts: [
-        { term: "Durată", text: "60 de minute ședința, 4 ședințe pe lună" },
-        { term: "Opțiuni", text: OPTIONS },
-      ],
-      prices: [
-        { amount: "600 lei", who: "adult" },
-        { amount: "480 lei", who: "copil" },
-      ],
-      priceNote: "Prețul include și materialele și arderea piesei.",
-      cta: "Rezervă stagiul de modelaj privat",
-    },
     {
       title: "Autocunoaștere prin lut și joacă",
       sub: "pentru adult sau pentru copilul tău",
@@ -96,7 +72,7 @@ export const PRIV_WORKSHOPS = {
       ],
       prices: [
         { amount: "250 lei", who: "adult" },
-        { amount: "220 lei", who: "copil" },
+        { amount: "220 lei", who: "copil / adolescent" },
       ],
       priceNote: "Prețul include materialele. Arderea piesei este opțională.",
       cta: "Rezervă atelierul de autocunoaștere prin lut",
@@ -107,30 +83,37 @@ export const PRIV_WORKSHOPS = {
 export const PRIV_HOW: HowCopy = {
   how: "Nu contează cât de frumos iese, ci ce descoperi pe drum.",
   details: [
-    { term: "Pentru cine", text: "Adulți și copii de la 5 ani." },
+    { term: "Pentru cine", text: "Adulți, adolescenți și copii de la 5 ani." },
     { term: "Opțiuni", text: OPTIONS },
     { term: "Piesa ta", text: "După uscare și ardere, în aproximativ 4–6 săptămâni." },
     { term: "Unde", text: "[UNDE]" },
   ],
   card: {
     title: "Vrei să-l oferi cadou?",
-    text: "Atelierul privat se poate oferi și ca voucher-cadou.",
+    text: "Atelierul se poate oferi și ca voucher-cadou.",
     action: { label: "Scrie-ne", kind: "cream", to: { page: "contact" } },
   },
 };
 
+// Vali, 28 nov 2026: cel mult 3 persoane, oricum amestecate, fiecare cu prețul lui; plata cu cardul în Cal.com, înainte de
+// programare. Textele: propuse de Claude, de aprobat.
+const PARTY: PartyCopy = {
+  label: "Cine vine",
+  name: "Dezvoltare prin artă",
+  minutes: "90 de minute",
+  adults: { name: "Adulți", price: 250, one: "adult", many: "adulți" },
+  kids: { name: "Copii și adolescenți", note: "de la 5 ani", price: 220, one: "copil", many: "copii" },
+  less: "Mai puțin",
+  more: "Mai mult",
+  max: "Cel mult 3 persoane.",
+};
+
 export const PRIV_BOOKING = {
   title: "Programează atelierul",
-  intro: "Alege atelierul, apoi ziua și ora.",
-  typesLabel: "Atelierele",
-  types: [
-    { name: "Stagiul de modelaj 1:1", meta: "60 de minute · 4 ședințe pe lună", cal: "stagiu-modelaj" },
-    {
-      name: "Autocunoaștere prin lut și joacă",
-      meta: "90 de minute · pentru adult sau pentru copilul tău",
-      cal: "lut-si-joaca",
-    },
-  ],
+  intro: "Alege câte persoane vin, apoi ziua și ora.",
+  typesLabel: PARTY.label,
+  party: PARTY,
+  types: partyTypes(PARTY),
 };
 
 export const PRIV_FAQ: readonly FaqItem[] = [

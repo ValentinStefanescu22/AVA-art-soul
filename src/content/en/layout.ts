@@ -16,7 +16,7 @@ export const SERVICES: { page: PageKey; label: string }[] = [
   { page: "ateliereDeGrup", label: "Group workshops" },
   { page: "pentruCompanii", label: "For companies" },
   { page: "consiliere", label: "1:1 counselling" },
-  { page: "atelierPrivat", label: "Private 1:1 workshop" },
+  { page: "atelierPrivat", label: "Growth through art" },
   { page: "retreaturi", label: "Retreats" },
   { page: "scoliCopii", label: "For schools and children" },
 ];

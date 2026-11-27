@@ -53,10 +53,17 @@ export const CONS_BOOKING = {
   typesLabel: "Ședințele",
   types: [
     { name: "Discuție de cunoaștere", meta: "15 minute · online · gratuită", cal: "discutie-de-cunoastere" },
+    // Vali, 27 nov 2026: plata cu cardul în Cal.com, înainte de programare; un preț pe tip, deci un tip pe durată.
+    // Numele și meta: propuse de Claude, de aprobat.
     {
-      name: "Ședință de consiliere",
-      meta: "60–90 de minute · online sau față în față · 180 lei / oră",
-      cal: "sedinta-de-consiliere",
+      name: "Ședință de consiliere, 60 de minute",
+      meta: "online sau față în față · 180 lei",
+      cal: "sedinta-de-consiliere-60",
+    },
+    {
+      name: "Ședință de consiliere, 90 de minute",
+      meta: "online sau față în față · 270 lei",
+      cal: "sedinta-de-consiliere-90",
     },
   ],
 };
@@ -76,7 +83,8 @@ export const CONS_FAQ: readonly FaqItem[] = [
       "Dacă simțim pe parcurs că ai nevoie de alt fel de sprijin, îți spun sincer și te ajut să găsești un specialist potrivit.",
     ],
   },
-  { q: "Cum plătesc?", a: ["Prin transfer bancar, la rezervarea locului."] },
+  // propus de Claude, de aprobat (Vali, 27 nov 2026: cu cardul, în calendar, înainte de programare)
+  { q: "Cum plătesc?", a: ["Online, cu cardul, chiar în calendar, când te programezi."] },
   {
     q: "Ce se întâmplă dacă nu mai pot ajunge?",
     a: [

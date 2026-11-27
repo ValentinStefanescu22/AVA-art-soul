@@ -2,6 +2,7 @@ import { Picture } from "@/components/ui/Picture";
 import { content } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
+import type { PartyCopy } from "@/lib/cal";
 import { CalBooking, type CalType } from "./CalBooking";
 import s from "./booking.module.css";
 
@@ -11,10 +12,12 @@ export type BookingCopy = {
   /** aria-label of the session type buttons. */
   typesLabel: string;
   types: readonly CalType[];
+  /** Dezvoltare prin artă: adults and children instead of the type buttons */
+  party?: PartyCopy;
 };
 
 /**
- * „Programează …” on Consiliere and Atelier privat (ConsProgramare1Luna / PrivProgramare on the canvas): Alessia, the
+ * „Programează …” on Consiliere and Dezvoltare prin artă (ConsProgramare1Luna / PrivProgramare on the canvas): Alessia, the
  * session types, and her Cal.com calendar for the chosen one (E8).
  */
 export function Booking({ copy, lang, className }: { copy: BookingCopy; lang: Locale; className?: string }) {
@@ -43,6 +46,7 @@ export function Booking({ copy, lang, className }: { copy: BookingCopy; lang: Lo
             label={copy.typesLabel}
             copy={content(lang).layout.CAL_COPY}
             doneHref={href(lang, "programareFacuta")}
+            party={copy.party}
           />
         </div>
       </div>

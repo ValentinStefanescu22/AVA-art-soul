@@ -42,9 +42,9 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
         "Ședințe individuale de consiliere în dezvoltare personală cu Alessia Văideanu, online sau față în față, în București. Programează o ședință.",
     },
     atelierPrivat: {
-      title: "Atelier privat de ceramică 1:1",
+      title: "Dezvoltare prin artă: atelier privat de ceramică",
       description:
-        "Un atelier de ceramică doar pentru tine: modelaj privat sau autocunoaștere prin artă, în ritmul tău, cu Alessia Văideanu. Rezervă-ți locul.",
+        "Un atelier privat de ceramică pentru 1–3 persoane, adulți sau copii: autocunoaștere prin lut și joacă, în ritmul tău, cu Alessia Văideanu.",
     },
     retreaturi: {
       title: "Retreaturi",
@@ -138,9 +138,9 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
         "One-to-one personal development counselling sessions with Alessia Văideanu, online or face to face, in Bucharest. Book a session.",
     },
     atelierPrivat: {
-      title: "Private 1:1 ceramics workshop",
+      title: "Growth through art: a private ceramics workshop",
       description:
-        "A ceramics workshop just for you: private hand-building or self-discovery through art, at your own pace, with Alessia Văideanu. Book your place.",
+        "A private ceramics workshop for 1–3 people, adults or children: self-discovery through clay and play, at your own pace, with Alessia Văideanu.",
     },
     retreaturi: {
       title: "Retreats",

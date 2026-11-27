@@ -20,10 +20,10 @@ export const CE_OFERIM = {
       image: "placeholder-privat",
       position: "50% 35%",
       alt: "A woman shaping a clay bowl at a table (temporary photo)",
-      name: "Private 1:1 workshop",
-      meta: "for adults and children · from 220 lei",
+      name: "Growth through art",
+      meta: "1–3 people · adults and children · from 220 lei",
       text: "The clay, you and me. A modelling workshop at your pace, with no group and no rush.",
-      cta: "Book a private workshop",
+      cta: "Book the workshop",
     },
     {
       page: "consiliere",

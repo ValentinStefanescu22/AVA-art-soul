@@ -42,9 +42,9 @@ export const PROGRAMARE = {
   steps: [
     { title: "Verifică emailul", text: "Dacă e o ședință online, linkul e în invitație." },
     {
-      // propus de Claude, de aprobat (E8)
+      // propus de Claude, de aprobat (Vali, 27 nov 2026: plata cu cardul, în calendar, înainte de programare)
       title: "Ședințele plătite",
-      text: "Le confirm după ce primesc plata: îți scriu pe email cum plătești. Discuția de cunoaștere de 15 minute e gratuită.",
+      text: "Le plătești cu cardul chiar în calendar, când te programezi; programarea se face după plată. Discuția de cunoaștere de 15 minute e gratuită.",
     },
     {
       title: "Dacă nu mai poți ajunge",

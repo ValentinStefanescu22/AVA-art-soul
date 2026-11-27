@@ -40,7 +40,7 @@ export const PROGRAMARE = {
     { title: "Check your email", text: "If it’s an online session, the link is in the invitation." },
     {
       title: "Paid sessions",
-      text: "I confirm them once I receive the payment: I’ll email you how to pay. The 15-minute introductory chat is free.",
+      text: "You pay by card in the calendar itself, when you book; the booking is made once you’ve paid. The 15-minute introductory chat is free.",
     },
     {
       title: "If you can’t make it",

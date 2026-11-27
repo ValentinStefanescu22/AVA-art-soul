@@ -64,6 +64,6 @@ export const FAQ_CATEGORIES: readonly { id: string; label: string; items: readon
   { id: "fq-grup", label: "Group workshops", items: GRUP_FAQ },
   { id: "fq-companii", label: "For companies", items: COMP_FAQ },
   { id: "fq-consiliere", label: "1:1 counselling", items: CONS_FAQ },
-  { id: "fq-privat", label: "Private 1:1 workshop", items: PRIV_FAQ },
+  { id: "fq-privat", label: "Growth through art", items: PRIV_FAQ },
   { id: "fq-scoli", label: "Schools and children", items: SCOLI_FAQ },
 ];

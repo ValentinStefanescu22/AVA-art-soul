@@ -52,11 +52,8 @@ export const CONS_BOOKING = {
   typesLabel: "The sessions",
   types: [
     { name: "Introductory chat", meta: "15 minutes · online · free", cal: "discutie-de-cunoastere" },
-    {
-      name: "Counselling session",
-      meta: "60–90 minutes · online or in person · 180 lei / hour",
-      cal: "sedinta-de-consiliere",
-    },
+    { name: "Counselling session, 60 minutes", meta: "online or in person · 180 lei", cal: "sedinta-de-consiliere-60" },
+    { name: "Counselling session, 90 minutes", meta: "online or in person · 270 lei", cal: "sedinta-de-consiliere-90" },
   ],
 };
 
@@ -75,7 +72,7 @@ export const CONS_FAQ: readonly FaqItem[] = [
       "If we feel along the way that you need a different kind of support, I’ll tell you honestly and help you find the right specialist.",
     ],
   },
-  { q: "How do I pay?", a: ["By bank transfer, when you reserve your place."] },
+  { q: "How do I pay?", a: ["Online, by card, in the calendar itself, when you book."] },
   {
     q: "What happens if I can’t make it?",
     a: [
