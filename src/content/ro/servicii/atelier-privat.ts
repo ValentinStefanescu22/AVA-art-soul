@@ -86,7 +86,7 @@ export const PRIV_HOW: HowCopy = {
     { term: "Pentru cine", text: "Adulți, adolescenți și copii de la 5 ani." },
     { term: "Opțiuni", text: OPTIONS },
     { term: "Piesa ta", text: "După uscare și ardere, în aproximativ 4–6 săptămâni." },
-    { term: "Unde", text: "[UNDE]" },
+    { term: "Unde", text: "Strada Sfântul Elefterie 31, Cotroceni, sector 5" },
   ],
   card: {
     title: "Vrei să-l oferi cadou?",
@@ -131,4 +131,11 @@ export const PRIV_FAQ: readonly FaqItem[] = [
   },
   { q: "Pot oferi un atelier privat cadou?", a: ["Da, scrie-ne."] },
   { q: "Când primesc piesa?", a: ["După uscare și ardere, în aproximativ 4-6 săptămâni."] },
+  // propus de Claude, de aprobat (Vali, 28 nov 2026: 48 de ore la ateliere)
+  {
+    q: "Ce se întâmplă dacă nu mai putem ajunge?",
+    a: [
+      "Dacă anulezi cu cel puțin 48 de ore înainte, reprogramăm atelierul. Dacă anunți mai târziu sau nu ajungeți, atelierul se consideră efectuat.",
+    ],
+  },
 ];

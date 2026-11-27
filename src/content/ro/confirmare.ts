@@ -16,7 +16,7 @@ export const MULTUMIM = {
     },
     {
       title: "Dacă nu mai poți ajunge",
-      text: "Anunță-ne cu cel puțin 24 de ore înainte și îți păstrăm locul la următorul atelier.",
+      text: "Anunță-ne cu cel puțin 48 de ore înainte și îți păstrăm locul la următorul atelier.",
     },
   ],
   stamp: "Confirmat",
@@ -48,7 +48,7 @@ export const PROGRAMARE = {
     },
     {
       title: "Dacă nu mai poți ajunge",
-      text: "Anulează sau reprogramează din emailul de confirmare, cu cel puțin 24 de ore înainte.",
+      text: "Reprogramează din emailul de confirmare, cu cel puțin 24 de ore înainte la consiliere și 48 de ore la ateliere.",
     },
   ],
   stamp: "Programat",

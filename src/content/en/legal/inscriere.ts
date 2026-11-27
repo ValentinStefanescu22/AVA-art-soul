@@ -41,7 +41,7 @@ export const INSCRIERE: LegalDoc = {
       blocks: [
         p("As a business just starting out, every booked place matters. That is why the amount paid is not refunded."),
         p(
-          "If you let us know at least 24 hours in advance, we’ll keep a place for you at the next workshop. For counselling and private workshops, we reschedule the session.",
+          "If you let us know at least 48 hours in advance, we’ll keep a place for you at the next workshop, and we reschedule a “Growth through art” workshop. For counselling, we reschedule the session if you let us know at least 24 hours in advance.",
         ),
         p("If you let us know later or you don’t come, the workshop or session is considered held."),
       ],

@@ -100,7 +100,7 @@ La final, raportează toate cele 20: Built / Already done / Skipped, cu fișiere
 
 - Plata e la lansare, online (Stripe) sau prin transfer bancar (decizia lui Vali, 15 nov 2026): Stripe Payment Links + Worker pentru ateliere de grup, Cal.com + Stripe pentru consiliere și ateliere 1:1 (acolo doar cardul, înainte de programare; Vali, 27 nov 2026). Regula de expirare a rezervării prin transfer (48 h) e propusă, de aprobat și de trecut în „Înscriere, plată și anulare”.
 - Locul se confirmă după plata integrală.
-- Politica de anulare: banii nu se returnează, dar anunțul cu cel puțin 24 de ore înainte îți păstrează locul la următorul atelier (la consiliere: reprogramare).
+- Politica de anulare: banii nu se returnează, dar anunțul cu cel puțin 48 de ore înainte îți păstrează locul la următorul atelier („Dezvoltare prin artă”: reprogramare); la consiliere, reprogramare cu cel puțin 24 de ore înainte (Vali, 28 nov 2026; în Cal.com, aceeași regulă în descrierea fiecărui tip).
 - De verificat cu contabila: excepția de la dreptul de retragere (OUG 34/2014) pentru ședințele de consiliere.
 
 ## Legal (România)

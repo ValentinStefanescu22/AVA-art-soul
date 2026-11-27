@@ -123,7 +123,7 @@ export const GRUP_FAQ: readonly FaqItem[] = [
   {
     q: "Ce se întâmplă dacă nu mai pot ajunge?",
     a: [
-      "Fiind o afacere la început de drum, fiecare loc ocupat are un impact asupra noastră. Astfel, suma achitată nu se returnează, dar dacă nu mai poți ajunge și ne anunți cu cel puțin 24 de ore înainte, îți păstrăm un loc la următorul atelier.",
+      "Fiind o afacere la început de drum, fiecare loc ocupat are un impact asupra noastră. Astfel, suma achitată nu se returnează, dar dacă nu mai poți ajunge și ne anunți cu cel puțin 48 de ore înainte, îți păstrăm un loc la următorul atelier.",
     ],
   },
   { q: "Pot oferi un atelier cadou?", a: ["Da, scrie-ne și pregătim unul."] },

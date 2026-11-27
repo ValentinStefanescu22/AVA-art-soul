@@ -118,7 +118,7 @@ export const GRUP_FAQ: readonly FaqItem[] = [
   {
     q: "What happens if I can’t make it?",
     a: [
-      "We’re a business just starting out, so every booked place matters to us. That’s why the amount paid isn’t refunded, but if you can’t come and let us know at least 24 hours in advance, we’ll keep a place for you at the next workshop.",
+      "We’re a business just starting out, so every booked place matters to us. That’s why the amount paid isn’t refunded, but if you can’t come and let us know at least 48 hours in advance, we’ll keep a place for you at the next workshop.",
     ],
   },
   { q: "Can I give a workshop as a gift?", a: ["Yes, write to us and we’ll prepare one."] },

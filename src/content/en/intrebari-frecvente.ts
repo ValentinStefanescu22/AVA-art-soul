@@ -47,7 +47,7 @@ export const FAQ_GENERALE: readonly FaqItem[] = [
   {
     q: "What happens if I can’t make it?",
     a: [
-      "If you let me know at least 24 hours in advance, I’ll keep your place at the next workshop or we’ll reschedule the session. If you let me know later, the amount paid isn’t refunded.",
+      "For workshops, if you let me know at least 48 hours in advance, I’ll keep your place at the next workshop or we’ll reschedule your “Growth through art” workshop. For counselling, we’ll reschedule the session if you let me know at least 24 hours in advance. If you let me know later, the amount paid isn’t refunded.",
     ],
   },
   {

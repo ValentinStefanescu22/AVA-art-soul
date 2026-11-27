@@ -42,7 +42,7 @@ export const INSCRIERE: LegalDoc = {
       blocks: [
         p("Fiind o afacere la început de drum, fiecare loc ocupat contează. De aceea suma achitată nu se returnează."),
         p(
-          "Dacă ne anunți cu cel puțin 24 de ore înainte, îți păstrăm un loc la următorul atelier. La consiliere și la atelierele private, reprogramăm ședința.",
+          "Dacă ne anunți cu cel puțin 48 de ore înainte, îți păstrăm un loc la următorul atelier, iar atelierul „Dezvoltare prin artă” îl reprogramăm. La consiliere, reprogramăm ședința dacă ne anunți cu cel puțin 24 de ore înainte.",
         ),
         p("Dacă anunți mai târziu sau nu ajungi, atelierul sau ședința se consideră efectuate."),
       ],

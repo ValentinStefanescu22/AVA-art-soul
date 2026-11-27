@@ -71,7 +71,7 @@ export const PRIV_HOW: HowCopy = {
     { term: "Who it’s for", text: "Adults, teenagers and children from 5 years old." },
     { term: "Options", text: OPTIONS },
     { term: "Your piece", text: "After drying and firing, in about 4–6 weeks." },
-    { term: "Where", text: "[WHERE]" },
+    { term: "Where", text: "31 Sfântul Elefterie Street, Cotroceni, Sector 5" },
   ],
   card: {
     title: "Want to give it as a gift?",
@@ -117,4 +117,10 @@ export const PRIV_FAQ: readonly FaqItem[] = [
   },
   { q: "Can I give a private workshop as a gift?", a: ["Yes, write to us."] },
   { q: "When do I get my piece?", a: ["After drying and firing, in about 4–6 weeks."] },
+  {
+    q: "What if we can’t make it?",
+    a: [
+      "If you cancel at least 48 hours in advance, we’ll reschedule the workshop. If you let us know later or don’t come, the workshop counts as held.",
+    ],
+  },
 ];

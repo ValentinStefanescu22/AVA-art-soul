@@ -14,7 +14,7 @@ export const MULTUMIM = {
     },
     {
       title: "If you can’t make it",
-      text: "Let us know at least 24 hours ahead and we’ll keep your seat for the next workshop.",
+      text: "Let us know at least 48 hours ahead and we’ll keep your seat for the next workshop.",
     },
   ],
   stamp: "Confirmed",
@@ -44,7 +44,7 @@ export const PROGRAMARE = {
     },
     {
       title: "If you can’t make it",
-      text: "Cancel or reschedule from the confirmation email, at least 24 hours ahead.",
+      text: "Reschedule from the confirmation email, at least 24 hours ahead for counselling and 48 hours for workshops.",
     },
   ],
   stamp: "Booked",

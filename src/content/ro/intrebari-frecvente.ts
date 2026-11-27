@@ -48,7 +48,8 @@ export const FAQ_GENERALE: readonly FaqItem[] = [
   {
     q: "Ce se întâmplă dacă nu mai pot ajunge?",
     a: [
-      "Dacă mă anunți cu cel puțin 24 de ore înainte, îți păstrez locul la următorul atelier sau reprogramăm ședința. Dacă anunți mai târziu, suma achitată nu se returnează.",
+      // Vali, 28 nov 2026: 48 de ore la ateliere, 24 de ore la consiliere (formularea: propusă de Claude, de aprobat)
+      "La ateliere, dacă mă anunți cu cel puțin 48 de ore înainte, îți păstrez locul la următorul atelier sau reprogramăm atelierul „Dezvoltare prin artă”. La consiliere, reprogramăm ședința dacă mă anunți cu cel puțin 24 de ore înainte. Dacă anunți mai târziu, suma achitată nu se returnează.",
     ],
   },
   {

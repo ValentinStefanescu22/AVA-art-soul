@@ -37,7 +37,7 @@ De lămurit înainte de lansare (le-am adunat aici, apar și în texte):
 **Pe scurt**
 - Locul tău e confirmat după plata integrală, în avans.
 - Banii nu se returnează.
-- Dacă ne anunți cu cel puțin 24 de ore înainte, îți păstrăm locul la următorul atelier (la consiliere, reprogramăm ședința).
+- Dacă ne anunți cu cel puțin 48 de ore înainte, îți păstrăm locul la următorul atelier (la consiliere, reprogramăm ședința dacă ne anunți cu cel puțin 24 de ore înainte).
 
 ### 1. Cum te înscrii
 La atelierele de grup te înscrii din pagina atelierului, cu butonul „Mă înscriu”, și plătești online, cu cardul. Plata se face printr-o pagină securizată Stripe; datele cardului nu trec prin site-ul nostru.
@@ -52,7 +52,7 @@ Locul tău e confirmat doar după plata integrală, în avans. Imediat după pla
 ### 3. Dacă nu mai poți ajunge
 Fiind o afacere la început de drum, fiecare loc ocupat contează. De aceea suma achitată nu se returnează.
 
-Dacă ne anunți cu cel puțin 24 de ore înainte, îți păstrăm un loc la următorul atelier. La consiliere și la atelierele private, reprogramăm ședința.
+Dacă ne anunți cu cel puțin 48 de ore înainte, îți păstrăm un loc la următorul atelier, iar atelierul „Dezvoltare prin artă” îl reprogramăm. La consiliere, reprogramăm ședința dacă ne anunți cu cel puțin 24 de ore înainte.
 
 Dacă anunți mai târziu sau nu ajungi, atelierul sau ședința se consideră efectuate.
 
