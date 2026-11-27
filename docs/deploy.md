@@ -142,7 +142,7 @@ Doar cu cardul, înainte ca programarea să se facă; fără transfer bancar la 
 2. La fiecare tip plătit: **Apps** → Stripe → pornit, prețul în **RON**. Fără „Requires confirmation”.
 3. Testează o dată cu cardul tău: alegi ora, plătești în calendar, primești emailul de confirmare, iar ora dispare pentru ceilalți; apoi refund în Stripe și anulezi programarea în Cal.com.
 
-Pe site, la o ședință plătită omul rămâne în calendar cât plătește (pagina de plată e a lui Cal.com). La testul de la pasul 3, uită-te ce urmează după plată: confirmarea lui Cal.com în calendar sau „Programarea e făcută”; ambele sunt în regulă.
+Pe site, la o ședință plătită omul rămâne în calendar cât plătește (pagina de plată e a lui Cal.com). După plată, Cal.com își arată propria confirmare în calendar (testat de Vali pe 28 nov 2026), nu „Programarea e făcută”; e în regulă, emailul de confirmare vine de la Cal.com.
 
 ### 7.5 Ce mai trebuie completat
 
