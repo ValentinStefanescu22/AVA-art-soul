@@ -41,7 +41,8 @@
 }
 .glow {
   position: absolute;
-  inset: 0;
+  /* the whole hero, not only the content column it sits in (HeroStamp sets --ox) */
+  inset: 0 calc(-1 * var(--ox, 0px));
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(

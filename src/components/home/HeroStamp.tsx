@@ -64,7 +64,7 @@ export function HeroStamp({ sealText }: { sealText: string }) {
     // Where the stamp sits in the hero, measured once and again only when the hero changes size: reading
     // getBoundingClientRect() every frame, right after the previous frame's writes, forced a full layout each time
     // (long tasks on slow phones, Lighthouse total blocking time, 23 nov 2026).
-    const geo = { cx: 0, cy: 0, r: 1, w: 1 };
+    const geo = { cx: 0, cy: 0, r: 1, w: 1, ox: 0 };
     const measure = () => {
       const h = hero.getBoundingClientRect();
       const sr = st.getBoundingClientRect();
@@ -72,6 +72,11 @@ export function HeroStamp({ sealText }: { sealText: string }) {
       geo.cy = sr.top - h.top + sr.height / 2;
       geo.r = sr.width / 2;
       geo.w = h.width;
+      // The light lives in the centred content column (max 1280px), but is measured from the hero's edge: the glow
+      // reaches out to the hero's edges (no seams on wide screens, 28 nov 2026) and the sprite is drawn in the column.
+      geo.ox = (glow.current?.offsetParent as HTMLElement | null)?.getBoundingClientRect().left ?? h.left;
+      geo.ox -= h.left;
+      glow.current?.style.setProperty("--ox", `${geo.ox.toFixed(1)}px`);
     };
     const ro = new ResizeObserver(measure);
     ro.observe(hero);
@@ -97,7 +102,10 @@ export function HeroStamp({ sealText }: { sealText: string }) {
       springStep(px, target.x, dt);
       springStep(py, target.y, dt);
 
-      sprite.current?.style.setProperty("transform", `translate3d(${px.x.toFixed(1)}px,${py.x.toFixed(1)}px,0)`);
+      sprite.current?.style.setProperty(
+        "transform",
+        `translate3d(${(px.x - geo.ox).toFixed(1)}px,${py.x.toFixed(1)}px,0)`,
+      );
       const g = glow.current?.style;
       g?.setProperty("--lx", `${px.x.toFixed(1)}px`);
       g?.setProperty("--ly", `${py.x.toFixed(1)}px`);
