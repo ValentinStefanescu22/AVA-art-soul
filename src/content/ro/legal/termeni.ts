@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const TERMENI: LegalDoc = {
   page: "termeni",
   h1: "Termeni și condiții",
-  updated: "[DATA]",
+  updated: "27 noiembrie 2026",
   sections: [
     {
       id: "cine-suntem",

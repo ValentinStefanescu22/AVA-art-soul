@@ -1,4 +1,4 @@
-// English translation of src/content/ro/contact.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/contact.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 export const CONTACT_PAGE = {
   title: "Contact",
   lede: "We’ll answer within 24 hours.",
@@ -28,7 +28,7 @@ export const CONTACT_PAGE = {
   consentBefore: "I agree to my details being used to get a reply, according to the ",
   consentLink: "Privacy policy",
   consentAfter: ".",
-  // Propuse de Claude, de aprobat: the canvas has no error or sending states.
+  // propus de Claude, aprobat de Vali (27 nov 2026): the canvas has no error or sending states.
   sending: "Sending…",
   errors: {
     topics: "Please choose at least one option.",

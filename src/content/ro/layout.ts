@@ -61,8 +61,8 @@ export const LAYOUT_COPY = {
   dragToClose: "Trage în jos ca să închizi",
   language: "Limba site-ului",
   back: "Ce oferim",
-  breadcrumb: "Unde te afli", // propus de Claude, de aprobat (screen-reader label)
-  skip: "Sari la conținut", // propus de Claude, de aprobat: visible only when tabbing, first thing on the page
+  breadcrumb: "Unde te afli", // propus de Claude, aprobat de Vali (27 nov 2026) (screen-reader label)
+  skip: "Sari la conținut", // propus de Claude, aprobat de Vali (27 nov 2026): visible only when tabbing, first thing on the page
   footer: {
     label: "Subsol",
     office: "Sediu:",
@@ -80,20 +80,20 @@ export const LAYOUT_COPY = {
     consentBefore: "Sunt de acord să primesc emailuri de la AVA Art & Soul. Am citit ",
     consentLink: "Politica de confidențialitate",
     consentAfter: ".",
-    // The thank-you with the 5% code (propus de Claude, de aprobat). `code` must match the promotion code in Stripe (Live).
+    // The thank-you with the 5% code (propus de Claude, aprobat de Vali (27 nov 2026)). `code` must match the promotion code in Stripe (Live).
     done: "Mulțumesc! Codul tău de 5%:",
     code: "BUNVENIT5",
     doneNote: "Îl primești și pe email. Îl scrii la plata cu cardul, ca să primești reducerea.",
     copyCode: "Copiază codul",
     copied: "Copiat",
-    // Error messages: propuse de Claude (20 nov 2026), de aprobat.
+    // Error messages: propus de Claude, aprobat de Vali (27 nov 2026).
     errorEmail: "Scrie o adresă de email validă, de exemplu nume@exemplu.ro.",
     errorConsent: "Bifează acordul, ca să te putem abona.",
     errorNetwork: "Nu am reușit să te abonăm acum. Te rog încearcă din nou peste câteva minute.",
   },
 } as const;
 
-/** The Cal.com calendar on Consiliere and Atelier privat (E8). Propus de Claude, de aprobat. */
+/** The Cal.com calendar on Consiliere and Atelier privat (E8). propus de Claude, aprobat de Vali (27 nov 2026). */
 export const CAL_COPY = {
   loading: "Se încarcă calendarul…",
   frameTitle: "Calendarul de programări al Alessiei",

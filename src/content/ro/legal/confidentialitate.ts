@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const CONFIDENTIALITATE: LegalDoc = {
   page: "confidentialitate",
   h1: "Politica de confidențialitate",
-  updated: "[DATA]",
+  updated: "27 noiembrie 2026",
   sections: [
     {
       id: "cine-raspunde-de-datele-tale",
@@ -81,13 +81,16 @@ export const CONFIDENTIALITATE: LegalDoc = {
             [{ b: "Stripe" }, " (plăți online), Stripe Payments Europe, Limited, Irlanda;"],
             [{ b: "Cal.com" }, " (calendarul de programări), Cal.com, Inc., SUA;"],
             [{ b: "MailerLite" }, " (emailurile cu noutăți), MailerLite UAB, Lituania;"],
-            [{ b: "Web3Forms" }, " (trimite pe email mesajele din formulare), [OPERATORUL WEB3FORMS ȘI ȚARA];"],
+            [{ b: "Web3Forms" }, " (trimite pe email mesajele din formulare), Web3Creative, India;"],
             [{ b: "Google" }, ` (căsuța de email ${CONTACT.email}), Google Ireland Limited;`],
             [
               { b: "Cloudflare" },
               " (găzduirea site-ului, a înscrierilor și a unei copii a mesajelor din formulare, plus statisticile de vizitare fără cookies), Cloudflare, Inc., SUA;",
             ],
-            [{ b: "[PROGRAMUL DE FACTURARE]" }, " și contabila noastră, pentru facturi și evidența contabilă."],
+            [
+              { b: "Oblio" },
+              " (programul de facturare), România, și contabila noastră, pentru facturi și evidența contabilă.",
+            ],
           ],
         },
         p(

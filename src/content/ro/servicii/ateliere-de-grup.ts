@@ -29,14 +29,14 @@ export const GRUP_TICKETS = {
   payCard: "Plata cu card",
   soldOut: "Sold out",
   nextOne: "Vezi următorul atelier",
-  /** Propus de Claude, de aprobat: shown when no date is set yet. */
+  /** propus de Claude, aprobat de Vali (27 nov 2026): shown when no date is set yet. */
   none: "Data următorului atelier o anunț în curând.",
 };
 
-/** E8: live seats and paying by bank transfer (propus de Claude, de aprobat). */
+/** E8: live seats and paying by bank transfer (propus de Claude, aprobat de Vali (27 nov 2026)). */
 export const GRUP_TRANSFER = {
   // plain strings, not functions: these texts travel to a client component ({n} = seats left)
-  // The seats left, live on every ticket (Vali, 25 nov 2026; propus de Claude, de aprobat).
+  // The seats left, live on every ticket (Vali, 25 nov 2026; propus de Claude, aprobat de Vali (27 nov 2026)).
   seats: {
     one: "Ultimul loc liber",
     many: "Mai sunt {n} locuri libere",
@@ -49,7 +49,7 @@ export const GRUP_TRANSFER = {
   name: "Nume și prenume",
   email: "Email",
   phone: "Telefon",
-  address: "Adresa de facturare", // propus de Claude, de aprobat
+  address: "Adresa de facturare", // propus de Claude, aprobat de Vali (27 nov 2026)
   terms: ["Am citit ", "regulile de înscriere, plată și anulare", " și sunt de acord cu ele."],
   photo: "Sunt de acord să apar în fotografiile de la atelier (opțional).",
   submit: "Rezervă locul",

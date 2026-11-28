@@ -1,4 +1,4 @@
-// English translation of src/content/ro/confirmare.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/confirmare.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 export const CONF_COMMON = {
   home: "Back to the home page",
 };
@@ -22,7 +22,7 @@ export const MULTUMIM = {
   addressInEmail: "The exact address is in the email",
   paid: (price: string) => `1 seat · ${price} · paid`,
   timeTodo: "[TIME]",
-  /** Propus de Claude, de aprobat: the ticket when the link carries no known workshop (no date invented). */
+  /** propus de Claude, aprobat de Vali (27 nov 2026): the ticket when the link carries no known workshop (no date invented). */
   generic: {
     weekday: "date",
     day: "–",
@@ -51,7 +51,7 @@ export const PROGRAMARE = {
   pendingStamp: "Sent",
   pending: "Alessia Văideanu · awaiting confirmation",
   detail: "{ora} · {min} minutes",
-  /** Propus de Claude, de aprobat: Cal.com (E8) will fill in the real service, date and time. */
+  /** propus de Claude, aprobat de Vali (27 nov 2026): Cal.com (E8) will fill in the real service, date and time. */
   generic: {
     weekday: "date",
     day: "–",

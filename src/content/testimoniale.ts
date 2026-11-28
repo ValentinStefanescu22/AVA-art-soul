@@ -17,7 +17,7 @@ export function testimonialText(t: Testimonial, lang: Locale): { quote: string; 
   return { quote: (lang === "en" ? t.en?.quote : undefined) ?? t.quote, name: t.name };
 }
 
-// en: Claude, to be checked by Alessia
+// en: Claude; approved by Vali, 2026-11-27
 export const TESTIMONIALE: Testimonial[] = [
   {
     quote: "Foarte frumos și cozy, chiar am reușit să reflect asupra mea cât timp lucram cu lutul.",

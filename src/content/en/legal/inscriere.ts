@@ -1,11 +1,11 @@
-// English translation of src/content/ro/legal/inscriere.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/legal/inscriere.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import { CONTACT, LEGAL } from "@/content/ro/layout";
 import { BR, p, type LegalDoc } from "./types";
 
 export const INSCRIERE: LegalDoc = {
   page: "inscriere",
   h1: "Registration, payment and cancellation",
-  updated: "[DATE]",
+  updated: "27 November 2026",
   sections: [
     {
       id: "cum-te-inscrii",
@@ -14,12 +14,12 @@ export const INSCRIERE: LegalDoc = {
         p(
           "You register for group workshops from the workshop page, with the “Sign me up” button, and pay online by card. Payment is made through a secure Stripe page; your card details never pass through our site.",
         ),
-        // propus de Claude, de aprobat: transferul bancar la atelierele de grup (CLAUDE.md, „Înscrieri și plăți”) și regula de
+        // propus de Claude, aprobat de Vali (27 nov 2026): transferul bancar la atelierele de grup (CLAUDE.md, „Înscrieri și plăți”) și regula de
         // 48 de ore (propusă, încă neaprobată de Alessia / Vali; dacă nu se aprobă, se șterge propoziția a doua).
         p(
           "You can also pay by bank transfer. Your place is reserved for 48 hours, and if the payment doesn’t arrive in that time, the place is released.",
         ),
-        // propus de Claude, de aprobat: metoda de plată la consiliere și atelierele private (CLAUDE.md, „Înscrieri și plăți”).
+        // propus de Claude, aprobat de Vali (27 nov 2026): metoda de plată la consiliere și atelierele private (CLAUDE.md, „Înscrieri și plăți”).
         p(
           "You book counselling sessions and private workshops from the calendar on their page. Payment is made online by card (Stripe), in the calendar itself, and the booking is made once you’ve paid.",
         ),

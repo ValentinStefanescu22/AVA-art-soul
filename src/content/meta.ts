@@ -4,7 +4,7 @@ import type { PageKey } from "@/lib/routes";
 
 export type PageMeta = { title: string; description: string };
 
-// Search-result title and description of every page. Propus de Claude (20 nov 2026), de aprobat de Alessia.
+// Search-result title and description of every page. propus de Claude, aprobat de Vali (27 nov 2026).
 // Titles get " · AVA Art & Soul" appended by the layout (except the home page, which carries the name itself).
 // Descriptions: 70–160 characters, checked by tests/unit/meta.test.ts.
 export const META: { ro: Record<PageKey, PageMeta> } & Partial<

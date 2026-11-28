@@ -5,7 +5,7 @@ import { GRUP_FAQ } from "@/content/en/servicii/ateliere-de-grup";
 import { PRIV_FAQ } from "@/content/en/servicii/atelier-privat";
 import { SCOLI_FAQ } from "@/content/en/servicii/scoli-si-copii";
 
-// English translation of src/content/ro/intrebari-frecvente.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/intrebari-frecvente.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 export const FAQ_PAGE = {
   title: "Frequently asked questions",
   lede: "Everything you often ask us, in one place.",
@@ -40,7 +40,7 @@ export const FAQ_GENERALE: readonly FaqItem[] = [
   {
     q: "How do I sign up and how do I pay?",
     a: [
-      // propus de Claude, de aprobat: documentul spunea doar „transfer bancar”; din 15 nov 2026 plata e și online (CLAUDE.md).
+      // propus de Claude, aprobat de Vali (27 nov 2026): documentul spunea doar „transfer bancar”; din 15 nov 2026 plata e și online (CLAUDE.md).
       "Press “Sign me up” on the workshop you like and fill in the form. You can pay online by card or by bank transfer, and your place is confirmed once the full payment is made.",
     ],
   },

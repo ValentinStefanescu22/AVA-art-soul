@@ -1,11 +1,11 @@
-// English translation of src/content/ro/legal/confidentialitate.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/legal/confidentialitate.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import { CONTACT, LEGAL } from "@/content/ro/layout";
 import { p, type LegalDoc } from "./types";
 
 export const CONFIDENTIALITATE: LegalDoc = {
   page: "confidentialitate",
   h1: "Privacy policy",
-  updated: "[DATE]",
+  updated: "27 November 2026",
   sections: [
     {
       id: "cine-raspunde-de-datele-tale",
@@ -81,13 +81,16 @@ export const CONFIDENTIALITATE: LegalDoc = {
             [{ b: "Stripe" }, " (online payments), Stripe Payments Europe, Limited, Ireland;"],
             [{ b: "Cal.com" }, " (booking calendar), Cal.com, Inc., USA;"],
             [{ b: "MailerLite" }, " (news emails), MailerLite UAB, Lithuania;"],
-            [{ b: "Web3Forms" }, " (sends form messages to our email), [WEB3FORMS OPERATOR AND COUNTRY];"],
+            [{ b: "Web3Forms" }, " (sends form messages to our email), Web3Creative, India;"],
             [{ b: "Google" }, ` (the ${CONTACT.email} mailbox), Google Ireland Limited;`],
             [
               { b: "Cloudflare" },
               " (hosting the site, the sign-ups and a copy of the form messages, plus cookie-free visit statistics), Cloudflare, Inc., USA;",
             ],
-            [{ b: "[INVOICING SOFTWARE]" }, " and our accountant, for invoices and accounting records."],
+            [
+              { b: "Oblio" },
+              " (invoicing software), Romania, and our accountant, for invoices and accounting records.",
+            ],
           ],
         },
         p(

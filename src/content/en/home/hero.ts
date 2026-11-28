@@ -1,4 +1,4 @@
-// English translation of src/content/ro/home/hero.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/home/hero.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 export const HERO = {
   strip: {
     label: "Next workshop",

@@ -6,7 +6,7 @@ import { BR, p, type LegalDoc } from "./types";
 export const INSCRIERE: LegalDoc = {
   page: "inscriere",
   h1: "Înscriere, plată și anulare",
-  updated: "[DATA]",
+  updated: "27 noiembrie 2026",
   sections: [
     {
       id: "cum-te-inscrii",
@@ -15,12 +15,12 @@ export const INSCRIERE: LegalDoc = {
         p(
           "La atelierele de grup te înscrii din pagina atelierului, cu butonul „Mă înscriu”, și plătești online, cu cardul. Plata se face printr-o pagină securizată Stripe; datele cardului nu trec prin site-ul nostru.",
         ),
-        // propus de Claude, de aprobat: transferul bancar la atelierele de grup (CLAUDE.md, „Înscrieri și plăți”) și regula de
+        // propus de Claude, aprobat de Vali (27 nov 2026): transferul bancar la atelierele de grup (CLAUDE.md, „Înscrieri și plăți”) și regula de
         // 48 de ore (propusă, încă neaprobată de Alessia / Vali; dacă nu se aprobă, se șterge propoziția a doua).
         p(
           "Poți plăti și prin transfer bancar. Locul ți se rezervă 48 de ore, iar dacă plata nu ajunge în acest timp, locul se eliberează.",
         ),
-        // propus de Claude, de aprobat: plata la consiliere și atelierele private (Vali, 27 nov 2026: doar card, înainte de programare).
+        // propus de Claude, aprobat de Vali (27 nov 2026): plata la consiliere și atelierele private (Vali, 27 nov 2026: doar card, înainte de programare).
         p(
           "Ședințele de consiliere și atelierele private le programezi din calendarul de pe pagina lor. Plata se face online, cu cardul (Stripe), chiar în calendar, iar programarea se face după plată.",
         ),

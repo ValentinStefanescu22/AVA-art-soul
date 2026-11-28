@@ -4,7 +4,7 @@ import type { FaqItem } from "@/content/ro/faq";
 import type { PrivWorkshop } from "@/content/ro/servicii/atelier-privat";
 import { partyTypes, type PartyCopy } from "@/lib/cal";
 
-// English translation of src/content/ro/servicii/atelier-privat.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/servicii/atelier-privat.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 
 export const PRIV_HERO: ServiceHeroCopy = {
   label: "Growth through art",

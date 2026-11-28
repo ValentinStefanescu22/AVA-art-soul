@@ -1,4 +1,4 @@
-// English translation of src/content/ro/home/urmatorul-atelier.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/home/urmatorul-atelier.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import type { ImageKey } from "@/generated/images";
 
 type Photo = { image: ImageKey; alt: string; position: string };
@@ -35,33 +35,33 @@ export const URMATORUL = {
     avatarImage: "alessia-stamp" as ImageKey,
     photos: [
       {
-        image: "atelier-hero",
-        alt: "The October workshop table: people working with clay, with tea and cake",
-        position: "62% 50%",
-      },
-      {
-        image: "servicii-companii",
-        alt: "Two participants passing a clay bowl from hand to hand at the October workshop",
+        image: "galerie-pauza-2-img-0081",
+        alt: "Participants shaping bowls at a table decorated with red berry sprigs",
         position: "40% 50%",
       },
       {
-        image: "placeholder-pictat",
-        alt: "A woman painting a ceramic bowl with a brush (temporary photo)",
-        position: "42% 50%",
+        image: "galerie-pauza-2-img-0178",
+        alt: "A participant works a clay slab under the round lamp",
+        position: "40% 50%",
       },
       {
-        image: "atelier-hero",
-        alt: "Homemade cake and mugs on the October workshop table",
-        position: "52% 60%",
+        image: "galerie-pauza-2-img-0098",
+        alt: "A participant gets help shaping her bowl",
+        position: "50% 50%",
       },
       {
-        image: "placeholder-piese",
-        alt: "Fired ceramic bowls in different colours (temporary photo)",
+        image: "galerie-pauza-2-img-0232",
+        alt: "A brush paints a clay bowl yellow and green",
+        position: "45% 50%",
+      },
+      {
+        image: "galerie-liceu-1-img-0949",
+        alt: "A clay dish with eyes and its tongue sticking out, painted red",
         position: "50% 50%",
       },
     ] satisfies Photo[],
   },
-  // propus de Claude, de aprobat: shown only when no workshop date is set.
+  // propus de Claude, aprobat de Vali (27 nov 2026): shown only when no workshop date is set.
   empty: {
     text: "I’ll announce the next workshop date soon.",
     link: "See the group workshops",

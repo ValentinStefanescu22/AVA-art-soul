@@ -81,9 +81,9 @@ describe("the legal pages", () => {
     expect(text).toContain(CONTACT.email);
   });
 
-  it("show the last-update date as a visible placeholder", async () => {
+  it("show the last-update date (Claude updates it whenever a legal page changes)", async () => {
     render(await Cookies({ params }));
-    expect(screen.getByText("[DATA]")).toBeInTheDocument();
+    expect(screen.getByText(/\d{1,2} \p{L}+ 20\d\d/u)).toBeInTheDocument();
   });
 
   it("Înscriere keeps the open question for the accountant visible, and never the workshop address", async () => {

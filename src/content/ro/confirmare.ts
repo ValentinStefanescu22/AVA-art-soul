@@ -1,5 +1,5 @@
 // Mulțumim, Programarea e făcută, 404. Text copied from the canvas: Confirmare2Bilet, ConfirmareProgramare, Pagina404.
-// Pieces marked „propus de Claude, de aprobat” are generic stand-ins for details that arrive from Stripe / Cal.com in E8.
+// Pieces marked „propus de Claude, aprobat de Vali (27 nov 2026)” are generic stand-ins for details that arrive from Stripe / Cal.com in E8.
 
 export const CONF_COMMON = {
   home: "Înapoi la pagina principală",
@@ -24,7 +24,7 @@ export const MULTUMIM = {
   addressInEmail: "Adresa exactă e în email",
   paid: (price: string) => `1 loc · ${price} · plătit`,
   timeTodo: "[ORA]",
-  /** Propus de Claude, de aprobat: the ticket when the link carries no known workshop (no date invented). */
+  /** propus de Claude, aprobat de Vali (27 nov 2026): the ticket when the link carries no known workshop (no date invented). */
   generic: {
     weekday: "data",
     day: "–",
@@ -37,12 +37,12 @@ export const MULTUMIM = {
 
 export const PROGRAMARE = {
   title: "Programarea e făcută.",
-  // propus de Claude, de aprobat (E8): the paid sessions wait for Alessia to confirm, so the lede no longer says „confirmarea”
+  // propus de Claude, aprobat de Vali (27 nov 2026) (E8): the paid sessions wait for Alessia to confirm, so the lede no longer says „confirmarea”
   lede: "Ți-am trimis pe email toate detaliile programării.",
   steps: [
     { title: "Verifică emailul", text: "Dacă e o ședință online, linkul e în invitație." },
     {
-      // propus de Claude, de aprobat (Vali, 27 nov 2026: plata cu cardul, în calendar, înainte de programare)
+      // propus de Claude, aprobat de Vali (27 nov 2026) (Vali, 27 nov 2026: plata cu cardul, în calendar, înainte de programare)
       title: "Ședințele plătite",
       text: "Le plătești cu cardul chiar în calendar, când te programezi; programarea se face după plată. Discuția de cunoaștere de 15 minute e gratuită.",
     },
@@ -52,11 +52,11 @@ export const PROGRAMARE = {
     },
   ],
   stamp: "Programat",
-  // propuse de Claude, de aprobat (E8): the ticket filled in from Cal.com
+  // propus de Claude, aprobat de Vali (27 nov 2026) (E8): the ticket filled in from Cal.com
   pendingStamp: "Trimis",
   pending: "Alessia Văideanu · așteaptă confirmarea",
   detail: "ora {ora} · {min} de minute",
-  /** Propus de Claude, de aprobat: Cal.com (E8) will fill in the real service, date and time. */
+  /** propus de Claude, aprobat de Vali (27 nov 2026): Cal.com (E8) will fill in the real service, date and time. */
   generic: {
     weekday: "data",
     day: "–",

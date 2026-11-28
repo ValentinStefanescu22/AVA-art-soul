@@ -1,7 +1,7 @@
 import type { ComingSoonCopy } from "@/components/servicii/ComingSoon";
 import { LAYOUT_COPY } from "@/content/en/layout";
 
-// English translation of src/content/ro/servicii/retreaturi.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/servicii/retreaturi.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 
 export const RETREATURI: ComingSoonCopy = {
   crumb: "Retreats",

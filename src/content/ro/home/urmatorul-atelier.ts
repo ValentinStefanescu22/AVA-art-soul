@@ -22,7 +22,7 @@ export const URMATORUL = {
   seatsTaken: (n: number) => `Toate cele ${n} locuri sunt ocupate`,
   seatsFree: (n: number) => `Doar ${n} locuri`,
   seatsCall: (n: number) => `Doar ${n} locuri, rezervă-ți locul acum`,
-  /** Live, once the site knows how many are left (propus de Claude, de aprobat). */
+  /** Live, once the site knows how many are left (propus de Claude, aprobat de Vali (27 nov 2026)). */
   seatsLive: {
     one: "Ultimul loc liber",
     many: "Mai sunt {n} locuri libere",
@@ -41,36 +41,36 @@ export const URMATORUL = {
     end: "Piesa modelată și pictată de tine rămâne a ta, după ardere.",
     nextWorkshops: "Următoarele ateliere",
     avatarImage: "alessia-stamp" as ImageKey,
-    /** One per frame: cover, the description in three parts, the last frame. */
+    /** One per frame: cover, the description in three parts, the last frame. From the gallery (Vali, 27 nov 2026). */
     photos: [
       {
-        image: "atelier-hero",
-        alt: "Masa atelierului din octombrie: oameni care lucrează lutul, cu ceai și prăjitură",
-        position: "62% 50%",
-      },
-      {
-        image: "servicii-companii",
-        alt: "Doi participanți își dau din mână în mână un bol de lut, la atelierul din octombrie",
+        image: "galerie-pauza-2-img-0081",
+        alt: "Participante modelează boluri la masa decorată cu crenguțe roșii",
         position: "40% 50%",
       },
       {
-        image: "placeholder-pictat",
-        alt: "O femeie pictează un bol de ceramică cu pensula (fotografie provizorie)",
-        position: "42% 50%",
+        image: "galerie-pauza-2-img-0178",
+        alt: "O participantă lucrează o placă de lut sub lampa rotundă",
+        position: "40% 50%",
       },
       {
-        image: "atelier-hero",
-        alt: "Prăjitură făcută în casă și căni pe masa atelierului din octombrie",
-        position: "52% 60%",
+        image: "galerie-pauza-2-img-0098",
+        alt: "O participantă primește ajutor la modelarea bolului",
+        position: "50% 50%",
       },
       {
-        image: "placeholder-piese",
-        alt: "Boluri de ceramică arse, în culori diferite (fotografie provizorie)",
+        image: "galerie-pauza-2-img-0232",
+        alt: "O pensulă pictează un bol de lut în galben și verde",
+        position: "45% 50%",
+      },
+      {
+        image: "galerie-liceu-1-img-0949",
+        alt: "O farfurie de lut cu ochi și limba scoasă, pictată în roșu",
         position: "50% 50%",
       },
     ] satisfies Photo[],
   },
-  // propus de Claude, de aprobat: shown only when no workshop date is set.
+  // propus de Claude, aprobat de Vali (27 nov 2026): shown only when no workshop date is set.
   empty: {
     text: "Data următorului atelier o anunț în curând.",
     link: "Vezi atelierele de grup",

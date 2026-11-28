@@ -1,4 +1,4 @@
-// English translation of src/content/ro/layout.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/layout.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import type { PageKey } from "@/lib/routes";
 
 export { CONTACT, LEGAL } from "@/content/ro/layout";
@@ -41,8 +41,8 @@ export const LAYOUT_COPY = {
   dragToClose: "Drag down to close",
   language: "Site language",
   back: "What we offer",
-  breadcrumb: "You are here", // propus de Claude, de aprobat (screen-reader label)
-  skip: "Skip to content", // propus de Claude, de aprobat: visible only when tabbing, first thing on the page
+  breadcrumb: "You are here", // propus de Claude, aprobat de Vali (27 nov 2026) (screen-reader label)
+  skip: "Skip to content", // propus de Claude, aprobat de Vali (27 nov 2026): visible only when tabbing, first thing on the page
   footer: {
     label: "Footer",
     office: "Registered office:",
@@ -60,13 +60,13 @@ export const LAYOUT_COPY = {
     consentBefore: "I agree to receive emails from AVA Art & Soul. I have read the ",
     consentLink: "Privacy policy",
     consentAfter: ".",
-    // The thank-you with the 5% code (Claude, to be checked). `code` must match the promotion code in Stripe (Live).
+    // The thank-you with the 5% code (Claude; approved by Vali, 2026-11-27). `code` must match the promotion code in Stripe (Live).
     done: "Thank you! Your 5% code:",
     code: "BUNVENIT5",
     doneNote: "It’s in your inbox too. Enter it when you pay by card to get the discount.",
     copyCode: "Copy the code",
     copied: "Copied",
-    // Error messages: propuse de Claude (20 nov 2026), de aprobat.
+    // Error messages: propus de Claude, aprobat de Vali (27 nov 2026).
     errorEmail: "Please enter a valid email address, for example name@example.com.",
     errorConsent: "Please tick the box so we can subscribe you.",
     errorNetwork: "We couldn’t subscribe you just now. Please try again in a few minutes.",

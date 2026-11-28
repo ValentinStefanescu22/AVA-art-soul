@@ -41,14 +41,14 @@ export const FAQ_GENERALE: readonly FaqItem[] = [
   {
     q: "Cum mă înscriu și cum plătesc?",
     a: [
-      // propus de Claude, de aprobat: documentul spunea doar „transfer bancar”; din 15 nov 2026 plata e și online (CLAUDE.md).
+      // propus de Claude, aprobat de Vali (27 nov 2026): documentul spunea doar „transfer bancar”; din 15 nov 2026 plata e și online (CLAUDE.md).
       "Apeși pe „Mă înscriu” la atelierul care îți place și completezi formularul. Plata se face online, cu cardul, sau prin transfer bancar, iar locul tău e confirmat după plata integrală.",
     ],
   },
   {
     q: "Ce se întâmplă dacă nu mai pot ajunge?",
     a: [
-      // Vali, 28 nov 2026: 48 de ore la ateliere, 24 de ore la consiliere (formularea: propusă de Claude, de aprobat)
+      // Vali, 27 nov 2026: 48 de ore la ateliere, 24 de ore la consiliere (formularea: propus de Claude, aprobat de Vali (27 nov 2026))
       "La ateliere, dacă mă anunți cu cel puțin 48 de ore înainte, îți păstrez locul la următorul atelier sau reprogramăm atelierul „Dezvoltare prin artă”. La consiliere, reprogramăm ședința dacă mă anunți cu cel puțin 24 de ore înainte. Dacă anunți mai târziu, suma achitată nu se returnează.",
     ],
   },

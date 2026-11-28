@@ -269,7 +269,7 @@ export type Album = {
 };
 
 export const ALBUMS: readonly Album[] = [
-  // en: Claude, to be checked by Alessia
+  // en: Claude; approved by Vali, 2026-11-27
   {
     id: "toate",
     title: "Toate fotografiile",

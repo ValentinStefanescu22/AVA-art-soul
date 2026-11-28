@@ -116,7 +116,7 @@ Testează întâi în modul Test al Stripe (aceiași pași, cu cheile `…_test_
 
 ### 7.4 Programări: Cal.com (făcut de Vali, 24 nov 2026)
 
-Cont `cal.com/ava-art-soul`, conectat la Google Calendar-ul ava.events.26@gmail.com. Tipurile, cu slug-urile din `src/content/*/servicii/consiliere.ts` (`cal`) și `src/lib/cal.ts` (`partySlug`): `discutie-de-cunoastere` (15 min, gratuită), `sedinta-de-consiliere-60` (180 lei), `sedinta-de-consiliere-90` (270 lei) și, pentru „Dezvoltare prin artă” (90 min, 1–3 persoane, adult 250 lei, copil / adolescent 220 lei; Vali, 28 nov 2026), câte un tip pentru fiecare amestec:
+Cont `cal.com/ava-art-soul`, conectat la Google Calendar-ul ava.events.26@gmail.com. Tipurile, cu slug-urile din `src/content/*/servicii/consiliere.ts` (`cal`) și `src/lib/cal.ts` (`partySlug`): `discutie-de-cunoastere` (15 min, gratuită), `sedinta-de-consiliere-60` (180 lei), `sedinta-de-consiliere-90` (270 lei) și, pentru „Dezvoltare prin artă” (90 min, 1–3 persoane, adult 250 lei, copil / adolescent 220 lei; Vali, 27 nov 2026), câte un tip pentru fiecare amestec:
 
 | Slug | Preț |
 |---|---|
@@ -142,7 +142,7 @@ Doar cu cardul, înainte ca programarea să se facă; fără transfer bancar la 
 2. La fiecare tip plătit: **Apps** → Stripe → pornit, prețul în **RON**. Fără „Requires confirmation”.
 3. Testează o dată cu cardul tău: alegi ora, plătești în calendar, primești emailul de confirmare, iar ora dispare pentru ceilalți; apoi refund în Stripe și anulezi programarea în Cal.com.
 
-Pe site, la o ședință plătită omul rămâne în calendar cât plătește (pagina de plată e a lui Cal.com). După plată, Cal.com își arată propria confirmare în calendar (testat de Vali pe 28 nov 2026), nu „Programarea e făcută”; e în regulă, emailul de confirmare vine de la Cal.com.
+Pe site, la o ședință plătită omul rămâne în calendar cât plătește (pagina de plată e a lui Cal.com). După plată, Cal.com își arată propria confirmare în calendar (testat de Vali pe 27 nov 2026), nu „Programarea e făcută”; e în regulă, emailul de confirmare vine de la Cal.com.
 
 ### 7.5 Ce mai trebuie completat
 

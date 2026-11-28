@@ -2,7 +2,7 @@ import type { HowCopy } from "@/components/servicii/HowItWorks";
 import type { ServiceHeroCopy } from "@/components/servicii/ServiceHero";
 import type { FaqItem } from "@/content/ro/faq";
 
-// English translation of src/content/ro/servicii/consiliere.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/servicii/consiliere.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 
 export const CONS_HERO: ServiceHeroCopy = {
   label: "1:1 counselling",

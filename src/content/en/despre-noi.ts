@@ -1,4 +1,4 @@
-// English translation of src/content/ro/despre-noi.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/despre-noi.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 /** One question of “The story”; `mark` is the sentence shown highlighted, `after` the text that follows it. */
 type Qa = { q: string; a: { text: string; mark?: string; after?: string } };
 

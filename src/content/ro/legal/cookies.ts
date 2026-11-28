@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const COOKIES: LegalDoc = {
   page: "cookies",
   h1: "Cookies",
-  updated: "[DATA]",
+  updated: "27 noiembrie 2026",
   sections: [
     {
       id: "ce-sunt-cookie-urile",

@@ -1,4 +1,4 @@
-// English translation of src/content/ro/legal/tabs.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/legal/tabs.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import type { PageKey } from "@/lib/routes";
 
 export const LEGAL_TABS: readonly { page: PageKey; label: string }[] = [
@@ -8,7 +8,7 @@ export const LEGAL_TABS: readonly { page: PageKey; label: string }[] = [
   { page: "confidentialitate", label: "Privacy policy" },
   { page: "cookies", label: "Cookies" },
 ];
-// propus de Claude, de aprobat (aria-label of the tabs)
+// propus de Claude, aprobat de Vali (27 nov 2026) (aria-label of the tabs)
 export const LEGAL_LABELS = {
   updated: "Last updated:",
   table: "Table:",

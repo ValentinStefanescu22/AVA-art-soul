@@ -4,13 +4,13 @@ import type { FaqItem } from "@/content/ro/faq";
 import type { ImageKey } from "@/generated/images";
 import { partyTypes, type PartyCopy } from "@/lib/cal";
 
-// Dezvoltare prin artă (fost „Atelier privat 1:1”, redenumit de Vali pe 28 nov 2026; slug-ul rămâne atelier-privat). Text copied from the canvas: PrivHero, PrivAteliere4Acordeon, PrivDetalii, PrivProgramare,
+// Dezvoltare prin artă (fost „Atelier privat 1:1”, redenumit de Vali pe 27 nov 2026; slug-ul rămâne atelier-privat). Text copied from the canvas: PrivHero, PrivAteliere4Acordeon, PrivDetalii, PrivProgramare,
 // PrivFaq (.aidesigner/canvas/project/).
 
 export const PRIV_HERO: ServiceHeroCopy = {
   label: "Dezvoltare prin artă",
   title: "Dezvoltare prin artă",
-  // Vali, 28 nov 2026: 1–3 persoane, adulți, copii și adolescenți (pastilele și finalul lede-ului: propuse de Claude, de aprobat)
+  // Vali, 27 nov 2026: 1–3 persoane, adulți, copii și adolescenți (pastilele și finalul lede-ului: propus de Claude, aprobat de Vali (27 nov 2026))
   lede: "Lutul, tu și eu. Un atelier de modelaj, în ritmul tău, fără grup și fără grabă. Pentru adulți, copii și adolescenți.",
   pills: ["pentru adulți și copii", "90 de minute", "pentru 1–3 persoane", "și ca voucher-cadou"],
   cta: { label: "Alege atelierul", to: { anchor: "#ateliere" } },
@@ -34,7 +34,7 @@ export type PrivWorkshop = {
   cta: string;
 };
 
-// propus de Claude, de aprobat (Vali, 28 nov 2026: cel mult 3 persoane, oricum amestecate)
+// propus de Claude, aprobat de Vali (27 nov 2026) (Vali, 27 nov 2026: cel mult 3 persoane, oricum amestecate)
 const OPTIONS = "Pentru 1–3 persoane, adulți sau copii, cum vreți (cupluri, mamă-fiică, frați), și ca voucher-cadou.";
 
 export const PRIV_WORKSHOPS = {
@@ -95,8 +95,8 @@ export const PRIV_HOW: HowCopy = {
   },
 };
 
-// Vali, 28 nov 2026: cel mult 3 persoane, oricum amestecate, fiecare cu prețul lui; plata cu cardul în Cal.com, înainte de
-// programare. Textele: propuse de Claude, de aprobat.
+// Vali, 27 nov 2026: cel mult 3 persoane, oricum amestecate, fiecare cu prețul lui; plata cu cardul în Cal.com, înainte de
+// programare. Textele: propus de Claude, aprobat de Vali (27 nov 2026).
 const PARTY: PartyCopy = {
   label: "Cine vine",
   name: "Dezvoltare prin artă",
@@ -131,7 +131,7 @@ export const PRIV_FAQ: readonly FaqItem[] = [
   },
   { q: "Pot oferi un atelier privat cadou?", a: ["Da, scrie-ne."] },
   { q: "Când primesc piesa?", a: ["După uscare și ardere, în aproximativ 4-6 săptămâni."] },
-  // propus de Claude, de aprobat (Vali, 28 nov 2026: 48 de ore la ateliere)
+  // propus de Claude, aprobat de Vali (27 nov 2026) (Vali, 27 nov 2026: 48 de ore la ateliere)
   {
     q: "Ce se întâmplă dacă nu mai putem ajunge?",
     a: [

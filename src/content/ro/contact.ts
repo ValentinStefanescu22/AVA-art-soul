@@ -28,7 +28,7 @@ export const CONTACT_PAGE = {
   consentBefore: "Sunt de acord ca datele mele să fie folosite ca să primesc un răspuns, conform ",
   consentLink: "Politicii de confidențialitate",
   consentAfter: ".",
-  // Propuse de Claude, de aprobat: the canvas has no error or sending states (the topics message is the canvas's).
+  // propus de Claude, aprobat de Vali (27 nov 2026): the canvas has no error or sending states (the topics message is the canvas's).
   sending: "Se trimite…",
   errors: {
     topics: "Alege cel puțin o variantă.",

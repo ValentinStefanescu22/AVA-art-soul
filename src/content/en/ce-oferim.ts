@@ -1,4 +1,4 @@
-// English translation of src/content/ro/ce-oferim.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/ce-oferim.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import { fromLei } from "@/content/ateliere";
 import type { ServiceTab } from "@/content/ro/ce-oferim";
 
@@ -99,7 +99,7 @@ export const CE_OFERIM = {
   ] satisfies readonly ServiceTab[],
   deCe: {
     title: "Why choose AVA Art & Soul?",
-    // en: Claude, to be checked by Alessia
+    // en: Claude; approved by Vali, 2026-11-27
     points: [
       {
         title: "Experiences shaped around you",

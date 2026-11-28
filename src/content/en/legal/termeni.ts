@@ -1,11 +1,11 @@
-// English translation of src/content/ro/legal/termeni.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/legal/termeni.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import { CONTACT, LEGAL } from "@/content/ro/layout";
 import { p, type LegalDoc } from "./types";
 
 export const TERMENI: LegalDoc = {
   page: "termeni",
   h1: "Terms and conditions",
-  updated: "[DATE]",
+  updated: "27 November 2026",
   sections: [
     {
       id: "cine-suntem",

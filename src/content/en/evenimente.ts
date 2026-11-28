@@ -1,4 +1,4 @@
-// English translation of src/content/ro/evenimente.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/evenimente.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import type { ComingSoonCopy } from "@/components/servicii/ComingSoon";
 import { RETREATURI } from "@/content/en/servicii/retreaturi";
 

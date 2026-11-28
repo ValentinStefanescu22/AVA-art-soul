@@ -2,7 +2,7 @@ import type { HowCopy } from "@/components/servicii/HowItWorks";
 import type { ServiceHeroCopy } from "@/components/servicii/ServiceHero";
 import type { FaqItem } from "@/content/ro/faq";
 
-// English translation of src/content/ro/servicii/pentru-companii.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/servicii/pentru-companii.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 
 export const COMP_HERO: ServiceHeroCopy = {
   label: "For companies",
@@ -93,7 +93,7 @@ export const COMP_OFERTA = {
   consentBefore: "I agree to my data being used to receive the quote, according to the ",
   consentLink: "Privacy Policy",
   consentAfter: ".",
-  // Propuse de Claude (20 nov 2026), de aprobat: the canvas has no error or thank-you states.
+  // propus de Claude, aprobat de Vali (27 nov 2026): the canvas has no error or thank-you states.
   sending: "Sending…",
   errors: {
     people: "Tell us how many people are on the team.",

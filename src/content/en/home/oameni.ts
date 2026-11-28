@@ -1,4 +1,4 @@
-// English translation of src/content/ro/home/oameni.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/home/oameni.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import type { ImageKey } from "@/generated/images";
 
 type BandItem = { image: ImageKey; alt: string; position: string };

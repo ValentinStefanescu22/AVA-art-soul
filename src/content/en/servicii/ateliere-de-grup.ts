@@ -3,7 +3,7 @@ import type { HowCopy } from "@/components/servicii/HowItWorks";
 import type { ServiceHeroCopy } from "@/components/servicii/ServiceHero";
 import type { FaqItem } from "@/content/ro/faq";
 
-// English translation of src/content/ro/servicii/ateliere-de-grup.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/servicii/ateliere-de-grup.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 
 export const GRUP_HERO: ServiceHeroCopy = {
   label: "Group workshops",
@@ -27,7 +27,7 @@ export const GRUP_TICKETS = {
   payCard: "Pay by card",
   soldOut: "Sold out",
   nextOne: "See the next workshop",
-  /** Propus de Claude, de aprobat: shown when no date is set yet. */
+  /** propus de Claude, aprobat de Vali (27 nov 2026): shown when no date is set yet. */
   none: "I’ll announce the date of the next workshop soon.",
 };
 
@@ -45,7 +45,7 @@ export const GRUP_TRANSFER = {
   name: "Full name",
   email: "Email",
   phone: "Phone",
-  address: "Billing address", // Claude, to be checked
+  address: "Billing address", // Claude; approved by Vali, 2026-11-27
   terms: ["I’ve read the ", "booking, payment and cancellation rules", " and I agree to them."],
   photo: "I’m happy to appear in photos from the workshop (optional).",
   submit: "Book my seat",

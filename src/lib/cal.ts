@@ -20,7 +20,7 @@ export function bookedHref(
 }
 
 /**
- * Dezvoltare prin artă (Vali, 28 nov 2026): 1–3 people, any mix of adults and children, each paying their price. Cal.com
+ * Dezvoltare prin artă (Vali, 27 nov 2026): 1–3 people, any mix of adults and children, each paying their price. Cal.com
  * has one price per event type, so there is one type per mix: „dezvoltare-prin-arta-2-adulti-1-copil”.
  */
 export const PARTY_MAX = 3;

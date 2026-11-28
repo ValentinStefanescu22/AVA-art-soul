@@ -94,7 +94,7 @@ export const COMP_OFERTA = {
   consentBefore: "Sunt de acord ca datele mele să fie folosite pentru a primi oferta, conform ",
   consentLink: "Politicii de confidențialitate",
   consentAfter: ".",
-  // Propuse de Claude (20 nov 2026), de aprobat: the canvas has no error or thank-you states.
+  // propus de Claude, aprobat de Vali (27 nov 2026): the canvas has no error or thank-you states.
   sending: "Se trimite…",
   errors: {
     people: "Scrie câte persoane sunt în echipă.",

@@ -1,4 +1,4 @@
-// English translation of src/content/ro/faq.ts (Claude, 2026-11-23); to be checked by Alessia.
+// English translation of src/content/ro/faq.ts (Claude, 2026-11-23); approved by Vali, 2026-11-27.
 import type { FaqPart as RoPart, FaqItem as RoItem } from "@/content/ro/faq";
 
 export type FaqPart = RoPart;

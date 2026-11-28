@@ -56,7 +56,7 @@ export const ATELIERE: Atelier[] = [
     soldOut: true,
     garland: false,
     stripe: null,
-    // en: Claude, to be checked by Alessia
+    // en: Claude; approved by Vali, 2026-11-27
     en: {
       title: "Ceramics & socialising workshop",
       description:
@@ -80,7 +80,7 @@ export const ATELIERE: Atelier[] = [
     garland: true,
     // Sold out before Stripe went Live (26 nov 2026): no card link
     stripe: null,
-    // en: Claude, to be checked by Alessia
+    // en: Claude; approved by Vali, 2026-11-27
     en: {
       title: "Christmas-themed workshop",
       description:
@@ -94,7 +94,7 @@ export const ATELIERE: Atelier[] = [
     time: "15:00",
     durationHours: [2, 3],
     title: "Atelier Vision Board „New Year Better Me”",
-    // First sentence from Vali (23 nov 2026); the rest propus de Claude, de aprobat.
+    // First sentence from Vali (23 nov 2026); the rest propus de Claude, aprobat de Vali (27 nov 2026).
     description:
       "Savurăm băuturi bune, alături de oameni frumoși. Ne oprim din graba de sfârșit de an, privim cu blândețe la ce a fost și ne imaginăm, cu foarfeca, lipiciul și culorile în mână, anul care vine. Pleci acasă cu propriul vision board și cu o intenție limpede pentru noul an.",
     // A partner place: its name and sector are fine on the site, the street is not.
@@ -105,7 +105,7 @@ export const ATELIERE: Atelier[] = [
     garland: true,
     // Stripe Live (26 nov 2026)
     stripe: { url: "https://book.stripe.com/9B64gs0cY8CKfuTfDZbjW01", linkId: "plink_1Ug3kZ2V56zlfyvEwRReEPkz" },
-    // en: Claude, to be checked by Alessia
+    // en: Claude; approved by Vali, 2026-11-27
     en: {
       title: "Vision Board workshop “New Year Better Me”",
       description:
@@ -129,7 +129,7 @@ export const ATELIERE: Atelier[] = [
     garland: true,
     // Stripe Live (26 nov 2026)
     stripe: { url: "https://book.stripe.com/fZufZa2l66uCdmL8bxbjW00", linkId: "plink_1Ug3gu2V56zlfyvEcRwYmI1M" },
-    // en: Claude, to be checked by Alessia
+    // en: Claude; approved by Vali, 2026-11-27
     en: {
       title: "Christmas-themed workshop",
       description:
