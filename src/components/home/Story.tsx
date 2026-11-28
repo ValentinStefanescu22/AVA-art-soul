@@ -2,12 +2,22 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Picture } from "@/components/ui/Picture";
-import type { ImageKey } from "@/generated/images";
+import { IMAGES, type ImageKey } from "@/generated/images";
 import s from "./urmatorul-atelier.module.css";
 
 export type StoryFrame = { image: ImageKey; alt: string; position: string; cover?: boolean; content: ReactNode };
 
 type Props = { frames: StoryFrame[]; who: ReactNode; labels: { prev: string; next: string } };
+
+/**
+ * The card is 9:16 and the photo covers it, so a landscape photo is drawn about 2.7× wider than the card: tell the
+ * browser that width, or it picks a file for the card's width and blows it up (soft photos, Vali, 28 nov 2026).
+ */
+function storySizes(image: ImageKey): string {
+  const { width, height } = IMAGES[image];
+  const k = (Math.max(1, width / height / (9 / 16)) * 1.08).toFixed(2); // 1.08: the slow zoom (scale(1.08))
+  return `(max-width: 820px) calc(min(100vw - 40px, 360px) * ${k}), calc(400px * ${k})`;
+}
 
 function Chevron() {
   return (
@@ -85,7 +95,7 @@ export function Story({ frames, who, labels }: Props) {
               key={i}
               image={f.image}
               alt={f.alt}
-              sizes="(max-width: 820px) min(100vw - 40px, 360px), 400px"
+              sizes={storySizes(f.image)}
               className={i === a ? s.on : undefined}
               style={{ objectPosition: f.position }}
             />
