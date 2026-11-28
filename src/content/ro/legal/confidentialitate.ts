@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const CONFIDENTIALITATE: LegalDoc = {
   page: "confidentialitate",
   h1: "Politica de confidențialitate",
-  updated: "27 noiembrie 2026",
+  updated: "28 noiembrie 2026",
   sections: [
     {
       id: "cine-raspunde-de-datele-tale",
@@ -105,10 +105,10 @@ export const CONFIDENTIALITATE: LegalDoc = {
       blocks: [
         {
           ul: [
-            ["datele de pe facturi: [PERIOADA PREVĂZUTĂ DE LEGEA CONTABILITĂȚII, DE CONFIRMAT CU CONTABILA];"],
-            ["datele de înscriere și programare: [PERIOADA] după atelier sau ședință;"],
-            ["notițele din ședințele de consiliere: [PERIOADA], apoi le ștergem;"],
-            ["mesajele din formularul de contact: [PERIOADA];"],
+            ["datele de pe facturi: 10 ani, cât cere legea contabilității;"],
+            ["datele de înscriere și programare: 3 ani după atelier sau ședință;"],
+            ["notițele din ședințele de consiliere: 1 an după ultima ședință, apoi le ștergem;"],
+            ["mesajele din formularele de pe site: 12 luni;"],
             ["emailul pentru noutăți: până te dezabonezi;"],
             ["fotografiile: până îți retragi acordul."],
           ],

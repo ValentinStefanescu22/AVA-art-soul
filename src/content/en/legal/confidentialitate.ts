@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const CONFIDENTIALITATE: LegalDoc = {
   page: "confidentialitate",
   h1: "Privacy policy",
-  updated: "27 November 2026",
+  updated: "28 November 2026",
   sections: [
     {
       id: "cine-raspunde-de-datele-tale",
@@ -105,10 +105,10 @@ export const CONFIDENTIALITATE: LegalDoc = {
       blocks: [
         {
           ul: [
-            ["invoice data: [PERIOD REQUIRED BY ACCOUNTING LAW, TO CONFIRM WITH THE ACCOUNTANT];"],
-            ["registration and booking data: [PERIOD] after the workshop or session;"],
-            ["notes from counselling sessions: [PERIOD], then we delete them;"],
-            ["messages from the contact form: [PERIOD];"],
+            ["invoice data: 10 years, as accounting law requires;"],
+            ["registration and booking data: 3 years after the workshop or session;"],
+            ["notes from counselling sessions: 1 year after the last session, then we delete them;"],
+            ["messages from the forms on the site: 12 months;"],
             ["email for news: until you unsubscribe;"],
             ["photos: until you withdraw your consent."],
           ],

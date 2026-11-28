@@ -188,10 +188,10 @@ Când datele ajung în afara Spațiului Economic European (de exemplu în SUA), 
 Nu vindem și nu închiriem datele tale nimănui.
 
 ### 4. Cât timp le păstrăm
-- datele de pe facturi: [PERIOADA PREVĂZUTĂ DE LEGEA CONTABILITĂȚII, DE CONFIRMAT CU CONTABILA];
-- datele de înscriere și programare: [PERIOADA] după atelier sau ședință;
-- notițele din ședințele de consiliere: [PERIOADA], apoi le ștergem;
-- mesajele din formularul de contact: [PERIOADA];
+- datele de pe facturi: 10 ani, cât cere legea contabilității;
+- datele de înscriere și programare: 3 ani după atelier sau ședință;
+- notițele din ședințele de consiliere: 1 an după ultima ședință, apoi le ștergem;
+- mesajele din formularele de pe site: 12 luni;
 - emailul pentru noutăți: până te dezabonezi;
 - fotografiile: până îți retragi acordul.
 
