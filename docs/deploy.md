@@ -39,7 +39,7 @@ Apoi **Settings → Secrets and variables → Actions → Variables** (publice, 
 | Nume | Valoare | Ce face |
 |---|---|---|
 | `DEPLOY_ENABLED` | `true` | pornește deploy-ul |
-| `SITE_URL` | `https://ava-art-soul.<ceva>.workers.dev` | URL-urile canonice, sitemap-ul și Open Graph |
+| `SITE_URL` | `https://avacreative.ro` (din 29 nov 2026; înainte, adresa `workers.dev`) | URL-urile canonice, sitemap-ul și Open Graph |
 | `SITE_INDEXABLE` | `false` | **rămâne `false` până la lansare.** La lansare, pe domeniul real, devine `true` și Google poate indexa. |
 | `CF_ANALYTICS_TOKEN` | (gol deocamdată) | Cloudflare Web Analytics, la lansare |
 | `NEWSLETTER_URL` | (gol deocamdată) | adresa formularului MailerLite, unde trimite abonarea la newsletter |
@@ -148,3 +148,17 @@ Pe site, la o ședință plătită omul rămâne în calendar cât plătește (p
 
 - ~~IBAN-ul~~: trecut pe 24 nov 2026 (`LEGAL.bank.iban` în `src/content/ro/layout.ts`), vizibil pe ecranul de după rezervarea prin transfer.
 - Regula de 48 de ore e propusă: trebuie aprobată și trecută în „Înscriere, plată și anulare”.
+
+## 8. Domeniul avacreative.ro (29 nov 2026)
+
+1. Cumpărat de la **ROTLD** (rotld.ro), pe VAIDEANU ALESSIA-ALEXANDRA PFA, cu sediul PFA-ului ca adresă (ROMARG nu găsea încă CUI-ul, PFA-ul fiind nou). Se reînnoiește anual. Titularul se poate schimba mai târziu (de ex. pe un SRL), prin ROTLD.
+2. Cloudflare → **Add a domain** → `avacreative.ro`, planul Free; la ROTLD, name serverele Cloudflare (`ezra` și `kenia.ns.cloudflare.com`).
+3. Workers & Pages → `ava-art-soul` → Settings → Domains & Routes → **Custom domain** `avacreative.ro` (Cloudflare face singur DNS-ul și certificatul).
+4. `www`: Rules → Redirect Rules → modelul „Redirect from WWW to root” (301, cu query string) + o înregistrare DNS `AAAA www 100::`, Proxied. SSL/TLS → Edge Certificates → **Always Use HTTPS**.
+5. GitHub → Variables: `SITE_URL` = `https://avacreative.ro`.
+6. Access: în aplicația pentru `/admin`, destinația `avacreative.ro` / `admin`.
+7. Stripe: la Payment Links, „After payment” → `https://avacreative.ro/ro/multumim?atelier=<id>`; webhook-ul existent editat la `https://avacreative.ro/api/stripe/webhook` (aceeași cheie `whsec_`).
+8. `workers_dev: false` în `wrangler.jsonc`: adresa veche nu mai servește site-ul. Destinația `workers.dev` din Access se poate șterge.
+
+La lansare: `SITE_INDEXABLE` = `true`, Google Search Console (proprietate de domeniu, verificată prin DNS în Cloudflare) și sitemap-ul `https://avacreative.ro/sitemap.xml`.
+

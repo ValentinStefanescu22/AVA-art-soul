@@ -32,7 +32,7 @@
     "ACCESS_TEAM": "ava-art-soul",
     "ACCESS_AUD": "b34cc51436e4a1e5569bdbb1a9a0294a8abdfa5c7af820fdcb7b3489f10bf868",
   },
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   // Workers Logs (free, 3 days): the Worker's errors, e.g. a refused Stripe call, show up under the Worker's Logs tab.
   "observability": { "enabled": true },
