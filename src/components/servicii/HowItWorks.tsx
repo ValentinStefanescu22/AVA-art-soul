@@ -68,7 +68,7 @@ export function HowItWorks({
         <aside className={`${s.co} ${card.portrait ? s.withPt : ""}`} aria-label={card.title} data-reveal="">
           {card.portrait && (
             <div className={s.pt}>
-              <Picture image="alessia" alt={card.portrait.alt} sizes="96px" />
+              <Picture image="alessia-stamp" alt={card.portrait.alt} sizes="96px" />
             </div>
           )}
           <div>

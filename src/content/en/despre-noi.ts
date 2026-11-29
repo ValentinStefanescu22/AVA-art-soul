@@ -40,8 +40,8 @@ export const DESPRE = {
   formari: {
     title: "Training",
     items: [
-      { title: "Personal development counsellor", where: "Sandonia Institute", when: "2026" },
-      { title: "Bachelor’s degree in Psychology", where: "Transilvania University of Brașov", when: "2026" },
+      { title: "Personal development counsellor", where: "Sandonia Institute" },
+      { title: "Bachelor’s degree in Psychology", where: "Transilvania University of Brașov" },
       {
         title: "Master’s: Psychodiagnosis, Unifying Experiential Psychotherapy and Personal Development",
         where: "FPSE, University of Bucharest",
@@ -57,7 +57,6 @@ export const DESPRE = {
     people: [
       { name: "Samargiu Casandra", role: "Social Media & Brand Manager" },
       { name: "Ramona Nichifor", role: "Collaborator · Art & Stories" },
-      { name: "Iuliana Petrescu", role: "Collaborator · Facilitator" },
       { name: "Valentin Stefanescu", role: "IT Specialist" },
     ],
   },

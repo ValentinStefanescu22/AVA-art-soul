@@ -39,11 +39,12 @@ export const DESPRE = {
       },
     ] as readonly Qa[],
   },
+  // fără anii de absolvire (Vali, 29 nov 2026)
   formari: {
     title: "Formări",
     items: [
-      { title: "Consilier pentru dezvoltare personală", where: "Sandonia Institute", when: "2026" },
-      { title: "Licență în Psihologie", where: "Universitatea Transilvania Brașov", when: "2026" },
+      { title: "Consilier pentru dezvoltare personală", where: "Sandonia Institute" },
+      { title: "Licență în Psihologie", where: "Universitatea Transilvania Brașov" },
       {
         title: "Masterat: Psihodiagnoză, Psihoterapie Experiențială Unificatoare și Dezvoltare Personală",
         where: "FPSE, Universitatea din București",
@@ -56,10 +57,10 @@ export const DESPRE = {
     title: "Comunitatea AVA",
     intro:
       "Comunitatea AVA înseamnă oamenii alături de care creez și cei care iau parte la evenimentele noastre. AVA este proiectul meu, dar îmi place să creez experiențe și alături de alți artiști și antreprenori care cred în aceleași lucruri ca mine.",
+    // Iuliana Petrescu scoasă (Vali, 29 nov 2026)
     people: [
       { name: "Samargiu Casandra", role: "Social Media & Brand Manager" },
       { name: "Ramona Nichifor", role: "Colaboratoare · Artă & Povești" },
-      { name: "Iuliana Petrescu", role: "Colaboratoare · Facilitatoare" },
       { name: "Valentin Stefanescu", role: "Specialist IT" },
     ],
   },

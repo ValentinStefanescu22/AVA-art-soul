@@ -211,7 +211,7 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
  */
 export const OG_IMAGE: Record<PageKey, ImageKey> = {
   acasa: "atelier-hero",
-  despreNoi: "alessia",
+  despreNoi: "alessia-foto",
   ceOferim: "servicii-grup",
   ateliereDeGrup: "galerie-pauza-2-img-0091",
   pentruCompanii: "placeholder-companii",

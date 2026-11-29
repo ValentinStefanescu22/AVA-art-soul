@@ -32,7 +32,7 @@ export default async function DespreNoi({ params }: Props) {
             <span className={`${s.role} ${s.a2}`}>{hero.role}</span>
           </div>
           <figure className={s.fig}>
-            <Picture image="alessia-sand" alt={hero.photoAlt} sizes="(max-width: 980px) 420px, 540px" priority />
+            <Picture image="alessia-foto" alt={hero.photoAlt} sizes="(max-width: 980px) 420px, 540px" priority />
           </figure>
           <div className={`${s.txt} ${s.a3}`}>
             <p className={s.lede}>{hero.lede}</p>
@@ -80,7 +80,7 @@ export default async function DespreNoi({ params }: Props) {
                 <p className={s.t}>{f.title}</p>
                 <p className={s.where}>
                   {f.where}
-                  <span className={s.yr}>{f.when}</span>
+                  {"when" in f && <span className={s.yr}>{f.when}</span>}
                 </p>
               </li>
             ))}

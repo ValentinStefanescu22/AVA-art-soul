@@ -35,7 +35,7 @@ export function Booking({ copy, lang, className }: { copy: BookingCopy; lang: Lo
           </div>
           <div className={s.who} data-reveal="">
             <span className={s.av}>
-              <Picture image="alessia" alt="" sizes="44px" />
+              <Picture image="alessia-stamp" alt="" sizes="44px" />
             </span>
             Alessia Văideanu
           </div>
