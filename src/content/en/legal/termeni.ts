@@ -5,14 +5,14 @@ import { p, type LegalDoc } from "./types";
 export const TERMENI: LegalDoc = {
   page: "termeni",
   h1: "Terms and conditions",
-  updated: "27 November 2026",
+  updated: "29 November 2026",
   sections: [
     {
       id: "cine-suntem",
       h2: "Who we are",
       blocks: [
         p(
-          `The site [DOMAIN] is run by ${LEGAL.company}, CUI ${LEGAL.cui}, Reg. Com. ${LEGAL.regCom}, with its registered office at ${LEGAL.office}, email ${CONTACT.email}, phone ${CONTACT.phone.display} (“AVA Art & Soul”, “we”).`,
+          `The site avacreative.ro is run by ${LEGAL.company}, CUI ${LEGAL.cui}, Reg. Com. ${LEGAL.regCom}, with its registered office at ${LEGAL.office}, email ${CONTACT.email}, phone ${CONTACT.phone.display} (“AVA Art & Soul”, “we”).`,
         ),
         p(
           "Our activities take place in Bucharest, at the locations announced for each event, or at the client’s premises, for companies and schools.",
@@ -44,7 +44,7 @@ export const TERMENI: LegalDoc = {
       id: "preturi-si-plata",
       h2: "Prices and payment",
       blocks: [
-        p("Prices are in lei. [PRICES INCLUDE VAT / PFA NOT A VAT PAYER]"),
+        p("Prices are in lei. The PFA is not registered for VAT, so prices don’t include VAT."),
         p(
           "Registration, payment, confirmation of your place and cancellation follow the rules on the page ",
           { page: "inscriere", text: "Registration, payment and cancellation" },
@@ -57,7 +57,7 @@ export const TERMENI: LegalDoc = {
       h2: "Gift vouchers",
       blocks: [
         p(
-          "A workshop can be given as a gift with a voucher. The voucher is valid for [VALIDITY PERIOD] from the date of issue, for the service written on it, and can’t be exchanged for money.",
+          "A workshop can be given as a gift with a voucher. The voucher is valid for 6 months from the date of issue, for the service written on it, and can’t be exchanged for money.",
         ),
       ],
     },
@@ -88,7 +88,7 @@ export const TERMENI: LegalDoc = {
       h2: "Your pieces",
       blocks: [
         p(
-          "Pieces go through drying and firing, so you can collect them after about 4–6 weeks, from the place where the workshop was held. Clay can crack while drying or firing; we do everything we can for your piece to turn out well, but we can’t guarantee the result. Pieces not collected within [COLLECTION DEADLINE] from the date we tell you they are ready may be recycled.",
+          "Pieces go through drying and firing, so you can collect them after about 4–6 weeks, from the place where the workshop was held. Clay can crack while drying or firing; we do everything we can for your piece to turn out well, but we can’t guarantee the result. Pieces not collected within 30 days from the date we tell you they are ready may be recycled.",
         ),
       ],
     },

@@ -58,7 +58,7 @@ export const COMP_HOW: HowCopy = {
 };
 
 /** Proof still to come, shown as placeholders under the details. */
-export const COMP_PROOF = ["[COMPANY LOGOS, WITH THEIR CONSENT]", "[TESTIMONIAL FROM AN HR PERSON]"];
+export const COMP_PROOF: readonly string[] = [];
 
 export const COMP_OFERTA = {
   title: "Request a quote",

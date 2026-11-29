@@ -63,7 +63,9 @@ Dacă un atelier nu mai poate avea loc din motive care țin de noi, te anunțăm
 Retreaturile au reguli separate (avans, termene de plată, anulare), pe care le publicăm odată cu fiecare retreat.
 
 ### 6. Dreptul de retragere
-[DE VERIFICAT CU CONTABILA: dacă atelierele la o dată fixă intră în excepția de la dreptul de retragere de 14 zile prevăzută de OUG 34/2014 (art. 16 lit. l, servicii de agrement cu dată de executare specifică) și ce formulare se aplică ședințelor de consiliere.]
+Atelierele de grup au loc la o dată fixă, așa că sunt servicii de agrement cu dată de executare specifică. Pentru ele nu se aplică dreptul de retragere de 14 zile (OUG 34/2014, art. 16 lit. l).
+
+La ședințele de consiliere și la atelierele „Dezvoltare prin artă”, dacă te programezi la o dată din următoarele 14 zile, ne ceri să începem înainte de încheierea termenului de retragere. După ce ședința sau atelierul a avut loc, nu te mai poți retrage pentru ea (OUG 34/2014, art. 16 lit. a). Până atunci, se aplică regulile de anulare de mai sus.
 
 ### 7. Date de contact
 VAIDEANU ALESSIA-ALEXANDRA PFA
@@ -83,7 +85,7 @@ Email: ava.events.26@gmail.com · Telefon: 0730 301 996
 - Atelierele sunt spații sigure și blânde; consilierea în dezvoltare personală nu înlocuiește psihoterapia sau tratamentul medical.
 
 ### 1. Cine suntem
-Site-ul [DOMENIU] este administrat de VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, Reg. Com. F2026038934007, cu sediul în Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța, email ava.events.26@gmail.com, telefon 0730 301 996 („AVA Art & Soul”, „noi”).
+Site-ul avacreative.ro este administrat de VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, Reg. Com. F2026038934007, cu sediul în Str. Dezrobirii nr. 98, bl. DR8, et. 1, ap. 5, Constanța, jud. Constanța, email ava.events.26@gmail.com, telefon 0730 301 996 („AVA Art & Soul”, „noi”).
 
 Activitățile au loc în București, la locațiile anunțate la fiecare eveniment, sau la sediul clientului, pentru companii și școli.
 
@@ -98,12 +100,12 @@ Activitățile au loc în București, la locațiile anunțate la fiecare evenime
 Descrierea, durata, prețul și locul fiecărui serviciu sunt cele afișate pe pagina lui în momentul înscrierii.
 
 ### 3. Prețuri și plată
-Prețurile sunt în lei. [PREȚURILE INCLUD TVA / PFA NEPLĂTITOR DE TVA]
+Prețurile sunt în lei. PFA-ul nu este plătitor de TVA, deci prețurile nu conțin TVA.
 
 Înscrierea, plata, confirmarea locului și anularea urmează regulile din pagina [Înscriere, plată și anulare](#inscriere-plata-si-anulare), care face parte din acești termeni. Plățile online se procesează prin Stripe; noi nu vedem și nu păstrăm datele cardului tău. Factura se emite pe numele persoanei sau al firmei indicate la plată.
 
 ### 4. Vouchere-cadou
-Un atelier se poate oferi cadou printr-un voucher. Voucherul este valabil [PERIOADA DE VALABILITATE] de la emitere, pentru serviciul înscris pe el, și nu se poate schimba în bani.
+Un atelier se poate oferi cadou printr-un voucher. Voucherul este valabil 6 luni de la emitere, pentru serviciul înscris pe el, și nu se poate schimba în bani.
 
 ### 5. La atelier
 - Nu ai nevoie de experiență. Te rugăm să vii la ora anunțată și cu haine comode, pe care nu te deranjează să le murdărești cu lut.
@@ -112,7 +114,7 @@ Un atelier se poate oferi cadou printr-un voucher. Voucherul este valabil [PERIO
 - Ne dorim ca fiecare atelier să fie un loc sigur și respectuos. Putem cere să părăsească atelierul oricui pune în pericol sau deranjează grav ceilalți participanți, fără returnarea sumei achitate.
 
 ### 6. Piesele tale
-Piesele trec prin uscare și ardere, așa că le poți ridica după aproximativ 4–6 săptămâni, din locul în care s-a ținut atelierul. Lutul se poate crăpa la uscare sau la ardere; facem tot ce putem ca piesa ta să iasă bine, dar nu putem garanta rezultatul. Piesele neridicate în [TERMEN DE RIDICARE] de la data la care te anunțăm că sunt gata pot fi reciclate.
+Piesele trec prin uscare și ardere, așa că le poți ridica după aproximativ 4–6 săptămâni, din locul în care s-a ținut atelierul. Lutul se poate crăpa la uscare sau la ardere; facem tot ce putem ca piesa ta să iasă bine, dar nu putem garanta rezultatul. Piesele neridicate în 30 de zile de la data la care te anunțăm că sunt gata pot fi reciclate.
 
 ### 7. Copii
 Atelierele pentru copii sunt pentru copiii de la 5 ani (ateliere private) și de la 6 ani (școli și afterschool). Părintele sau tutorele face înscrierea și răspunde de datele oferite. La atelierele pentru școli, copiii rămân în grija cadrelor didactice sau a însoțitorilor.
@@ -163,7 +165,7 @@ Operatorul datelor este VAIDEANU ALESSIA-ALEXANDRA PFA, CUI 55380756, cu sediul 
 |---|---|---|---|
 | Te înscrii la un atelier și plătești | nume întreg, email, telefon, vârstă, adresă de facturare, date despre firmă (dacă e cazul) | ca să-ți rezervăm locul, să-ți trimitem detaliile și să emitem factura | executarea contractului (art. 6 alin. 1 lit. b) și obligația legală de facturare (art. 6 alin. 1 lit. c) |
 | Programezi o ședință de consiliere sau un atelier privat | nume, email, telefon, data și ora aleasă | ca să programăm și să ținem ședința | executarea contractului (art. 6 alin. 1 lit. b) |
-| Ne spui, în ședințe, lucruri despre sănătatea sau viața ta personală | informațiile pe care alegi să le împărtășești | ca să te putem sprijini | consimțământul tău explicit (art. 9 alin. 2 lit. a) [DE VERIFICAT CU UN JURIST] |
+| Ne spui, în ședințe, lucruri despre sănătatea sau viața ta personală | informațiile pe care alegi să le împărtășești | ca să te putem sprijini | consimțământul tău explicit (art. 9 alin. 2 lit. a) |
 | Ne scrii prin formularul de contact sau prin formularul pentru companii | nume, email, telefon (opțional), firmă, mesajul tău | ca să-ți răspundem și, la companii, să-ți trimitem o ofertă | demersurile dinaintea unui contract (art. 6 alin. 1 lit. b) |
 | Te abonezi la noutăți | email | ca să-ți trimitem vești despre atelierele noi și codul de reducere | consimțământul tău (art. 6 alin. 1 lit. a) |
 | Îți dai acordul pentru fotografii | imaginea ta din fotografiile de la atelier | ca să le publicăm pe site și pe Instagram | consimțământul tău (art. 6 alin. 1 lit. a) |
@@ -178,12 +180,12 @@ Lucrăm cu câțiva furnizori care ne ajută să ținem site-ul și programăril
 - **Stripe** (plăți online), Stripe Payments Europe, Limited, Irlanda;
 - **Cal.com** (calendarul de programări), Cal.com, Inc., SUA;
 - **MailerLite** (emailurile cu noutăți), MailerLite UAB, Lituania;
-- **Web3Forms** (trimite pe email mesajele din formulare), [OPERATORUL WEB3FORMS ȘI ȚARA];
+- **Web3Forms** (trimite pe email mesajele din formulare), Web3Creative, India;
 - **Google** (căsuța de email ava.events.26@gmail.com), Google Ireland Limited;
 - **Cloudflare** (găzduirea site-ului și statisticile de vizitare fără cookies), Cloudflare, Inc., SUA;
-- **[PROGRAMUL DE FACTURARE]** și contabila noastră, pentru facturi și evidența contabilă.
+- **Oblio** (programul de facturare), România, și contabila noastră, pentru facturi și evidența contabilă.
 
-Când datele ajung în afara Spațiului Economic European (de exemplu în SUA), transferul se face cu garanțiile prevăzute de GDPR, cum sunt clauzele contractuale standard ale Comisiei Europene sau cadrul UE–SUA privind protecția datelor. [DE VERIFICAT PENTRU FIECARE FURNIZOR]
+Când datele ajung în afara Spațiului Economic European (de exemplu în SUA), transferul se face cu garanțiile prevăzute de GDPR, cum sunt clauzele contractuale standard ale Comisiei Europene sau cadrul UE–SUA privind protecția datelor.
 
 Nu vindem și nu închiriem datele tale nimănui.
 

@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const CONFIDENTIALITATE: LegalDoc = {
   page: "confidentialitate",
   h1: "Politica de confidențialitate",
-  updated: "28 noiembrie 2026",
+  updated: "29 noiembrie 2026",
   sections: [
     {
       id: "cine-raspunde-de-datele-tale",
@@ -42,7 +42,7 @@ export const CONFIDENTIALITATE: LegalDoc = {
                 ["Ne spui, în ședințe, lucruri despre sănătatea sau viața ta personală"],
                 ["informațiile pe care alegi să le împărtășești"],
                 ["ca să te putem sprijini"],
-                ["consimțământul tău explicit (art. 9 alin. 2 lit. a) [DE VERIFICAT CU UN JURIST]"],
+                ["consimțământul tău explicit (art. 9 alin. 2 lit. a)"],
               ],
               [
                 ["Ne scrii prin formularul de contact sau prin formularul pentru companii"],
@@ -94,7 +94,7 @@ export const CONFIDENTIALITATE: LegalDoc = {
           ],
         },
         p(
-          "Când datele ajung în afara Spațiului Economic European (de exemplu în SUA), transferul se face cu garanțiile prevăzute de GDPR, cum sunt clauzele contractuale standard ale Comisiei Europene sau cadrul UE–SUA privind protecția datelor. [DE VERIFICAT PENTRU FIECARE FURNIZOR]",
+          "Când datele ajung în afara Spațiului Economic European (de exemplu în SUA), transferul se face cu garanțiile prevăzute de GDPR, cum sunt clauzele contractuale standard ale Comisiei Europene sau cadrul UE–SUA privind protecția datelor.",
         ),
         p("Nu vindem și nu închiriem datele tale nimănui."),
       ],

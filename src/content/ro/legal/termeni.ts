@@ -5,14 +5,14 @@ import { p, type LegalDoc } from "./types";
 export const TERMENI: LegalDoc = {
   page: "termeni",
   h1: "Termeni și condiții",
-  updated: "27 noiembrie 2026",
+  updated: "29 noiembrie 2026",
   sections: [
     {
       id: "cine-suntem",
       h2: "Cine suntem",
       blocks: [
         p(
-          `Site-ul [DOMENIU] este administrat de ${LEGAL.company}, CUI ${LEGAL.cui}, Reg. Com. ${LEGAL.regCom}, cu sediul în ${LEGAL.office}, email ${CONTACT.email}, telefon ${CONTACT.phone.display} („AVA Art & Soul”, „noi”).`,
+          `Site-ul avacreative.ro este administrat de ${LEGAL.company}, CUI ${LEGAL.cui}, Reg. Com. ${LEGAL.regCom}, cu sediul în ${LEGAL.office}, email ${CONTACT.email}, telefon ${CONTACT.phone.display} („AVA Art & Soul”, „noi”).`,
         ),
         p(
           "Activitățile au loc în București, la locațiile anunțate la fiecare eveniment, sau la sediul clientului, pentru companii și școli.",
@@ -44,7 +44,7 @@ export const TERMENI: LegalDoc = {
       id: "preturi-si-plata",
       h2: "Prețuri și plată",
       blocks: [
-        p("Prețurile sunt în lei. [PREȚURILE INCLUD TVA / PFA NEPLĂTITOR DE TVA]"),
+        p("Prețurile sunt în lei. PFA-ul nu este plătitor de TVA, deci prețurile nu conțin TVA."),
         p(
           "Înscrierea, plata, confirmarea locului și anularea urmează regulile din pagina ",
           { page: "inscriere", text: "Înscriere, plată și anulare" },
@@ -57,7 +57,7 @@ export const TERMENI: LegalDoc = {
       h2: "Vouchere-cadou",
       blocks: [
         p(
-          "Un atelier se poate oferi cadou printr-un voucher. Voucherul este valabil [PERIOADA DE VALABILITATE] de la emitere, pentru serviciul înscris pe el, și nu se poate schimba în bani.",
+          "Un atelier se poate oferi cadou printr-un voucher. Voucherul este valabil 6 luni de la emitere, pentru serviciul înscris pe el, și nu se poate schimba în bani.",
         ),
       ],
     },
@@ -88,7 +88,7 @@ export const TERMENI: LegalDoc = {
       h2: "Piesele tale",
       blocks: [
         p(
-          "Piesele trec prin uscare și ardere, așa că le poți ridica după aproximativ 4–6 săptămâni, din locul în care s-a ținut atelierul. Lutul se poate crăpa la uscare sau la ardere; facem tot ce putem ca piesa ta să iasă bine, dar nu putem garanta rezultatul. Piesele neridicate în [TERMEN DE RIDICARE] de la data la care te anunțăm că sunt gata pot fi reciclate.",
+          "Piesele trec prin uscare și ardere, așa că le poți ridica după aproximativ 4–6 săptămâni, din locul în care s-a ținut atelierul. Lutul se poate crăpa la uscare sau la ardere; facem tot ce putem ca piesa ta să iasă bine, dar nu putem garanta rezultatul. Piesele neridicate în 30 de zile de la data la care te anunțăm că sunt gata pot fi reciclate.",
         ),
       ],
     },

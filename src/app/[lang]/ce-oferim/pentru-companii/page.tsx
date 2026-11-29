@@ -76,11 +76,13 @@ export default async function PentruCompanii({ params }: Props) {
       </section>
 
       <HowItWorks lang={lang} copy={COMP_HOW} className={band.sp}>
-        <div className={s.proof} data-reveal="">
-          {COMP_PROOF.map((p) => (
-            <Todo key={p}>{p}</Todo>
-          ))}
-        </div>
+        {COMP_PROOF.length > 0 && (
+          <div className={s.proof} data-reveal="">
+            {COMP_PROOF.map((p) => (
+              <Todo key={p}>{p}</Todo>
+            ))}
+          </div>
+        )}
       </HowItWorks>
 
       <section className={`${s.oferta} ${band.ps}`} id="oferta" aria-labelledby="of-h">

@@ -86,9 +86,9 @@ describe("the legal pages", () => {
     expect(screen.getByText(/\d{1,2} \p{L}+ 20\d\d/u)).toBeInTheDocument();
   });
 
-  it("Înscriere keeps the open question for the accountant visible, and never the workshop address", async () => {
+  it("Înscriere explains the right of withdrawal (OUG 34/2014), and never the workshop address", async () => {
     const { container } = render(await Inscriere({ params }));
-    expect(container.textContent).toContain("[DE VERIFICAT CU CONTABILA");
+    expect(container.textContent).toContain("OUG 34/2014, art. 16 lit. l");
     expect(container.textContent).not.toMatch(/Elefterie/i);
   });
 

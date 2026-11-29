@@ -5,7 +5,7 @@ import { p, type LegalDoc } from "./types";
 export const CONFIDENTIALITATE: LegalDoc = {
   page: "confidentialitate",
   h1: "Privacy policy",
-  updated: "28 November 2026",
+  updated: "29 November 2026",
   sections: [
     {
       id: "cine-raspunde-de-datele-tale",
@@ -42,7 +42,7 @@ export const CONFIDENTIALITATE: LegalDoc = {
                 ["You tell us, in sessions, about your health or personal life"],
                 ["the information you choose to share"],
                 ["so that we can support you"],
-                ["your explicit consent (art. 9 para. 2 letter a) [TO CHECK WITH A LAWYER]"],
+                ["your explicit consent (art. 9 para. 2 letter a)"],
               ],
               [
                 ["You write to us through the contact form or the company form"],
@@ -94,7 +94,7 @@ export const CONFIDENTIALITATE: LegalDoc = {
           ],
         },
         p(
-          "When data goes outside the European Economic Area (for example to the USA), the transfer is made with the safeguards provided by the GDPR, such as the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework. [TO CHECK FOR EACH PROVIDER]",
+          "When data goes outside the European Economic Area (for example to the USA), the transfer is made with the safeguards provided by the GDPR, such as the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework.",
         ),
         p("We don’t sell or rent your data to anyone."),
       ],

@@ -5,7 +5,7 @@ import { BR, p, type LegalDoc } from "./types";
 export const INSCRIERE: LegalDoc = {
   page: "inscriere",
   h1: "Registration, payment and cancellation",
-  updated: "27 November 2026",
+  updated: "29 November 2026",
   sections: [
     {
       id: "cum-te-inscrii",
@@ -69,7 +69,10 @@ export const INSCRIERE: LegalDoc = {
       h2: "Right of withdrawal",
       blocks: [
         p(
-          "[TO CHECK WITH THE ACCOUNTANT: whether workshops on a fixed date fall under the exception to the 14-day right of withdrawal in Government Emergency Ordinance (OUG) 34/2014 (art. 16 letter l, leisure services with a specific date of performance) and what wording applies to counselling sessions.]",
+          "Group workshops take place on a fixed date, so they are leisure services with a specific date of performance. The 14-day right of withdrawal doesn’t apply to them (OUG 34/2014, art. 16 letter l).",
+        ),
+        p(
+          "For counselling sessions and “Growth through art” workshops, if you book a date within the next 14 days, you ask us to start before the withdrawal period ends. Once the session or workshop has taken place, you can no longer withdraw from it (OUG 34/2014, art. 16 letter a). Until then, the cancellation rules above apply.",
         ),
       ],
     },

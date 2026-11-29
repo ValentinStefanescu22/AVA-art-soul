@@ -158,7 +158,7 @@ Pe site, la o ședință plătită omul rămâne în calendar cât plătește (p
 5. GitHub → Variables: `SITE_URL` = `https://avacreative.ro`.
 6. Access: în aplicația pentru `/admin`, destinația `avacreative.ro` / `admin`.
 7. Stripe: la Payment Links, „After payment” → `https://avacreative.ro/ro/multumim?atelier=<id>`; webhook-ul existent editat la `https://avacreative.ro/api/stripe/webhook` (aceeași cheie `whsec_`).
-8. `workers_dev: false` în `wrangler.jsonc`: adresa veche nu mai servește site-ul. Destinația `workers.dev` din Access se poate șterge.
+8. `workers_dev: false` în `wrangler.jsonc`: adresa veche nu mai servește site-ul. Destinația `workers.dev` din Access trebuie ștearsă: după codul primit pe email, Access te trimite la prima destinație din listă, iar adresa veche nu mai există (pagina „There is nothing here yet”, 29 nov 2026).
 
 La lansare: `SITE_INDEXABLE` = `true`, Google Search Console (proprietate de domeniu, verificată prin DNS în Cloudflare) și sitemap-ul `https://avacreative.ro/sitemap.xml`.
 

@@ -6,7 +6,7 @@ import { BR, p, type LegalDoc } from "./types";
 export const INSCRIERE: LegalDoc = {
   page: "inscriere",
   h1: "Înscriere, plată și anulare",
-  updated: "27 noiembrie 2026",
+  updated: "29 noiembrie 2026",
   sections: [
     {
       id: "cum-te-inscrii",
@@ -70,7 +70,10 @@ export const INSCRIERE: LegalDoc = {
       h2: "Dreptul de retragere",
       blocks: [
         p(
-          "[DE VERIFICAT CU CONTABILA: dacă atelierele la o dată fixă intră în excepția de la dreptul de retragere de 14 zile prevăzută de OUG 34/2014 (art. 16 lit. l, servicii de agrement cu dată de executare specifică) și ce formulare se aplică ședințelor de consiliere.]",
+          "Atelierele de grup au loc la o dată fixă, așa că sunt servicii de agrement cu dată de executare specifică. Pentru ele nu se aplică dreptul de retragere de 14 zile (OUG 34/2014, art. 16 lit. l).",
+        ),
+        p(
+          "La ședințele de consiliere și la atelierele „Dezvoltare prin artă”, dacă te programezi la o dată din următoarele 14 zile, ne ceri să începem înainte de încheierea termenului de retragere. După ce ședința sau atelierul a avut loc, nu te mai poți retrage pentru ea (OUG 34/2014, art. 16 lit. a). Până atunci, se aplică regulile de anulare de mai sus.",
         ),
       ],
     },

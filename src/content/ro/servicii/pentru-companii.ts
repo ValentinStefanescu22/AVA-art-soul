@@ -58,8 +58,8 @@ export const COMP_HOW: HowCopy = {
   },
 };
 
-/** Proof still to come, shown as placeholders under the details. */
-export const COMP_PROOF = ["[LOGO-URI DE FIRME, CU ACORDUL LOR]", "[TESTIMONIAL DE LA UN HR]"];
+/** Logos of client companies (with their consent) and an HR testimonial, once Alessia has them; empty = hidden (Vali, 29 nov 2026). */
+export const COMP_PROOF: readonly string[] = [];
 
 export const COMP_OFERTA = {
   title: "Cere o ofertă",
