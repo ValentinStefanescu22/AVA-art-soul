@@ -140,6 +140,8 @@ Planul aprobat: E0 fundația → E1 piese comune → E2 Acasă → E3 Despre / C
 - Headerele de securitate și CSP-ul (cu hash-uri per pagină) le scrie `scripts/csp.mjs` după build, în `out/_headers`.
 - Publicarea: `docs/deploy.md`. Subagenți: Haiku pentru muncă mecanică, Sonnet pentru porturi după tipar, Opus pentru piesele grele.
 
+**Lansat pe 29 nov 2026** pe https://avacreative.ro (`SITE_INDEXABLE` = `true` în GitHub: Google poate indexa, `robots.txt` trimite la sitemap; paginile de mulțumire rămân `noindex`).
+
 ### Înainte de lansare (lista lui Vali, 20 nov 2026)
 
 Fiecare punct are și o verificare automată unde se poate:
