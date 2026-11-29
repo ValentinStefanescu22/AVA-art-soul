@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Picture } from "@/components/ui/Picture";
 import type { CE_OFERIM } from "@/content/ro/home/ce-oferim";
 import type { Locale } from "@/lib/i18n";
@@ -11,12 +11,16 @@ import s from "./ce-oferim.module.css";
 /**
  * Horizontal accordion of photo panels. Client component only because hover / focus / click
  * pick the open panel (`data-a`); every panel is a real link, so it works without the accordion too.
+ * On a touch screen there is no hover: the first tap opens a panel, a tap on the open one follows its link
+ * (Vali, 29 nov 2026). A mouse and the keyboard work as before (hover or focus opens, click or Enter follows).
  * The texts come in as a prop from the (server) page, not as an import: the content module works out the prices from
  * src/content/ateliere.ts with Intl date formatters, which would otherwise ship to the phone and run at load
  * (Lighthouse, total blocking time, 23 nov 2026).
  */
 export function CeOferim({ lang, copy, className }: { lang: Locale; copy: typeof CE_OFERIM; className?: string }) {
   const [active, setActive] = useState(0);
+  /** The panel a touch just landed on while closed: its click only opens it. Read before focus moves `active`. */
+  const opening = useRef<number | null>(null);
   return (
     <section className={[s.cf, className].filter(Boolean).join(" ")} id="ce-facem" aria-labelledby="cf-h">
       <div className={s.wrap}>
@@ -31,9 +35,16 @@ export function CeOferim({ lang, copy, className }: { lang: Locale; copy: typeof
               className={s.p}
               href={href(lang, p.page)}
               data-active={i === active}
-              onMouseEnter={() => setActive(i)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+              onPointerDown={(e) => {
+                opening.current = e.pointerType !== "mouse" && i !== active ? i : null;
+              }}
               onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
+              onClick={(e) => {
+                if (opening.current === i) e.preventDefault();
+                opening.current = null;
+                setActive(i);
+              }}
             >
               <Picture
                 image={p.image}

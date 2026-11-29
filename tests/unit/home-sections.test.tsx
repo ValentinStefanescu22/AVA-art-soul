@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CeOferim } from "@/components/home/CeOferim";
 import { Coperta } from "@/components/home/Coperta";
@@ -55,6 +55,22 @@ describe("<CeOferim>", () => {
     expect(links[0]!).toHaveAttribute("data-active", "false");
     act(() => links[5]!.focus());
     expect(panels).toHaveAttribute("data-a", "5");
+  });
+
+  it("on a touch screen, the first tap opens a panel and only a tap on the open one follows its link", () => {
+    const { container } = render(<CeOferim lang="ro" copy={CE_OFERIM} />);
+    const panels = container.querySelector("[data-a]")!;
+    const links = Array.from(panels.querySelectorAll("a"));
+    const tap = (a: HTMLElement) => {
+      fireEvent.pointerDown(a, { pointerType: "touch" });
+      return fireEvent.click(a); // false when the link was not followed
+    };
+    expect(tap(links[2]!)).toBe(false);
+    expect(panels).toHaveAttribute("data-a", "2");
+    expect(tap(links[2]!)).toBe(true);
+    // a mouse click (after hovering) and the keyboard still follow the link at once
+    fireEvent.pointerDown(links[4]!, { pointerType: "mouse" });
+    expect(fireEvent.click(links[4]!)).toBe(true);
   });
 });
 
