@@ -1,6 +1,7 @@
 import { META } from "@/content/meta";
 import { PAGES, type PageKey } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 const keys = Object.keys(PAGES) as PageKey[];
 const SUFFIX = " · AVA Art & Soul";
@@ -38,9 +39,10 @@ describe("pageMetadata", () => {
     expect(m.openGraph).toMatchObject({ locale: "ro_RO", siteName: "AVA Art & Soul" });
   });
 
-  it("never lets a page be indexed before launch", () => {
-    // SITE_INDEXABLE is not "true" in tests, exactly like the workers.dev preview.
-    expect(pageMetadata("ro", "acasa").robots).toMatchObject({ index: false });
+  it("lets Google index a page only once launched (SITE_INDEXABLE), and never the thank-you pages", () => {
+    // Launched on 29 Nov 2026: CI builds with SITE_INDEXABLE=true, a local test run without it.
+    expect(pageMetadata("ro", "acasa").robots).toMatchObject({ index: SITE.indexable });
+    expect(pageMetadata("ro", "multumim").robots).toMatchObject({ index: false });
   });
 
   it("keeps the brand once in the home title", () => {
