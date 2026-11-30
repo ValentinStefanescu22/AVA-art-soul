@@ -99,12 +99,12 @@ export const ATELIERE: Atelier[] = [
       "Savurăm băuturi bune, alături de oameni frumoși. Ne oprim din graba de sfârșit de an, privim cu blândețe la ce a fost și ne imaginăm, cu foarfeca, lipiciul și culorile în mână, anul care vine. Pleci acasă cu propriul vision board și cu o intenție limpede pentru noul an.",
     // A partner place: its name and sector are fine on the site, the street is not.
     zone: "KINK coffee, sector 3",
-    priceLei: 120,
+    priceLei: 90, // was 120 (Vali, 30 nov 2026)
     seats: 15,
     soldOut: false,
     garland: true,
-    // Stripe Live (26 nov 2026)
-    stripe: { url: "https://book.stripe.com/9B64gs0cY8CKfuTfDZbjW01", linkId: "plink_1Ug3kZ2V56zlfyvEwRReEPkz" },
+    // Stripe Live: the 90 RON link (30 nov 2026; the 120 RON one is deactivated)
+    stripe: { url: "https://book.stripe.com/fZuaEQ7Fq6uCgyXcrNbjW02", linkId: "plink_1UhX4F2V56zlfyvE3WmFazhI" },
     // en: Claude; approved by Vali, 2026-11-27
     en: {
       title: "Vision Board workshop “New Year Better Me”",
