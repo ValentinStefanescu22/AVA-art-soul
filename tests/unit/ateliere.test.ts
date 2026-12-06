@@ -1,5 +1,5 @@
 import { ATELIERE, atelierText, fromLei, type Atelier } from "@/content/ateliere";
-import { dateParts, todayInBucharest, upcoming } from "@/lib/dates";
+import { dateParts, thisMonthOn, todayInBucharest, upcoming } from "@/lib/dates";
 
 const a = (id: string, date: string): Atelier => ({ ...ATELIERE[0]!, id, date });
 
@@ -21,6 +21,13 @@ describe("dates", () => {
     const list = [a("c", "2026-12-13"), a("past", "2026-11-15"), a("b", "2026-12-06")];
     expect(upcoming(list, "2026-12-06").map((x) => x.id)).toEqual(["b", "c"]);
     expect(upcoming(list, "2027-01-01")).toEqual([]);
+  });
+
+  it("keeps this month's past workshops until the month is over", () => {
+    const list = [a("c", "2026-12-13"), a("past", "2026-11-15"), a("b", "2026-12-06")];
+    expect(thisMonthOn(list, "2026-12-20").map((x) => x.id)).toEqual(["b", "c"]);
+    expect(thisMonthOn(list, "2026-11-30").map((x) => x.id)).toEqual(["past", "b", "c"]);
+    expect(thisMonthOn(list, "2027-01-01")).toEqual([]);
   });
 });
 

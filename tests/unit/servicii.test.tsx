@@ -97,12 +97,19 @@ describe("<Tickets>", () => {
   afterEach(() => vi.useRealTimers());
   const at = (ymd: string) => vi.useFakeTimers({ now: new Date(`${ymd}T10:00:00Z`), toFake: ["Date"] });
 
-  it("lists only workshops from today on, nearest first", () => {
+  it("lists this month's workshops and the ones after, nearest first; a past one shows full", () => {
     at("2026-11-20");
-    render(<Tickets lang="ro" />);
+    const { container, unmount } = render(<Tickets lang="ro" />);
     const items = screen.getAllByRole("article");
-    expect(items).toHaveLength(ATELIERE.filter((a) => a.date >= "2026-11-20").length);
-    expect(items[0]).toHaveAccessibleName("Atelier cu tematică de Crăciun");
+    expect(items).toHaveLength(ATELIERE.filter((a) => a.date >= "2026-11-01").length);
+    expect(items[0]).toHaveAccessibleName("Atelier de ceramică & socializare"); // 15 November, already past
+    const past = within(container.querySelector("#atelier-2026-11-15-socializare") as HTMLElement);
+    expect(past.getByText("Sold out")).toBeInTheDocument();
+    expect(past.queryByRole("button", { name: "Mă înscriu" })).toBeNull();
+    unmount();
+    at("2026-12-01"); // the month is over: November's workshop is gone
+    render(<Tickets lang="ro" />);
+    expect(document.querySelector("#atelier-2026-11-15-socializare")).toBeNull();
   });
 
   it("a full workshop keeps its stamp and points to the next one with seats, not to a button", () => {

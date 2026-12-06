@@ -18,6 +18,9 @@
   font-variation-settings: "opsz" 20;
   color: var(--color-body);
 }
+.nudge {
+  margin-top: 32px;
+}
 /* the list of tickets only (`>`): the payment menu inside a ticket is a list too, and got the 18px gap */
 .wrap > ul {
   display: grid;

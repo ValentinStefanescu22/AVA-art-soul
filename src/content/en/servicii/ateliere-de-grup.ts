@@ -29,6 +29,7 @@ export const GRUP_TICKETS = {
   nextOne: "See the next workshop",
   /** propus de Claude, aprobat de Vali (27 nov 2026): shown when no date is set yet. */
   none: "I’ll announce the date of the next workshop soon.",
+  notify: "Be the first to hear about a new workshop",
 };
 
 /** E8: live seats and paying by bank transfer. */

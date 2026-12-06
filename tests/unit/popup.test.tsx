@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { PopupNewsletter } from "@/components/home/PopupNewsletter";
+import { OPEN_NEWSLETTER, PopupNewsletter } from "@/components/home/PopupNewsletter";
 import { POPUP_COPY } from "@/content/ro/home/popup";
 import { LAYOUT_COPY } from "@/content/ro/layout";
 
@@ -85,5 +85,14 @@ describe("<PopupNewsletter>", () => {
     wait(8000);
     fireEvent.click(screen.getByRole("button", { name: POPUP_COPY.close }));
     expect(dialog()).not.toHaveAttribute("open");
+  });
+
+  it("with auto={false} it never opens by itself, only on request (the button under the tickets)", () => {
+    render(<PopupNewsletter lang="ro" copy={copy} auto={false} />);
+    wait(20000);
+    scrollTo(900);
+    expect(dialog()).not.toHaveAttribute("open");
+    act(() => void window.dispatchEvent(new Event(OPEN_NEWSLETTER)));
+    expect(dialog()).toHaveAttribute("open");
   });
 });

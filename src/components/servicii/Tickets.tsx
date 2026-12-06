@@ -2,9 +2,10 @@ import type { CSSProperties } from "react";
 import { Todo } from "@/components/ui/Todo";
 import { content } from "@/content";
 import { ATELIERE, atelierText, ticketId } from "@/content/ateliere";
-import { dateParts, upcoming } from "@/lib/dates";
+import { dateParts, thisMonthOn, todayInBucharest } from "@/lib/dates";
 import { LANG_TAG, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
+import { NewsletterNudge } from "./NewsletterNudge";
 import { TicketActions } from "./TicketActions";
 import s from "./tickets.module.css";
 
@@ -26,13 +27,16 @@ const BULBS = Array.from({ length: 17 }, (_, i) => {
 /**
  * „Atelierele care urmează”: every upcoming group workshop as a ticket (date stub, details, sign-up). A full one keeps
  * its „Sold out” stamp and, instead of a button, links to the next workshop that still has seats (DESIGN.md).
- * Past workshops are gone at the next build. The actions (TicketActions) ask the payment Worker for the seats left:
+ * This month's past workshops stay, full, until the month is over (thisMonthOn); when every ticket is full, a button
+ * under them opens the newsletter pop-up (NewsletterNudge). The actions (TicketActions) ask the payment Worker for the seats left:
  * „Sold out” as they run out, and paying by bank transfer next to the card (E8). No Stripe link yet → Contact.
  */
 export function Tickets({ lang, className }: { lang: Locale; className?: string }) {
   const { GRUP_TICKETS: C, GRUP_TRANSFER: T } = content(lang).serviciiAteliereDeGrup;
   const { LEGAL } = content(lang).layout;
-  const list = upcoming(ATELIERE);
+  const today = todayInBucharest();
+  // a past workshop can't be booked any more: it shows as full, like a sold-out one
+  const list = thisMonthOn(ATELIERE, today).map((a) => ({ ...a, soldOut: a.soldOut || a.date < today }));
   const nextFree = (from: number) => list.slice(from + 1).find((a) => !a.soldOut);
   return (
     <section className={[s.ga, className].filter(Boolean).join(" ")} id="ateliere" aria-labelledby="ga-h">
@@ -109,6 +113,11 @@ export function Tickets({ lang, className }: { lang: Locale; className?: string 
             })}
           </ul>
         )}
+        <NewsletterNudge
+          tickets={list.map((a) => ({ id: a.id, full: a.soldOut }))}
+          label={C.notify}
+          className={s.nudge}
+        />
       </div>
     </section>
   );

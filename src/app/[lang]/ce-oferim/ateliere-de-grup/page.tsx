@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PopupNewsletter } from "@/components/home/PopupNewsletter";
 import { HowItWorks } from "@/components/servicii/HowItWorks";
 import { ServiceHero } from "@/components/servicii/ServiceHero";
 import { Tickets } from "@/components/servicii/Tickets";
@@ -28,7 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function AteliereDeGrup({ params }: Props) {
   const lang = toLocale((await params).lang);
-  const { GRUP_FAQ, GRUP_HERO, GRUP_HOW, GRUP_SOLICITA: SOL } = content(lang).serviciiAteliereDeGrup;
+  const t = content(lang);
+  const { GRUP_FAQ, GRUP_HERO, GRUP_HOW, GRUP_SOLICITA: SOL } = t.serviciiAteliereDeGrup;
+  const { LAYOUT_COPY } = t.layout;
   return (
     <>
       {/* every upcoming workshop as a schema.org Event (the nightly rebuild drops the past ones) */}
@@ -56,6 +59,12 @@ export default async function AteliereDeGrup({ params }: Props) {
 
       <HowItWorks lang={lang} copy={GRUP_HOW} className={band.sp} />
       <Faq lang={lang} items={GRUP_FAQ} name="faq-grup" className={band.ps} />
+      {/* opened only by the button under the tickets, when every workshop is full */}
+      <PopupNewsletter
+        lang={lang}
+        auto={false}
+        copy={{ ...t.homePopup.POPUP_COPY, sealText: LAYOUT_COPY.footer.sealText, form: LAYOUT_COPY.newsletter }}
+      />
     </>
   );
 }

@@ -37,6 +37,14 @@ export function todayInBucharest(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(now);
 }
 
+/**
+ * Workshops of this month and after, nearest first: what „Ateliere de grup” lists (Vali, 6 dec 2026). A past one stays
+ * until the month is over (shown full), then the rebuild on the 1st drops it.
+ */
+export function thisMonthOn(list: readonly Atelier[], today: string = todayInBucharest()): Atelier[] {
+  return upcoming(list, `${today.slice(0, 7)}-01`);
+}
+
 /** Workshops from today on, nearest first. A workshop stays listed on its own day. */
 export function upcoming(list: readonly Atelier[], today: string = todayInBucharest()): Atelier[] {
   return list.filter((a) => a.date >= today).sort((a, b) => a.date.localeCompare(b.date));

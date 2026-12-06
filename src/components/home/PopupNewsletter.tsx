@@ -13,6 +13,8 @@ import s from "./popup-newsletter.module.css";
 const KEY = "ava.popup.newsletter";
 const DELAY_MS = 8000;
 const SCROLL_SHARE = 0.4;
+/** A window event that opens the pop-up on request (the button under the tickets, NewsletterNudge). */
+export const OPEN_NEWSLETTER = "ava:newsletter";
 
 /** The pop-up's texts (from the server page, in its language): its own, the seal's ring and the newsletter form's. */
 export type PopupCopy = typeof POPUP_COPY & {
@@ -23,13 +25,27 @@ export type PopupCopy = typeof POPUP_COPY & {
 /**
  * The newsletter pop-up of Acasă: shown once per visitor, after ~8 s or when 40% of the page has been scrolled,
  * never over another open dialog (the mobile menu) and never after subscribing in the footer. A native <dialog>;
- * on phones a bottom sheet you drag down to close.
+ * on phones a bottom sheet you drag down to close. With `auto={false}` (Ateliere de grup) it only opens on request:
+ * the OPEN_NEWSLETTER event, any time.
  */
-export function PopupNewsletter({ lang, copy }: { lang: Locale; copy: PopupCopy }) {
+export function PopupNewsletter({ lang, copy, auto = true }: { lang: Locale; copy: PopupCopy; auto?: boolean }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    const open = () => {
+      const d = dlg.current;
+      if (!d || d.open) return;
+      opener.current = document.activeElement as HTMLElement | null;
+      d.showModal();
+      d.focus({ preventScroll: true });
+    };
+    window.addEventListener(OPEN_NEWSLETTER, open);
+    return () => window.removeEventListener(OPEN_NEWSLETTER, open);
+  }, []);
+
+  useEffect(() => {
+    if (!auto) return;
     let done = false; // opened already, or subscribed: don't show it again in this page view
     try {
       if (localStorage.getItem(KEY)) return;
@@ -63,7 +79,7 @@ export function PopupNewsletter({ lang, copy }: { lang: Locale; copy: PopupCopy 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("ava:subscribed", stop);
     return stop;
-  }, []);
+  }, [auto]);
 
   const close = () => {
     const d = dlg.current;

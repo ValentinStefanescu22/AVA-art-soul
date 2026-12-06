@@ -31,6 +31,8 @@ export const GRUP_TICKETS = {
   nextOne: "Vezi următorul atelier",
   /** propus de Claude, aprobat de Vali (27 nov 2026): shown when no date is set yet. */
   none: "Data următorului atelier o anunț în curând.",
+  /** Under the tickets when every one is full; opens the newsletter pop-up (Vali, 6 dec 2026). */
+  notify: "Află primul când apare un nou atelier",
 };
 
 /** E8: live seats and paying by bank transfer (propus de Claude, aprobat de Vali (27 nov 2026)). */
