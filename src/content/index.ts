@@ -9,7 +9,6 @@ import * as ro_ceOferim from "./ro/ce-oferim";
 import * as ro_confirmare from "./ro/confirmare";
 import * as ro_contact from "./ro/contact";
 import * as ro_despreNoi from "./ro/despre-noi";
-import * as ro_evenimente from "./ro/evenimente";
 import * as ro_faq from "./ro/faq";
 import * as ro_galerie from "./ro/galerie";
 import * as ro_homeCeOferim from "./ro/home/ce-oferim";
@@ -38,7 +37,6 @@ import * as en_ceOferim from "./en/ce-oferim";
 import * as en_confirmare from "./en/confirmare";
 import * as en_contact from "./en/contact";
 import * as en_despreNoi from "./en/despre-noi";
-import * as en_evenimente from "./en/evenimente";
 import * as en_faq from "./en/faq";
 import * as en_galerie from "./en/galerie";
 import * as en_homeCeOferim from "./en/home/ce-oferim";
@@ -68,7 +66,6 @@ const ro = {
   confirmare: ro_confirmare,
   contact: ro_contact,
   despreNoi: ro_despreNoi,
-  evenimente: ro_evenimente,
   faq: ro_faq,
   galerie: ro_galerie,
   homeCeOferim: ro_homeCeOferim,
@@ -112,7 +109,6 @@ const en: Shape<Content> = {
   confirmare: en_confirmare,
   contact: en_contact,
   despreNoi: en_despreNoi,
-  evenimente: en_evenimente,
   faq: en_faq,
   galerie: en_galerie,
   homeCeOferim: en_homeCeOferim,

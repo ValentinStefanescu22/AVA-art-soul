@@ -11,7 +11,7 @@ import { href, type PageKey } from "@/lib/routes";
 import s from "./coming-soon.module.css";
 
 export type ComingSoonCopy = {
-  /** The breadcrumb's last step („Retreaturi”). Leave out on a top-level page (Evenimente has no breadcrumb). */
+  /** The breadcrumb's last step („Retreaturi”). Leave out on a top-level page. */
   crumb?: string;
   pill: string;
   title: string;
@@ -27,7 +27,7 @@ export type ComingSoonCopy = {
 };
 
 /**
- * „În curând” page (Retreat1Ecran / Evenimente1Ecran on the canvas): a photo over the whole screen, a pill, the title,
+ * „În curând” page (Retreat1Ecran on the canvas): a photo over the whole screen, a pill, the title,
  * two lines and an email sign-up in it. `id` must be unique on the page (it names the form's fields).
  */
 export function ComingSoon({

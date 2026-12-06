@@ -1,2 +1,5 @@
 # The site lives under /ro (and later /en). The bare domain goes to Romanian.
 / /ro 301
+# Evenimente was taken down (Vali, 6 dec 2026): its old address leads to the group workshops.
+/ro/evenimente /ro/ce-oferim/ateliere-de-grup 301
+/en/evenimente /en/ce-oferim/ateliere-de-grup 301

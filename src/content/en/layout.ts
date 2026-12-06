@@ -7,7 +7,6 @@ export const NAV: { page: PageKey; label: string }[] = [
   { page: "acasa", label: "Home" },
   { page: "despreNoi", label: "About us" },
   { page: "ceOferim", label: "What we offer" },
-  { page: "evenimente", label: "Events" },
   { page: "galerie", label: "Gallery" },
   { page: "contact", label: "Contact" },
 ];

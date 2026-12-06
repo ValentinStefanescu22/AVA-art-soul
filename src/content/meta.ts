@@ -56,11 +56,6 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
       description:
         "Ateliere de modelaj în lut pentru copii de la 6 ani și pentru școli (Școala altfel, Săptămâna verde): 60 de minute, cu materialele incluse.",
     },
-    evenimente: {
-      title: "Evenimente",
-      description:
-        "Evenimentele pe care le pregătește AVA Art & Soul în București. Abonează-te la newsletter și afli primul când anunțăm ceva nou.",
-    },
     galerie: {
       title: "Galerie",
       description:
@@ -152,11 +147,6 @@ export const META: { ro: Record<PageKey, PageMeta> } & Partial<
       description:
         "Clay hand-building workshops for children aged 6 and over and for schools (Școala altfel, Green Week): 60 minutes, materials included.",
     },
-    evenimente: {
-      title: "Events",
-      description:
-        "The events AVA Art & Soul is preparing in Bucharest. Subscribe to the newsletter and be the first to know when we announce something new.",
-    },
     galerie: {
       title: "Gallery",
       description:
@@ -219,7 +209,6 @@ export const OG_IMAGE: Record<PageKey, ImageKey> = {
   atelierPrivat: "placeholder-privat",
   retreaturi: "placeholder-retreat",
   scoliCopii: "placeholder-copii",
-  evenimente: "hero-lut",
   galerie: "galerie-liceu-1-img-0965",
   contact: "servicii-privat",
   intrebariFrecvente: "hero-lut",

@@ -137,6 +137,29 @@ export const ATELIERE: Atelier[] = [
       zone: "31 Sfântul Elefterie Street, Cotroceni, Sector 5",
     },
   },
+  {
+    // The Christmas workshop once more (Vali, 6 dec 2026), at 215 lei, 15:30; place as on 18 Dec.
+    id: "2026-12-20-craciun",
+    date: "2026-12-20",
+    time: "15:30",
+    durationHours: 3,
+    title: "Atelier cu tematică de Crăciun",
+    description:
+      "În spiritul sărbătorilor: ceramică și pictură pe ceramică în același atelier, cu pauze de socializare și gustări.",
+    zone: "Strada Sfântul Elefterie 31, Cotroceni, sector 5",
+    priceLei: 215,
+    seats: 4, // only 4 spots (Vali, 6 dec 2026)
+    soldOut: false,
+    garland: true,
+    // Stripe Live (6 dec 2026)
+    stripe: { url: "https://book.stripe.com/3cIfZae3Of181E377tbjW03", linkId: "plink_1UjlNy2V56zlfyvEvttPAlTZ" },
+    en: {
+      title: "Christmas-themed workshop",
+      description:
+        "In the spirit of the holidays: ceramics and painting on ceramics in the same workshop, with breaks to socialise and snacks.",
+      zone: "31 Sfântul Elefterie Street, Cotroceni, Sector 5",
+    },
+  },
 ];
 
 /** The ticket's id on „Ateliere de grup”: the announcement strip and „Vezi următorul atelier” link to it. */

@@ -16,7 +16,7 @@ Designul ales și sistemul vizual: `DESIGN.md` (scris pe 12 nov 2026 din paginil
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
 - Export static (`output: 'export'`), găzduire pe **Cloudflare Pages** (gratuit și pentru uz comercial). Domeniul: **avacreative.ro** (cumpărat de Vali pe 29 nov 2026 direct de la ROTLD, pe PFA; Cloudflare Registrar nu vinde .ro). DNS-ul e la Cloudflare; site-ul e legat ca „Custom domain” al Worker-ului din dashboard (nu din `wrangler.jsonc`), `www` trimite la domeniu printr-un Redirect Rule, iar adresa `workers.dev` e oprită (`workers_dev: false`). Pașii: `docs/deploy.md`, 8.
-- Fără CMS. Server sau bază de date doar dacă ne ușurează munca (Vali, 15 nov 2026: regula „fără server” nu e obligatorie); preferăm ce e gratuit pe Cloudflare (Workers + D1), lângă Pages. Conținutul care se schimbă des stă în fișiere de date: `src/content/ateliere.ts` (atelierele de grup, cu datele lor), `src/content/testimoniale.ts`, iar mai târziu `src/content/evenimente.ts` și `src/content/galerie.ts`. Le actualizează Vali. Atelierele trecute dispar singure: CI-ul reconstruiește site-ul în fiecare noapte.
+- Fără CMS. Server sau bază de date doar dacă ne ușurează munca (Vali, 15 nov 2026: regula „fără server” nu e obligatorie); preferăm ce e gratuit pe Cloudflare (Workers + D1), lângă Pages. Conținutul care se schimbă des stă în fișiere de date: `src/content/ateliere.ts` (atelierele de grup, cu datele lor), `src/content/testimoniale.ts`, `src/content/galerie.ts`. Le actualizează Vali. Atelierele trecute dispar singure: CI-ul reconstruiește site-ul în fiecare noapte.
 - Imaginile se optimizează la build (scriptul nostru cu `sharp`, AVIF/WebP pe mai multe lățimi), pentru că exportul static dezactivează optimizarea din `next/image`.
 - Fonturile se încarcă local prin `next/font/local`, din `src/fonts/`: fișiere făcute de `npm run fonts` (`scripts/fonts.mjs`) doar cu caracterele folosite pe site (`CHARS`), ca să fie mici. Dacă un text are un caracter nou, `tests/unit/fonts.test.ts` pică și îl numește: îl adaugi în `CHARS` și rulezi `npm run fonts`.
 
@@ -41,7 +41,7 @@ Facturarea (e-Factura) rămâne la contabilă / SmartBill / Oblio, nu în site. 
 
 ## Pagini
 
-Meniu: Acasă · Despre noi · Ce oferim · Evenimente · Galerie · Contact
+Meniu: Acasă · Despre noi · Ce oferim · Galerie · Contact
 
 Subpagini „Ce oferim”: Ateliere de grup · Pentru companii · Consiliere 1:1 · Dezvoltare prin artă (fost „Atelier privat 1:1”, redenumit de Vali pe 27 nov 2026; slug-ul rămâne `atelier-privat`) · Retreaturi · Pentru școli și copii
 
@@ -51,7 +51,7 @@ Paginile de servicii folosesc același șablon: pentru cine e, ce se întâmplă
 
 Fiecare pagină are la final o secțiune „Întrebări frecvente” (acordeon), cu întrebările din documentul de conținut.
 
-Evenimente (decizia lui Vali, 12 nov 2026): pagina NU arată atelierele (acelea stau pe „Ateliere de grup”, cu toate datele care urmează). Aici apar evenimentele pe care le pregătește Alessia, separat de ateliere; momentan nu e niciunul stabilit, așa că pagina arată „În curând” + abonare la newsletter. Când apar evenimente: cel mai apropiat primul, cele trecute într-o arhivă.
+Evenimente: pagina a fost scoasă (Vali, 6 dec 2026, „nu va mai fi nevoie”). Adresa veche, `/ro|en/evenimente`, duce la Ateliere de grup (301, `public/_redirects`).
 
 ## Locație
 
@@ -131,7 +131,7 @@ Planul aprobat: E0 fundația → E1 piese comune → E2 Acasă → E3 Despre / C
 - `npm run check`: imagini + lint + typecheck + teste unit (rulează și la `git push`, prin `.githooks/pre-push`).
 - `npm run e2e`: Playwright + axe pe build (`npm run build` înainte). Lighthouse: `npx @lhci/cli@0.16.1 autorun`.
 - Toate paginile sunt în `src/lib/routes.ts`; titlurile și descrierile pentru Google în `src/content/meta.ts`.
-- Paginile de servicii (E4) sunt făcute din piese comune, în `src/components/servicii/`: `ServiceHero`, `HowItWorks`, `Booking` (tipurile de ședință + calendarul Cal.com, din E8), `ComingSoon` (Retreaturi, apoi Evenimente), `band.module.css` (fundalurile secțiunilor). FAQ-ul e `src/components/ui/Faq.tsx`. Textele sunt în `src/content/ro/servicii/`. Formularele trimit pe email prin `src/lib/forms.ts` (Web3Forms).
+- Paginile de servicii (E4) sunt făcute din piese comune, în `src/components/servicii/`: `ServiceHero`, `HowItWorks`, `Booking` (tipurile de ședință + calendarul Cal.com, din E8), `ComingSoon` (Retreaturi), `band.module.css` (fundalurile secțiunilor). FAQ-ul e `src/components/ui/Faq.tsx`. Textele sunt în `src/content/ro/servicii/`. Formularele trimit pe email prin `src/lib/forms.ts` (Web3Forms).
 - Restul paginilor (E5): Întrebări frecvente și cele 4 pagini legale au același șablon cu file, în `src/components/legal/` (textele în `src/content/ro/legal/`, din `docs/texte-legale.md`); Mulțumim, Programare făcută și 404 în `src/components/confirmare/` (Mulțumim citește `?atelier=<id>` din `ateliere.ts`; pagina 404 e `src/app/global-not-found.tsx`); Contact trimite tot prin `src/lib/forms.ts`. Contact și „Cere o ofertă” trimit și o copie în D1 (`/api/cereri`, `worker/requests.ts`), arătată pe `/admin` la „Mesaje din formulare” (cele noi au eticheta „nou” și butonul „Marchează ca văzut”; șterse după 12 luni de cron), ca să nu se piardă o cerere dacă emailul Web3Forms nu ajunge. Header + main + footer stau în `src/components/layout/Document.tsx`, folosit de layout și de 404.
 - SEO (E6): imaginea de previzualizare (Open Graph, 1200×630) o face `scripts/images.mjs` din fiecare poză; ce poză are fiecare pagină e în `OG_IMAGE` (`src/content/meta.ts`). `sitemap.xml` vine din `src/app/sitemap.ts` (doar paginile `indexed`). Datele structurate (JSON-LD) sunt în `src/lib/jsonld.ts`: afacerea + Alessia pe Acasă, atelierele ca Event pe Ateliere de grup, BreadcrumbList în `Breadcrumb`.
 - Plăți (E8, partea 1, ateliere de grup): Worker-ul e în `worker/` (rulează doar pentru `/api/*` și `/admin`; paginile rămân fișiere statice). Locurile sunt în D1 (`migrations/`, local: `npm run db:local`); logica în `worker/bookings.ts`, Stripe fără librărie în `worker/stripe.ts`, pagina Alessiei în `worker/admin.ts` (Cloudflare Access, verificat și în `worker/access.ts`; acolo marchează transferurile, eliberează locul unei plăți cu card după refund în Stripe și adaugă de mână pe cine s-a înscris în afara site-ului, cash / telefon / Instagram, ca locurile să rămână corecte peste tot; are și lista pentru ziua atelierului, `/admin?lista=<id>`, tabelul pentru Excel, `/admin?export=<id>`, și atelierele trecute). Pe site, `TicketActions` cere `/api/locuri`; butonul „Mă înscriu” al biletului deschide „Plata cu card” (Stripe) și „Plata prin transfer bancar”. Banda de anunț („Următorul atelier”, `src/components/layout/AnnouncementStrip.tsx`) e deasupra header-ului pe toate paginile și duce direct la biletul lui (`#atelier-<id>`, evidențiat cu `:target`). Pașii pentru conturi: `docs/deploy.md`, secțiunea 7.

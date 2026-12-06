@@ -61,7 +61,7 @@ describe("<UrmatorulAtelier>", () => {
     expect(screen.getByText(textIs("6 decembrie 2026, duminică, ora 16:00 (3 ore)"))).toBeInTheDocument();
     expect(screen.getAllByText(/Strada Sfântul Elefterie 31, Cotroceni, sector 5/).length).toBeGreaterThan(0);
     expect(screen.getByText("Doar 8 locuri")).toBeInTheDocument();
-    expect(screen.getByText(textIs("Următoarele: 13 și 18 decembrie."))).toBeInTheDocument();
+    expect(screen.getByText(textIs("Următoarele: 13, 18 și 20 decembrie."))).toBeInTheDocument();
     expect(screen.queryByText("Sold out")).not.toBeInTheDocument();
   });
 
@@ -86,7 +86,7 @@ describe("<UrmatorulAtelier>", () => {
       "href",
       "/ro/ce-oferim/ateliere-de-grup",
     );
-    expect(screen.getByText(textIs("Următoarele: 6, 13 și 18 decembrie."))).toBeInTheDocument();
+    expect(screen.getByText(textIs("Următoarele: 6, 13, 18 și 20 decembrie."))).toBeInTheDocument();
   });
 
   it("falls back calmly when no workshop is planned", () => {

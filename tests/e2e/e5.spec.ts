@@ -1,14 +1,14 @@
 import { expect, test } from "./pages";
 
-// E5: Evenimente, Galerie, Contact, the FAQ and legal pages, the confirmations and the 404 page, in a real browser.
+// E5: Galerie, Contact, the FAQ and legal pages, the confirmations and the 404 page, in a real browser.
 // The logic is in tests/unit/{galerie,contact,legal-faq,confirmare}.test.tsx.
 
-test("Evenimente: „În curând” with the newsletter sign-up on the first screen", async ({ page, problems }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/ro/evenimente");
-  await expect(page.getByRole("heading", { level: 1, name: "Evenimente" })).toBeVisible();
-  await expect(page.locator("main").getByRole("button", { name: "Abonează-te" }).first()).toBeInViewport();
-  expect(problems).toEqual([]);
+test("the old Evenimente address leads to the group workshops", async ({ request }) => {
+  for (const lang of ["ro", "en"]) {
+    const res = await request.get(`/${lang}/evenimente`, { maxRedirects: 0 });
+    expect(res.status()).toBe(301);
+    expect(res.headers().location).toMatch(new RegExp(`/${lang}/ce-oferim/ateliere-de-grup$`));
+  }
 });
 
 test("Galerie: an album filters the grid, a photo opens full screen, Esc gives the focus back", async ({

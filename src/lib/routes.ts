@@ -12,7 +12,6 @@ export const PAGES = {
   atelierPrivat: { path: "ce-oferim/atelier-privat", indexed: true, parent: "ceOferim" },
   retreaturi: { path: "ce-oferim/retreaturi", indexed: true, parent: "ceOferim" },
   scoliCopii: { path: "ce-oferim/scoli-si-copii", indexed: true, parent: "ceOferim" },
-  evenimente: { path: "evenimente", indexed: true },
   galerie: { path: "galerie", indexed: true },
   contact: { path: "contact", indexed: true },
   intrebariFrecvente: { path: "intrebari-frecvente", indexed: true },
